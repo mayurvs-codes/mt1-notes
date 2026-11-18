@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manufacturing Technology 1 - Home</title>
+<style>
+:root{--bg:#fafaf7;--card:#fff;--ink:#1d2226;--mute:#5b656d;--line:#dcdfe2;--acc:#0b5cab;--accbg:#e8f1fb;--def:#e9f6ee;--defb:#2e8b57;--frm:#fff6dc;--frmb:#c58b00;--exam:#eef0ff;--examb:#4a52c9;--warn:#fdeceb;--warnb:#c0392b;--code:#f1f3f4}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#14171a;--card:#1b1f23;--ink:#e6e9eb;--mute:#9aa4ab;--line:#2d343a;--acc:#6fb1f2;--accbg:#18283a;--def:#16291f;--defb:#4fbf86;--frm:#2b2410;--frmb:#e2b23a;--exam:#1c1f38;--examb:#8f96ff;--warn:#2e1917;--warnb:#ee7b6e;--code:#22282c}}
+:root[data-theme=dark]{--bg:#14171a;--card:#1b1f23;--ink:#e6e9eb;--mute:#9aa4ab;--line:#2d343a;--acc:#6fb1f2;--accbg:#18283a;--def:#16291f;--defb:#4fbf86;--frm:#2b2410;--frmb:#e2b23a;--exam:#1c1f38;--examb:#8f96ff;--warn:#2e1917;--warnb:#ee7b6e;--code:#22282c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header.top{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header.top h1{font-size:17px;margin:0;flex:1 1 220px}
+header.top small{color:var(--mute);font-weight:400}
+nav.tabs{display:flex;gap:6px;flex-wrap:wrap}
+nav.tabs a,nav.tabs button,.btn{border-left-width:6px;text-decoration:none;display:inline-block;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 12px;border-radius:8px;font:inherit;font-size:14px;cursor:pointer}
+nav.tabs [aria-selected=true]{background:var(--acc);color:#fff;border-color:var(--acc)}
+main{max-width:980px;margin:0 auto;padding:16px}
+.js .unit{display:none}.js .unit.on{display:block}.unit{margin-bottom:40px}
+h2{font-size:24px;margin:8px 0 4px;border-bottom:3px solid var(--acc);padding-bottom:6px}
+h3{font-size:19px;margin:28px 0 8px;color:var(--acc)}
+h4{font-size:16px;margin:16px 0 4px}
+p{margin:6px 0}ul,ol{margin:6px 0 6px 22px;padding:0}li{margin:2px 0}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:12px 0;font-size:14px}
+.toc a{display:inline-block;color:var(--acc);text-decoration:none;margin:3px 12px 3px 0}
+.box,.def,.frm,.exam,.warn{border-left:5px solid;border-radius:6px;padding:8px 12px;margin:10px 0}
+.box>b:first-child,.def>b:first-child,.frm>b:first-child,.exam>b:first-child,.warn>b:first-child{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+.def{background:var(--def);border-color:var(--defb)}.def>b:first-child{color:var(--defb)}
+.frm{background:var(--frm);border-color:var(--frmb)}.frm>b:first-child{color:var(--frmb)}
+.exam{background:var(--exam);border-color:var(--examb)}.exam>b:first-child{color:var(--examb)}
+.warn{background:var(--warn);border-color:var(--warnb)}.warn>b:first-child{color:var(--warnb)}
+.frm code,.f{font:15px/1.5 ui-monospace,Consolas,monospace;background:var(--code);padding:1px 6px;border-radius:4px}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:14.5px;background:var(--card)}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:var(--accbg)}
+.tw{overflow-x:auto}nav.tabs .t1{border-color:#0b5cab}nav.tabs .t2{border-color:#b4540a}nav.tabs .t3{border-color:#17795a}nav.tabs .t4{border-color:#7b2fbf}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}
+.flow span{background:var(--accbg);border:1px solid var(--acc);border-radius:8px;padding:4px 10px;font-size:14px}
+.flow i{font-style:normal;color:var(--mute)}
+figure{margin:12px 0;text-align:center}figure svg{max-width:100%;height:auto;background:var(--card);border:1px solid var(--line);border-radius:8px}
+figcaption{font-size:13px;color:var(--mute)}
+svg text{fill:var(--ink);font:12px system-ui,sans-serif}svg .l{stroke:var(--ink);fill:none;stroke-width:1.6}svg .m{fill:var(--accbg);stroke:var(--ink);stroke-width:1.4}svg .h{fill:#f0a58a;stroke:var(--ink)}svg .a{stroke:var(--acc);fill:none;stroke-width:1.6}
+details{background:var(--card);border:1px solid var(--line);border-radius:8px;margin:8px 0;padding:6px 12px}
+summary{cursor:pointer;font-weight:600}
+.tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:99px;background:var(--accbg);color:var(--acc);border:1px solid var(--acc);margin-left:6px;vertical-align:middle}
+.star{color:#d98a00;font-weight:700}
+.mcq{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:10px 0}
+.mcq p{font-weight:600}.mcq label{display:block;padding:3px 6px;border-radius:6px;cursor:pointer}
+.mcq label.ok{background:var(--def)}.mcq label.no{background:var(--warn)}
+.mcq .why{display:none;font-size:14px;color:var(--mute);margin-top:4px}.mcq.done .why{display:block}
+.qlist li{margin:4px 0}.lead,.mute{color:var(--mute)}details>summary{padding:4px 0}.ans h5{margin:12px 0 2px;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--acc);border-bottom:1px solid var(--line)}.ans p{margin:4px 0}.ans figure{margin:8px 0}details[open]>summary{color:var(--acc);margin-bottom:4px}details p{margin:6px 0}
+@media print{header.top,.noprint{display:none}.unit{display:block!important;page-break-before:always}details{display:block}details>*{display:block}body{background:#fff;color:#000;font-size:12pt}.mcq .why{display:block}}
+
+#u1{--acc:#0b5cab;--accbg:#e8f1fb}#u2{--acc:#b4540a;--accbg:#fdf0e4}#u3{--acc:#17795a;--accbg:#e3f5ee}#u4{--acc:#7b2fbf;--accbg:#f1e8fb}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) #u1{--acc:#6fb1f2;--accbg:#18283a}:root:not([data-theme=light]) #u2{--acc:#f0a15f;--accbg:#33210f}:root:not([data-theme=light]) #u3{--acc:#5fd0a6;--accbg:#10302a}:root:not([data-theme=light]) #u4{--acc:#c9a0f2;--accbg:#2a1a3c}}
+:root[data-theme=dark] #u1{--acc:#6fb1f2;--accbg:#18283a}:root[data-theme=dark] #u2{--acc:#f0a15f;--accbg:#33210f}:root[data-theme=dark] #u3{--acc:#5fd0a6;--accbg:#10302a}:root[data-theme=dark] #u4{--acc:#c9a0f2;--accbg:#2a1a3c}
+.unit>h2{background:var(--acc);color:#fff;border:0;border-radius:10px;padding:18px 20px;font-size:26px;margin:0 0 12px;scroll-margin-top:96px}
+:root[data-theme=dark] .unit>h2,:root:not([data-theme=light]) .unit>h2{color:#111}
+.ucards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:14px 0 28px}
+.ucards a{display:block;text-decoration:none;color:#fff;border-radius:12px;padding:14px 16px;font-weight:600;line-height:1.35}
+.ucards a small{display:block;font-weight:400;opacity:.92;margin-top:4px}
+.ucards .c1{background:#0b5cab}.ucards .c2{background:#b4540a}.ucards .c3{background:#17795a}.ucards .c4{background:#7b2fbf}
+</style>
+<style>
+nav.tabs a.home{border-color:var(--ink)}nav.tabs a[aria-current=page]{background:var(--acc);color:#fff}
+.subnav{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0 18px}
+.subnav b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:6px 0 4px}
+.subnav a{display:inline-block;margin:3px 6px 3px 0;padding:6px 11px;border-radius:99px;border:1px solid var(--acc);color:var(--acc);background:var(--accbg);text-decoration:none;font-size:14px}
+.subnav a.big{background:var(--acc);color:#fff}
+.qidx{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px;margin:10px 0 14px}
+.qidx a{display:block;padding:7px 10px;border:1px solid var(--line);border-radius:8px;text-decoration:none;color:var(--ink);background:var(--card);font-size:14px}
+.qidx a span{color:var(--acc);font-weight:700;margin-right:6px}
+.fab{position:fixed;right:14px;bottom:14px;z-index:20;background:var(--acc);color:#fff;border-radius:99px;padding:10px 16px;text-decoration:none;font-weight:600;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.hcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:18px 0}
+.hcards a{display:block;color:#fff;text-decoration:none;border-radius:14px;padding:20px;font-size:20px;font-weight:700;line-height:1.3}
+.hcards a small{display:block;font-size:14px;font-weight:400;margin-top:8px;opacity:.95}
+@media print{.fab,.subnav{display:none}}
+</style><style id="mt-ui-v2">
+/* ---- UI fix layer v2: layout, mobile, diagrams ---- */
+:root{--s:#efe4c8;--w:#d8bd8a;--wt:#dcecf8;--hz:#f7d6b8;--cu:#e0a96d;--tg:#555c63;--nug:#f4c542;--gs:#2d8fd5}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--s:#3a3324;--w:#6b5530;--wt:#173047;--hz:#4a3322;--cu:#8a5a2b;--tg:#aab3ba;--nug:#c99a1c;--gs:#5fb3f0}}
+:root[data-theme=dark]{--s:#3a3324;--w:#6b5530;--wt:#173047;--hz:#4a3322;--cu:#8a5a2b;--tg:#aab3ba;--nug:#c99a1c;--gs:#5fb3f0}
+html{scroll-padding-top:120px;-webkit-text-size-adjust:100%}
+body{font-size:16.5px;line-height:1.65}
+[id]{scroll-margin-top:120px}
+main{max-width:940px;padding:18px 20px 80px}
+header.top{gap:8px 14px;padding:8px 16px;box-shadow:0 1px 6px rgba(0,0,0,.06)}
+header.top h1{flex:1 1 auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+nav.tabs{gap:6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;max-width:100%}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs a,nav.tabs button{white-space:nowrap;flex:0 0 auto;padding:7px 12px;line-height:1.2}
+nav.tabs a:hover,nav.tabs button:hover{background:var(--accbg)}
+nav.tabs a.t1[aria-current=page]{background:#0b5cab;border-color:#0b5cab;color:#fff}
+nav.tabs a.t2[aria-current=page]{background:#b4540a;border-color:#b4540a;color:#fff}
+nav.tabs a.t3[aria-current=page]{background:#17795a;border-color:#17795a;color:#fff}
+nav.tabs a.t4[aria-current=page]{background:#7b2fbf;border-color:#7b2fbf;color:#fff}
+h3{font-size:21px;margin:40px 0 10px;padding-top:6px;border-top:1px solid var(--line)}
+h4{font-size:16.5px;margin:20px 0 6px}
+li{margin:4px 0}
+.def,.frm,.exam,.warn,.box{padding:10px 14px;margin:14px 0}
+table{font-size:15px;border-radius:8px}
+th{position:sticky;top:0}
+td,th{padding:8px 10px}
+tr:nth-child(even) td{background:color-mix(in srgb,var(--bg) 60%,var(--card))}
+.tw{margin:12px 0;border-radius:8px}
+figure{margin:18px 0}
+figure svg{display:block;width:100%;max-width:640px;height:auto;margin:0 auto;padding:8px}
+figcaption{margin-top:6px;font-size:13.5px}
+svg text{font:13px system-ui,-apple-system,"Segoe UI",sans-serif;fill:var(--ink)}
+svg text.sm{font-size:12px}
+svg text.tt{font-size:13.5px;font-weight:700}
+svg .m{fill:var(--accbg);stroke:var(--ink);stroke-width:1.3}
+svg .h{fill:#f0a58a;stroke:var(--ink);stroke-width:1.3}
+svg .h2{fill:#e8957a;stroke:var(--ink);stroke-width:1.3}
+svg .s{fill:var(--s);stroke:var(--ink);stroke-width:1.3}
+svg .w{fill:var(--w);stroke:var(--ink);stroke-width:1.3}
+svg .wt{fill:var(--wt);stroke:var(--ink);stroke-width:1.2;stroke-dasharray:6 4}
+svg .hz{fill:var(--hz);stroke:var(--ink);stroke-width:1.1;stroke-dasharray:5 3}
+svg .cu{fill:var(--cu);stroke:var(--ink);stroke-width:1.3}
+svg .tg{fill:var(--tg);stroke:var(--ink);stroke-width:1}
+svg .wr{fill:#c47b2b;stroke:var(--ink);stroke-width:1}
+svg .nug{fill:var(--nug);stroke:var(--ink);stroke-width:1.2}
+svg .pool{fill:#e8603c;stroke:var(--ink);stroke-width:1}
+svg .arc{fill:#ffd23f;stroke:#c99a00;stroke-width:1}
+svg .fo{fill:#cfe6fb;stroke:#2d8fd5;stroke-width:1.3}
+svg .ff{fill:#fff2c4;stroke:#d9a400;stroke-width:1.2;stroke-dasharray:4 3}
+svg .fi{fill:#fff;stroke:#1d4f91;stroke-width:1.3}
+svg .gs{stroke:var(--gs);stroke-width:2;stroke-dasharray:5 4;fill:none}
+svg .rod{stroke:#8a8f94;stroke-width:5;stroke-linecap:round}
+svg .pl{stroke:var(--ink);stroke-width:1.2;stroke-dasharray:6 4;fill:none;opacity:.75}
+svg .lw{stroke:var(--ink);stroke-width:3;fill:none}
+svg .a{stroke:var(--acc);stroke-width:1.8;fill:none}
+svg .ah{fill:var(--acc)}
+svg .ld{stroke:var(--mute);stroke-width:1}
+details{padding:0;margin:10px 0;overflow:hidden;transition:box-shadow .15s}
+details>summary{list-style:none;padding:12px 16px 12px 40px;position:relative;line-height:1.45}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"";position:absolute;left:16px;top:18px;width:8px;height:8px;border-right:2px solid var(--acc);border-bottom:2px solid var(--acc);transform:rotate(-45deg);transition:transform .15s}
+details[open]>summary::before{transform:rotate(45deg);top:15px}
+details>summary:hover{background:var(--accbg)}
+details[open]{box-shadow:0 2px 10px rgba(0,0,0,.07)}
+details[open]>summary{border-bottom:1px solid var(--line);margin:0}
+details>*:not(summary){margin-left:16px;margin-right:16px}
+details>*:last-child{margin-bottom:14px}
+.ans h5{font-size:12.5px;margin:16px 0 4px;padding-bottom:3px}
+.subnav{padding:12px 14px}
+.subnav a{padding:6px 12px;margin:4px 6px 4px 0}
+.subnav a:hover{filter:brightness(.95)}
+.qidx a:hover{border-color:var(--acc)}
+.mcq{padding:12px 14px}
+.mcq p{margin:0 0 6px}
+.mcq label{padding:7px 10px;margin:2px 0;border:1px solid transparent}
+.mcq label:hover{border-color:var(--line)}
+.mcq .why{font-size:14.5px;padding:6px 10px;border-left:3px solid var(--acc);background:var(--accbg);border-radius:4px;color:var(--ink)}
+.mcqscore{position:sticky;top:100px;z-index:5;display:inline-block;background:var(--acc);color:#fff;border-radius:99px;padding:5px 14px;font-size:14px;font-weight:600;margin:6px 0}
+.fab{padding:9px 15px;font-size:14px}
+@media (max-width:720px){
+ html{scroll-padding-top:96px}[id]{scroll-margin-top:96px}
+ body{font-size:16px}
+ header.top{flex-wrap:nowrap;flex-direction:column;align-items:stretch;padding:6px 10px;gap:4px}
+ header.top h1{font-size:15px}
+ header.top h1 small{display:none}
+ nav.tabs a,nav.tabs button{padding:6px 10px;font-size:13.5px}
+ main{padding:12px 12px 80px}
+ h2{font-size:21px}.unit>h2{padding:14px 16px}
+ h3{font-size:19px;margin-top:30px}
+ .subnav a{font-size:13.5px}
+ .qidx{grid-template-columns:1fr}
+ details>summary{padding:11px 12px 11px 34px}
+ details>summary::before{left:12px}
+ details>*:not(summary){margin-left:12px;margin-right:12px}
+ figure{overflow-x:auto;-webkit-overflow-scrolling:touch}
+ figure svg{padding:4px;min-width:480px}
+ .mcqscore{top:82px}
+ .fab{right:10px;bottom:10px;padding:8px 13px;font-size:13px}
+ /* stacked tables: each row becomes a card */
+ table.stk,table.stk tbody,table.stk tr,table.stk td{display:block;width:100%}
+ table.stk{border:0;background:none}
+ table.stk tr.hd{display:none}
+ table.stk tr{border:1px solid var(--line);border-radius:8px;margin:0 0 10px;background:var(--card);overflow:hidden}
+ table.stk td{border:0;border-top:1px solid var(--line);padding:6px 12px;background:none!important}
+ table.stk td:first-child{border-top:0;background:var(--accbg)!important;font-weight:600}
+ table.stk td[data-l]::before{content:attr(data-l);display:block;font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--acc)}
+ table.stk td:first-child::before{display:none}
+}
+@media print{.mcqscore{display:none}details>summary::before{display:none}figure svg{max-width:520px}}
+</style>
+<script id="mt-ui-v2-theme">try{var _t=localStorage.getItem('mt-theme');if(_t)document.documentElement.setAttribute('data-theme',_t)}catch(e){}</script>
+<style id="mt-final">@media (min-width:721px) and (max-width:1100px){nav.tabs{flex-wrap:wrap;gap:5px}nav.tabs a,nav.tabs button{padding:6px 9px;font-size:13.5px}header.top h1 small{font-size:12px}nav.tabs button[onclick*=print]{display:none}header.top h1{flex-basis:100%}html{scroll-padding-top:132px}[id]{scroll-margin-top:132px}.mcqscore{top:124px}}</style></head>
+<body>
+<header class="top">
+<h1>Manufacturing Technology 1 <small>UE25ME252A &middot; PESU Sem 3 &middot; theory-only exam notes</small></h1>
+<nav class="tabs"><a href="index.html" class="home">Home</a><a href="Manufacturing-Technology-1_Unit-1_Casting.html" class="t1">Unit 1 Casting</a><a href="Manufacturing-Technology-1_Unit-2_Forging-Rolling.html" class="t2">Unit 2 Forging &amp; Rolling</a><a href="Manufacturing-Technology-1_Unit-3_Extrusion-Drawing-HERF.html" class="t3">Unit 3 Extrusion, Drawing, HERF</a><a href="Manufacturing-Technology-1_Unit-4_Welding.html" class="t4">Unit 4 Welding</a><button class="btn noprint" id="th">Theme</button>
+<button class="btn noprint" onclick="window.print()">Print</button>
+</nav>
+</header>
+<main>
+<h2 style="border-bottom:3px solid var(--acc)">Manufacturing Technology 1 (UE25ME252A)</h2><p>Choose a unit. Every unit is a separate page with its own buttons: jump to any topic, any exam question, the MCQs or the revision list.</p><div class="hcards"><a style="background:#0b5cab" href="Manufacturing-Technology-1_Unit-1_Casting.html">UNIT 1<small>Metal casting: pattern, moulding sand, cores, gating, riser, furnaces, defects, special casting, NDT</small></a><a style="background:#b4540a" href="Manufacturing-Technology-1_Unit-2_Forging-Rolling.html">UNIT 2<small>Forging and rolling: plastic deformation, hot/cold working, forging, rolling mills, defects, residual stress</small></a><a style="background:#17795a" href="Manufacturing-Technology-1_Unit-3_Extrusion-Drawing-HERF.html">UNIT 3<small>Extrusion, wire and rod drawing, drawing dies, swaging, high energy rate forming</small></a><a style="background:#7b2fbf" href="Manufacturing-Technology-1_Unit-4_Welding.html">UNIT 4<small>Welding: gas, arc, TIG/MIG/SAW, resistance, friction, thermit, beam welding, defects, selection</small></a></div><div class="box exam"><b>How to use</b>Each unit page has Part A (learning notes: why and how, in steps), Part B (an exam answer for every question in that unit's question bank, Q&amp;A and assignments, structured by question type: long answer, short answer, difference table or derivation), Part C (MCQs) and Part D (revision). <span class="tag">Textbook add-on</span> marks content that is not in your slides but is asked in your question bank. <span class="star">&#9733;</span> = repeated question. No numericals in this subject.</div><p class="mute">Keep all five files in the same folder so the buttons between pages work.</p></main>
+<script>
+var MCQ={
+u1:[
+["Which allowance is negative (pattern made smaller)?",["Shrinkage","Machining","Rapping (shake)","Draft"],2,"Rapping enlarges the cavity, so the pattern is made slightly smaller."],
+["Solid shrinkage of the casting is compensated by:",["Riser","Shrinkage allowance on pattern","Chill","Sprue"],1,"Liquid and solidification shrinkage are fed by the riser; solid shrinkage by pattern allowance."],
+["The sprue is tapered mainly to avoid:",["Slag entry","Air aspiration","Cold shut","Hot tear"],1,"A tapered sprue stays full of metal so air is not drawn in."],
+["A gating ratio 1:2:1 represents:",["Unpressurized system","Pressurized system","Riser design","Choke-controlled flow"],1,"Total ingate area is less than the runner area, so the system stays full and back-pressured."],
+["The riser should solidify:",["First","Along with the casting","Last","It does not matter"],2,"It must stay liquid longest to feed the casting."],
+["Which sand property lets gases escape from the mould?",["Collapsibility","Permeability","Cohesiveness","Refractoriness"],1,"Permeability (porosity) of the sand."],
+["Lost-wax casting is another name for:",["Shell moulding","Investment casting","Die casting","Centrifugal casting"],1,"Wax pattern melts out of the ceramic shell."],
+["Which NDT method works only on ferromagnetic materials?",["Dye penetrant","Magnetic particle","Ultrasonic","Radiography"],1,"Flux leakage attracts iron particles."],
+["Cold shut is mainly caused by:",["Excess moisture","Low fluidity / low pouring temperature","Hard ramming","Rusty chills"],1,"Two metal streams fail to fuse because the metal is too cold."],
+["Centrifugal casting is best suited for:",["Complex solid shapes","Hollow cylindrical parts","Very small intricate parts","Thin sheets"],1,"Axi-symmetric, hollow parts such as pipes and liners."],
+["The cupola is used to melt:",["Aluminium","Cast iron","Titanium","Zinc only"],1,"Coke-fired vertical furnace for cast iron."],
+["A core print is provided on the:",["Casting","Pattern","Riser","Sprue"],1,"It leaves a seat in the mould for the core."],
+["Which sand is dusted on the pattern for easy separation?",["Facing sand","Parting sand","Backing sand","Loam sand"],1,"Clean dry silica, no clay."],
+["In an unpressurized gating system the smallest area is at the:",["Ingate","Runner","Sprue base (choke)","Riser"],2,"Choke control system."],
+["Hot tear is mainly due to:",["Low pouring temperature","Restrained contraction, poor collapsibility","Excess flux","Low moisture"],1,"Metal is weak while hot and cannot shrink freely."],
+["Real-time radiography is also called:",["Fluoroscopy","Radioscopy","Xeroradiography only","Magnaflux"],1,"The image is shown at once on a screen."]
+],
+u2:[
+["Hot working is done:",["Below recrystallisation temperature","Above recrystallisation temperature","At room temperature only","Below 0 C"],1,"That is the definition."],
+["Strain hardening causes:",["Higher strength, lower ductility","Lower strength, higher ductility","No change","Higher ductility and strength"],0,"Dislocations multiply and block each other."],
+["Flash is formed in:",["Open die forging","Closed die forging","Rolling","Wire drawing"],1,"Excess metal squeezes out between dies."],
+["Rolling is possible only if:",["tan(alpha) greater than mu","tan(alpha) less than or equal to mu","alpha is 90 degrees","friction is zero"],1,"Angle of bite must not exceed friction angle."],
+["The roll speed equals the strip speed at the:",["Entry","Exit","Neutral point","Roll centre"],2,"The no-slip point."],
+["Backup rolls are used in four-high mills to:",["Increase draft","Reduce deflection of small work rolls","Cool the strip","Drive the strip"],1,"Small work rolls bend under load."],
+["Rolls are given convex camber to compensate:",["Thermal expansion","Roll deflection under load","Wear","Friction"],1,"Keeps strip thickness uniform."],
+["Alligator cracking is cured mainly by:",["Roll cambering","More lubricant","Higher speed","Annealing the roll"],0,"As per rolling defects remedy."],
+["Flakes in forgings arise from:",["Too slow cooling","Too fast cooling","Die shift","Thin flash"],1,"Rapid cooling produces internal cracks."],
+["Stress relieving of steel is done at about:",["100-200 C","550-650 C","900-1000 C","1200 C"],1,"Slow heating and cooling."],
+["Which is NOT a stage of recrystallisation annealing?",["Recovery","Recrystallisation","Grain growth","Strain hardening"],3,"Strain hardening occurs during cold work."],
+["Bloom is the first rolled product of:",["Billet","Ingot","Strip","Slab only"],1,"Ingot to bloom, then billet."],
+["A fuller tool is used in forging for:",["Upsetting","Local reduction (necking)","Piercing","Heat treatment"],1,"Fullering."],
+["A sheet is thinner than 6 mm and wider than:",["300 mm","600 mm","1000 mm","100 mm"],1,"Strip is narrower than 600 mm."],
+["Rolling is impossible when:",["tan(alpha) is less than mu","tan(alpha) is more than mu","mu is high","roll radius is large"],1,"The friction pulling the strip in is too small."],
+["Hot rolled products compared with cold rolled have:",["Better finish","Poorer dimensional accuracy","Higher strength","No scale"],1,"Scale forms in hot rolling."]
+],
+u3:[
+["In direct extrusion the metal flows:",["Opposite to ram","Same direction as ram","Sideways","Around the ram"],1,"Forward extrusion."],
+["Which extrusion has almost no friction?",["Direct","Indirect","Hydrostatic","Hot"],2,"Billet is surrounded by fluid."],
+["Dead zone in extrusion is caused by:",["Low friction","High friction at container wall","Hydrostatic fluid","High temperature only"],1,"Stagnant metal at die corners."],
+["Extrusion ratio is:",["Af/A0","A0/Af","L0/Lf","D0 + Df"],1,"Initial area over final area."],
+["Drawing differs from extrusion because the metal is:",["Pushed","Pulled","Melted","Cast"],1,"Tensile force at the exit."],
+["Intermediate annealing in drawing is needed when area reduction exceeds about:",["10%","25%","50%","5%"],2,"As per your slides."],
+["Best die material for very fine wire (below 0.7 mm):",["Mild steel","Diamond","Brass","Cast iron"],1,"Long life, low friction."],
+["In explosive forming (stand-off) the energy transfer medium is:",["Air","Water","Oil","Vacuum"],1,"Water transmits and cushions the shock."],
+["Electromagnetic forming needs the work to be:",["Brittle","Electrically conductive","Hot","Very thick"],1,"Eddy currents must be induced."],
+["Cold pilgering uses:",["Reciprocating rolls over a tapered mandrel","Explosive","Spark discharge","Hammer on anvil"],0,"Tube reduction by pilger rolls."],
+["The product velocity in extrusion equals ram velocity multiplied by:",["Extrusion ratio","Friction coefficient","Die angle","Billet length"],0,"v = v(ram) x R."],
+["A shear zone and pipe defect are linked to:",["Very high friction (sticking)","Hydrostatic extrusion","Low friction","Indirect extrusion with no skin"],0,"Skin and oxide are drawn into the centre."],
+["Die zone where the actual reduction happens is the:",["Bell","Approach","Back relief","Case"],1,"Approach (reduction) angle."],
+["The wear ring forms at the:",["Entrance cone","Bearing exit","Case","Back relief"],0,"Maximum wear at the entrance cone."],
+["Rotary swaging is a:",["Hot casting","Cold radial hammering process","Welding process","Machining process"],1,"Dies hammer the work radially."],
+["Water in stand-off explosive forming does NOT:",["Transmit energy","Muffle noise","Cushion the work","Supply the energy"],3,"The explosive supplies the energy."]
+],
+u4:[
+["Neutral flame is obtained with oxygen : acetylene about:",["2:1","1:1","1:2","0:1"],1,"Equal volumes from the torch."],
+["Oxidising flame is used for:",["Mild steel","Brass and bronze","High carbon steel","Cast iron"],1,"Oxygen-free copper alloys."],
+["TIG welding uses:",["Consumable wire","Non-consumable tungsten electrode","Carbon electrode","Flux-covered rod"],1,"Plus inert gas."],
+["Which process buries the arc under granular flux?",["MIG","TIG","SAW","PAW"],2,"Submerged arc welding."],
+["Heat in resistance welding follows:",["Q = I R t","Q = I^2 R t","Q = V t","Q = I / R"],1,"Joule heating."],
+["Which is a solid-state welding process?",["MIG","Friction stir welding","SAW","Thermit"],1,"No melting of the base metal."],
+["Electron beam welding is done in:",["Air","Argon","Vacuum","Water"],2,"Gas would scatter the beam."],
+["Thermit welding is commonly used for:",["Thin foils","Railway rails","Electronics","Plastics"],1,"Iron oxide + aluminium."],
+["Undercut is caused mainly by:",["Too low current","Excessive current / arc voltage and speed","Dirty gas","Short arc"],1,"Edges melt and are not filled."],
+["The weld zone not melted but changed by heat is the:",["Fusion zone","HAZ","Nugget","Slag"],1,"Heat affected zone."],
+["Flux in SMAW does NOT:",["Shield the pool","Stabilise the arc","Act as a filler wire reel","Form slag"],2,"It is a coating, not a wire reel."],
+["Electroslag welding is mostly used in:",["Flat thin sheet","Vertical thick plates","Overhead pipes","Foil"],1,"Plates of 50 mm and above."],
+["In thermit welding the slag is:",["Iron","Aluminium oxide","Carbon","Silica"],1,"Floats on the molten iron."],
+["Brazing filler melts:",["Below 450 C","Above 450 C but below the base metal","Above the base metal","At room temperature"],1,"Base metal does not melt."],
+["Whiskers are a defect of:",["TIG","MIG","SAW","Spot welding"],1,"Wire sticking out at the root."],
+["Most heat in DC arc welding collects at the:",["Negative pole","Positive pole","Both equally","Neither"],1,"About 60-75 per cent at the positive pole."]
+]};
+(function(){
+ document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var el=document.getElementById(a.getAttribute('href').slice(1));if(el){e.preventDefault();if(el.tagName==='DETAILS')el.open=true;el.scrollIntoView({behavior:'smooth',block:'start'});try{history.replaceState(null,'','#'+el.id)}catch(x){}}})});
+ var th=document.getElementById('th');
+ var hh=location.hash&&document.getElementById(location.hash.slice(1));if(hh&&hh.tagName==='DETAILS')hh.open=true;
+ if(th)th.addEventListener('click',function(){
+  var r=document.documentElement,d=r.getAttribute('data-theme');
+  var dark=d?d==='dark':matchMedia('(prefers-color-scheme:dark)').matches;
+  r.setAttribute('data-theme',dark?'light':'dark');
+ });
+ window.addEventListener('beforeprint',function(){document.querySelectorAll('details').forEach(function(d){d.open=true})});
+ document.querySelectorAll('.mcqs').forEach(function(box){
+  var set=MCQ[box.dataset.set];
+  set.forEach(function(q,i){
+   var d=document.createElement('div');d.className='mcq';
+   var h='<p>'+(i+1)+'. '+q[0]+'</p>';
+   q[1].forEach(function(o,j){h+='<label><input type="radio" name="'+box.dataset.set+i+'" value="'+j+'"> '+o+'</label>'});
+   h+='<div class="why">Answer: <b>'+q[1][q[2]]+'</b>. '+q[3]+'</div>';
+   d.innerHTML=h;box.appendChild(d);
+   d.querySelectorAll('input').forEach(function(inp){inp.addEventListener('change',function(){
+    d.classList.add('done');
+    d.querySelectorAll('label').forEach(function(l,j){l.classList.remove('ok','no');
+     if(j===q[2])l.classList.add('ok');else if(l.firstChild.checked)l.classList.add('no')});
+   })});
+  });
+ });
+})();
+</script>
+<script id="mt-ui-v2-js">
+(function(){
+ /* remember theme choice */
+ var th=document.getElementById('th');
+ if(th)th.addEventListener('click',function(){setTimeout(function(){try{localStorage.setItem('mt-theme',document.documentElement.getAttribute('data-theme')||'')}catch(e){}},0)});
+ /* tables: label cells so they stack into cards on phones */
+ document.querySelectorAll('table').forEach(function(tb){
+  var rows=tb.rows;if(!rows.length)return;var h=rows[0];
+  var isHead=[].every.call(h.cells,function(c){return c.tagName==='TH'});
+  if(!isHead||h.cells.length<3)return;
+  var lab=[].map.call(h.cells,function(c){return c.textContent.trim()});
+  h.classList.add('hd');tb.classList.add('stk');
+  for(var i=1;i<rows.length;i++)[].forEach.call(rows[i].cells,function(c,j){if(lab[j])c.setAttribute('data-l',lab[j])});
+ });
+ /* MCQ score */
+ document.querySelectorAll('.mcqs').forEach(function(box){
+  var s=document.createElement('div');s.className='mcqscore';box.parentNode.insertBefore(s,box);
+  function upd(){var q=box.querySelectorAll('.mcq'),a=0,c=0;q.forEach(function(m){if(m.classList.contains('done')){a++;var k=m.querySelector('input:checked');if(k&&k.parentNode.classList.contains('ok'))c++}});s.textContent='Score '+c+' / '+q.length+(a<q.length?'  ·  '+(q.length-a)+' left':'  ·  done');}
+  box.addEventListener('change',function(){setTimeout(upd,0)});upd();
+ });
+})();
+</script>
+</body>
+</html>
