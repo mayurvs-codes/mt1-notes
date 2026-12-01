@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Unit 2: Metal Forming - Forging and Rolling - Notes</title><style>
+:root{--u:#3b6fd4;--bg:#f6f6f3;--fg:#1d2125;--mut:#5d646d;--card:#ffffff;--soft:#f3f4f6;--line:#e2e4e8;--box:#f5f8fc;--boxl:#dce5f2;--ok:#eef6f0;--okl:#b9d9c3}
+@media (prefers-color-scheme:dark){:root{--bg:#17191d;--fg:#e3e5e8;--mut:#a2a9b2;--card:#1f2227;--soft:#262a30;--line:#33383f;--box:#1d2330;--boxl:#2f3b50;--ok:#1b2a21;--okl:#2f4a39}}
+*{box-sizing:border-box}
+html{scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+[id]{scroll-margin-top:64px}
+body{margin:0;background:var(--bg);color:var(--fg);font:16.5px/1.7 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--ut:color-mix(in srgb,var(--u) 80%,#000000)}
+@media (prefers-color-scheme:dark){body{--ut:color-mix(in srgb,var(--u) 45%,#ffffff)}}
+main{max-width:880px;margin:0 auto;padding:16px 20px 96px}
+.top{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:3px solid var(--u);display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 12px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.top a,.top .off{white-space:nowrap;color:var(--fg);text-decoration:none;padding:6px 12px;border-radius:7px;font-size:14px;line-height:1.2;border:1px solid var(--line);background:var(--card)}
+.top a:hover{background:var(--soft)}
+.top a.on{background:var(--u);border-color:var(--u);color:#fff;font-weight:600}
+.top .off{color:var(--mut);opacity:.6;cursor:not-allowed}
+.top .sep{width:1px;align-self:stretch;background:var(--line);margin:2px 4px}
+h1{font-size:1.55em;line-height:1.3;margin:.6em 0 .15em;font-weight:700}
+h1+p{color:var(--mut);margin:0 0 10px}
+h2{font-size:1.28em;line-height:1.35;border-bottom:2px solid var(--u);padding-bottom:5px;margin:2.4em 0 .8em;font-weight:700}
+h3{font-size:1.08em;margin:1.8em 0 .55em;font-weight:700;color:var(--fg);padding-left:10px;border-left:4px solid var(--u)}
+a{color:var(--ut)}
+p{margin:.6em 0}
+ul,ol{padding-left:1.5em;margin:.55em 0}
+li{margin:.35em 0}
+strong,b{font-weight:650}
+code{background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:0 4px;font-size:.9em}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 24px;padding:12px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.jump a{border:1px solid var(--line);color:var(--fg);background:var(--soft);border-radius:999px;padding:5px 12px;font-size:14px;line-height:1.3;text-decoration:none}
+.jump a:hover{border-color:var(--u)}
+table{border-collapse:collapse;margin:14px 0;width:100%;font-size:15px;background:var(--card)}
+th,td{border:1px solid var(--line);padding:8px 11px;vertical-align:top;text-align:left;overflow-wrap:break-word}
+th{background:var(--soft);font-weight:650}
+.box{background:var(--box);border:1px solid var(--boxl);border-radius:10px;margin:14px 0 16px;overflow:hidden}
+.frow{display:grid;grid-template-columns:200px minmax(0,1fr);gap:4px 18px;padding:10px 16px;border-top:1px solid var(--boxl);align-items:baseline}
+.frow:first-child{border-top:0}
+.frow.wide{grid-template-columns:minmax(0,1fr)}
+.flab{font-weight:650;font-size:14.5px;color:var(--fg)}
+.fml{min-width:0}
+.fml>p{margin:.2em 0}
+.fml math{font-size:1.12em}
+.fml math[display=block]{width:fit-content;max-width:100%;margin:2px 0}
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:20px 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.qhead{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12.5px;color:var(--mut);margin-bottom:8px;line-height:1.4}
+.qhead .id{background:var(--soft);border:1px solid var(--line);color:var(--fg);border-radius:6px;padding:1px 8px;font-weight:700}
+.qhead .mk{border:1px solid var(--line);color:var(--fg);border-radius:999px;padding:0 8px;font-weight:600}
+.qtext>p:first-child{margin-top:0}
+.opts{list-style:none;padding:0;margin:10px 0 6px;display:grid;gap:6px}
+.opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opts li{margin:0;padding:6px 11px;border:1px solid var(--line);border-radius:8px;background:var(--soft)}
+.opts .ok{color:var(--mut);margin-right:2px}
+details{margin-top:10px}
+details>summary{cursor:pointer;font-weight:650;color:var(--fg);list-style:none;padding:4px 0;display:inline-flex;align-items:center;gap:8px}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"";width:7px;height:7px;border-right:2px solid var(--u);border-bottom:2px solid var(--u);transform:rotate(-45deg)}
+details[open]>summary::before{transform:rotate(45deg)}
+.ans{border-top:1px solid var(--line);margin-top:6px;padding-top:8px}
+.ans li{margin:.45em 0}
+math{font-size:1.07em}
+math:not([display=block]),mstyle[displaystyle=false]{math-style:normal}
+math:not([display=block]) munder,math:not([display=block]) munderover{math-style:compact}
+math[display=block]{overflow-x:auto;overflow-y:hidden;padding:6px 0;margin:4px 0}
+.mw{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}
+.texerr{color:#cf222e}
+.mw,math[display=block]{scrollbar-width:thin}
+menclose[notation~=box]{border:1.5px solid var(--okl);padding:4px 10px;border-radius:6px;background:var(--ok)}
+.home{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:18px}
+.card{border:1px solid var(--line);border-top:4px solid var(--c);border-radius:10px;padding:16px 18px;background:var(--card)}
+.card h2{margin:0 0 2px;font-size:1.2em;border:0;padding:0}
+.card p{color:var(--mut);margin:0 0 12px}
+.card a{display:block;margin:8px 0;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--fg);text-decoration:none;font-weight:600}
+.card a:hover{border-color:var(--c)}
+.fab{position:fixed;right:14px;bottom:14px;z-index:6;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:8px 15px;font-size:14px;font-weight:600;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.dm-w{display:block}.dm-n{display:none}
+.tsc{overflow-x:auto;scrollbar-width:thin;margin:14px 0}.tsc table{margin:0}
+table.t-alt{display:none;width:auto;min-width:60%}
+@media (max-width:1000px){table.t-wide.t10{display:none}table.t-alt.t10{display:table}}
+@media (max-width:700px){table.t-wide{display:none}table.t-alt{display:table}}
+@media (max-width:700px){.dm-w{display:none}.dm-n{display:block}table.stk,table.stk tbody,table.stk tr,table.stk td{display:block;width:100%}table.stk thead{display:none}table.stk tr{border:1px solid var(--line);border-radius:8px;margin:0 0 10px;overflow:hidden;background:var(--card)}table.stk td{border:0;border-top:1px solid var(--line);padding:6px 10px}table.stk td:first-child{border-top:0;background:var(--soft);font-weight:600}table.stk td[data-l]:not(:first-child)::before{content:attr(data-l);display:block;font-size:12px;font-weight:700;color:var(--mut)}}
+@media (max-width:640px){body{font-size:16px}main{padding:10px 12px 88px}.q{padding:12px 13px}h1{font-size:1.32em}h2{font-size:1.16em}.opts.two{grid-template-columns:1fr}table{font-size:14px}th,td{padding:6px 7px}.frow{grid-template-columns:minmax(0,1fr);padding:9px 12px}.flab{font-size:13.5px;color:var(--mut)}.top{gap:5px;padding:6px 8px}.top a,.top .off{padding:5px 9px;font-size:13.5px}.fab{right:10px;bottom:10px;padding:7px 13px;font-size:13px}}
+:root{--navh:52px;--h2h:46px}
+.lg{display:inline}.sh{display:none}
+.sec>h2{position:sticky;top:var(--navh);z-index:3;background:var(--bg);height:var(--h2h);margin:2.2em 0 .6em;padding:12px 0 6px;font-size:1.15em;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-sizing:border-box}
+.sub>h3{position:sticky;top:calc(var(--navh) + var(--h2h));z-index:2;background:var(--bg);margin:1.4em 0 .5em;padding:7px 10px;line-height:1.35;font-size:1em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 6px 6px -6px rgba(0,0,0,.12)}
+[id]{scroll-margin-top:calc(var(--navh) + var(--h2h) + 44px)}
+.sec>h2[id],.sub>h3[id]{scroll-margin-top:var(--navh)}
+.idx{display:none}
+.idx b,.idxp b{display:block;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);margin:4px 8px 8px}
+.idx a,.idxp a{display:flex;justify-content:space-between;gap:8px;text-decoration:none;color:var(--fg);border-radius:6px;padding:5px 8px;font-size:13.5px;line-height:1.35}
+.idx a:hover,.idxp a:hover{background:var(--soft)}
+.idx a.i2,.idxp a.i2{font-weight:700;margin-top:10px;border-top:1px solid var(--line);border-radius:0 0 6px 6px;padding-top:9px}
+.idx a.i3,.idxp a.i3{padding-left:18px;color:var(--fg)}
+.idx .n,.idxp .n{flex:0 0 auto;color:var(--mut);font-size:12px;font-weight:600;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:0 7px;height:fit-content}
+.idxm{position:static;margin-left:auto}
+.idxm>summary{list-style:none;cursor:pointer;white-space:nowrap;padding:6px 12px;border-radius:7px;font-size:14px;line-height:1.2;border:1px solid var(--u);background:var(--u);color:#fff;font-weight:600}
+.idxm>summary::-webkit-details-marker{display:none}
+.idxm>summary::before{content:"\2630  Index"}
+.idxm[open]>summary::before{content:"\2715  Close"}
+.top .idxp a{border:0;background:none;white-space:normal;color:var(--fg);font-size:14px;padding:7px 8px}
+.top .idxp a:hover{background:var(--soft)}
+.top .idxp a.i2{border-top:1px solid var(--line);border-radius:0}
+.idxm[open]>summary{background:var(--card);color:var(--fg)}
+details.idxm>summary::before,details.idxm[open]>summary::before{width:auto;height:auto;border:0;transform:none;display:inline}
+.idxp{position:absolute;left:8px;right:8px;top:100%;margin-top:6px;max-height:62vh;overflow-y:auto;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px;box-shadow:0 8px 24px rgba(0,0,0,.18);z-index:9}
+@media (min-width:1180px){
+ body.has-idx{padding-left:290px}
+ body.has-idx .idx{display:block;position:fixed;left:0;top:var(--navh);bottom:0;width:280px;overflow-y:auto;padding:12px 10px 40px;border-right:1px solid var(--line);background:var(--card);z-index:4}
+ body.has-idx .idxm{display:none}
+}
+@media (min-width:701px) and (max-width:1179px){:root{--navh:60px}}
+@media (max-width:700px){:root{--navh:86px;--h2h:42px}.lg{display:none}.sh{display:inline}.top{height:var(--navh);align-content:flex-start}.sec>h2{font-size:1.02em;padding:11px 0 6px}.sub>h3{font-size:.95em}}
+@media print{.idx,.idxm{display:none}body.has-idx{padding-left:0}.sec>h2,.sub>h3{position:static}}
+.top{display:block;padding:0}
+.top .row1,.top .row2{display:flex;align-items:center;gap:6px;padding:7px 12px;overflow-x:auto;scrollbar-width:none}
+.top .row2{border-top:1px solid var(--line);background:var(--soft)}
+.top .row1{overflow:visible}
+.top .row2 a,.top .row2 .off{flex:0 0 auto}
+.idxm .idxp{left:8px;right:8px}
+.idx details.iu>summary,.idxp details.iu>summary{cursor:pointer;font-weight:700;font-size:13.5px;padding:7px 8px;border-top:1px solid var(--line)}
+.idx a.on,.idxp a.on,.top .idxp a.on{background:var(--u);color:#fff}
+.idx b{margin-top:14px}
+.mrow .mlink{display:flex;justify-content:space-between;gap:10px}
+:root{--navh:98px}
+@media (min-width:701px){:root{--navh:98px}}
+@media (min-width:780px){
+ body.has-idx{padding-left:226px}
+ body.has-idx .idx{display:block;position:fixed;left:0;top:0;bottom:0;width:216px;overflow-y:auto;padding:4px 8px 40px;border-right:1px solid var(--line);background:var(--card);z-index:4}
+ body.has-idx .idxm{display:none}
+}
+@media (max-width:700px){:root{--navh:92px}.top{height:var(--navh)}.top .row1,.top .row2{padding:6px 8px;gap:4px}.top .row1 a,.top .row1 .off{padding:6px 8px}.top .idxm>summary{padding:6px 9px;font-size:13px}}
+@media print{body.has-idx{padding-left:0}.idx{display:none!important}}
+@media print{.top,.jump,.fab{display:none}body{font-size:12pt;background:#fff;color:#000}.q,.box{break-inside:avoid;box-shadow:none}details>summary{display:none}}
+.sbars{margin:10px 0 16px}
+.sbar{display:grid;grid-template-columns:minmax(0,17em) minmax(60px,1fr) 3.6em;gap:10px;align-items:center;margin:6px 0}
+.sbar .sl{line-height:1.3}.sbar .st{height:12px}
+.sbar .st i{display:block;height:100%;background:#3b6fd4;border-radius:0 4px 4px 0}
+.sbar .sv{text-align:right;font-variant-numeric:tabular-nums}
+@media (max-width:560px){.sbar{grid-template-columns:1fr 3.6em;gap:3px 8px}.sbar .sl{grid-column:1/-1}}
+@media print{.sbar .st i{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+/* reading layout shared with the other subjects: compact lines, one idea per line */
+body{font-size:16px;line-height:1.5}
+main{max-width:760px}
+p{margin:5px 0}
+ul,ol{margin:4px 0 8px;padding-left:1.6em}
+li{margin:2px 0;line-height:1.5}
+li>p{margin:2px 0}
+li>ul,li>ol{margin:2px 0}
+.ans{padding-top:8px}
+.ans>p,.qtext>p{margin:5px 0}
+.ans>p>strong:first-child{display:block;margin-bottom:2px}
+math{line-height:1.4;font-size:1.1em}
+math[display=block]{margin:8px 0;padding:2px 0;white-space:nowrap}
+.q{padding:14px 18px;margin:20px 0}
+.qhead{margin-bottom:8px}
+.box{margin:14px 0}
+table{margin:10px 0;line-height:1.45}
+th,td{padding:6px 10px}
+h2{margin:1.8em 0 .6em}
+h3{margin:1.2em 0 .4em}
+/* detailed index: question links under each heading */
+.qn{display:flex;flex-wrap:wrap;gap:4px;padding:3px 8px 8px 12px}
+.idx .qn a,.top .idxp .qn a,.toc .qn a{display:inline-block;font-size:11.5px;line-height:1.2;padding:3px 6px;border:1px solid var(--line);border-radius:5px;background:var(--soft);color:var(--fg);text-decoration:none;white-space:nowrap}
+.idx .qn a:hover,.top .idxp .qn a:hover,.toc .qn a:hover{border-color:var(--u)}
+/* detailed home page */
+.units{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.units a{border:1px solid var(--line);border-left:4px solid var(--c);border-radius:8px;padding:6px 10px;text-decoration:none;color:var(--fg);font-size:14px;background:var(--card)}
+.home.detail{display:block}
+.home.detail .card{margin:16px 0;scroll-margin-top:calc(var(--navh) + 8px)}
+.home.detail .card a.open{display:block;margin:10px 0 0;font-weight:650}
+.toc{margin:6px 0 4px}
+.toc>a{display:flex;justify-content:space-between;gap:8px;margin:0;padding:4px 8px;border:0;background:none;border-radius:6px;font-size:14px;line-height:1.35;text-decoration:none;color:var(--fg)}
+.toc>a.t2{font-weight:650;border-top:1px solid var(--line);border-radius:0;margin-top:4px;padding-top:7px}
+.toc>a.t3{padding-left:20px}
+.toc .n,.idx .n,.idxp .n{color:var(--mut);font-size:12px}
+@media (max-width:640px){body{font-size:16px}.q{padding:12px 12px}}
+.home.detail h3.bm{border:0;padding:0;margin:14px 0 4px;font-size:1em}
+.mrow{border:1px solid var(--line);border-radius:8px;margin:6px 0;padding:2px 8px 4px}
+.home.detail .card .mrow a.mlink{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0;padding:8px 2px 4px;border:0;background:none;text-decoration:none;color:var(--fg)}
+.mrow .toc{margin:0}
+.mrow .toc>summary{font-weight:500;font-size:13.5px;color:var(--mut)}
+.jump.marks a.on{background:var(--u);border-color:var(--u);color:#fff}
+/* headings wrap in full and scroll with the page; only the header stays pinned */
+.sec>h2,.sub>h3{position:static;height:auto;white-space:normal;overflow:visible;text-overflow:clip;box-shadow:none}
+.sub>h3{padding:0 0 0 10px}
+[id],.sec>h2[id],.sub>h3[id]{scroll-margin-top:calc(var(--navh) + 12px)}
+.top .row2 .sh,.top .row1 .sh{display:none}
+.idx b{margin-top:10px}
+.mw .katex,.ans .katex,.qtext .katex{max-width:100%}
+@media (max-width:900px){.top .row2 a,.top .row2 .off{padding:6px 8px;font-size:13px}}
+@media (max-width:700px){.top .row1 .lg,.top .row2 .lg{display:none}.top .row1 .sh,.top .row2 .sh{display:inline}
+ .top .row2 a,.top .row2 .off{flex:1 1 auto;text-align:center;padding:6px 3px;font-size:12.5px}.top .row2{gap:3px}
+ math[display=block]{font-size:.94em}.dm-n math[display=block]{font-size:.86em}.q{padding:12px 10px}
+ main .katex{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;scrollbar-width:thin}
+ .dm-w .katex,.dm-n .katex,main .katex:has(math[display=block]){display:block}}
+@media (min-width:780px){body.has-idx .jump:not(.marks),body.has-idx .units{display:none}}
+@media (max-width:700px){.top:not(:has(.row2)){height:auto}:root:not(:has(.row2)){--navh:52px}}
+.fig{margin:14px 0;padding:10px 10px 6px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.fig svg{display:block;width:100%;height:auto;max-width:560px;margin:0 auto;font-family:system-ui,"Segoe UI",sans-serif}
+.fig figcaption{font-size:13.5px;color:var(--mut);text-align:center;margin-top:4px}
+@media (min-width:780px) and (max-width:900px){.dm-w{display:none}.dm-n{display:block}table.t-wide{display:none}table.t-alt{display:table}}
+table.t-wide.t10 th,table.t-wide.t10 td{padding:5px 4px;font-size:13px}
+table.t-wide.t10 math{font-size:1em}
+/* figures */
+.mrow .mlink{gap:10px}.mrow .mlink .n{white-space:nowrap}
+@media (max-width:420px){li>.katex,p>.katex,li>.mw>.katex,p>.mw>.katex{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}}
+.fig{margin:14px auto;text-align:center}.fig svg{max-width:100%;height:auto}.fig figcaption{font-size:14px;color:var(--mut)}
+.fig svg text{fill:var(--fg)}
+.fig{margin:24px auto}
+.mt,figure{--ink:var(--fg);--mute:var(--mut);--acc:var(--u);--accbg:color-mix(in srgb,var(--u) 14%,var(--card));--def:color-mix(in srgb,#2e8b57 12%,var(--card));--defb:#2e8b57;--frm:color-mix(in srgb,#c58b00 12%,var(--card));--frmb:#c58b00;--exam:color-mix(in srgb,#4a52c9 12%,var(--card));--examb:#6a72e0;--warn:color-mix(in srgb,#c0392b 12%,var(--card));--warnb:#c0392b;--code:var(--soft)}
+.mt{--s:#efe4c8;--w:#d8bd8a;--wt:#dcecf8;--hz:#f7d6b8;--cu:#e0a96d;--tg:#555c63;--nug:#f4c542;--gs:#2d8fd5}
+@media (prefers-color-scheme:dark){.mt{--s:#3a3324;--w:#6b5530;--wt:#173047;--hz:#4a3322;--cu:#8a5a2b;--tg:#aab3ba;--nug:#c99a1c;--gs:#5fb3f0}}
+.mt .box,.mt .def,.mt .frm,.mt .exam,.mt .warn{border-left:5px solid;border-radius:6px;padding:8px 12px;margin:10px 0}
+.mt .box>b:first-child,.mt .def>b:first-child,.mt .frm>b:first-child,.mt .exam>b:first-child,.mt .warn>b:first-child{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+.mt .def{background:var(--def);border-color:var(--defb)}
+.mt .def>b:first-child{color:var(--defb)}
+.mt .frm{background:var(--frm);border-color:var(--frmb)}
+.mt .frm>b:first-child{color:var(--frmb)}
+.mt .exam{background:var(--exam);border-color:var(--examb)}
+.mt .exam>b:first-child{color:var(--examb)}
+.mt .warn{background:var(--warn);border-color:var(--warnb)}
+.mt .warn>b:first-child{color:var(--warnb)}
+.mt .frm code,.mt .f{font:15px/1.5 ui-monospace,Consolas,monospace;background:var(--code);padding:1px 6px;border-radius:4px}
+.mt .tw{overflow-x:auto}
+.mt .flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}
+.mt .flow span{background:var(--accbg);border:1px solid var(--acc);border-radius:8px;padding:4px 10px;font-size:14px}
+.mt .flow i{font-style:normal;color:var(--mute)}
+.mt figure{margin:12px 0;text-align:center}
+.mt figure svg{max-width:100%;height:auto;background:var(--card);border:1px solid var(--line);border-radius:8px}
+.mt figcaption{font-size:13px;color:var(--mute)}
+.mt svg text{fill:var(--ink);font:12px system-ui,sans-serif}
+.mt svg .l{stroke:var(--ink);fill:none;stroke-width:1.6}
+.mt svg .m{fill:var(--accbg);stroke:var(--ink);stroke-width:1.4}
+.mt svg .h{fill:#f0a58a;stroke:var(--ink)}
+.mt svg .a{stroke:var(--acc);fill:none;stroke-width:1.6}
+.mt .star{color:#d98a00;font-weight:700}
+.mt .ans h5{margin:12px 0 2px;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--acc);border-bottom:1px solid var(--line)}
+.mt .def,.mt .frm,.mt .exam,.mt .warn,.mt .box{padding:10px 14px;margin:14px 0}
+.mt .tw{margin:12px 0;border-radius:8px}
+.mt figure{margin:18px 0}
+.mt figure svg{display:block;width:100%;max-width:640px;height:auto;margin:0 auto;padding:8px}
+.mt figcaption{margin-top:6px;font-size:13.5px}
+.mt svg text{font:13px system-ui,-apple-system,"Segoe UI",sans-serif;fill:var(--ink)}
+.mt svg text.sm{font-size:12px}
+.mt svg text.tt{font-size:13.5px;font-weight:700}
+.mt svg .m{fill:var(--accbg);stroke:var(--ink);stroke-width:1.3}
+.mt svg .h{fill:#f0a58a;stroke:var(--ink);stroke-width:1.3}
+.mt svg .h2{fill:#e8957a;stroke:var(--ink);stroke-width:1.3}
+.mt svg .s{fill:var(--s);stroke:var(--ink);stroke-width:1.3}
+.mt svg .w{fill:var(--w);stroke:var(--ink);stroke-width:1.3}
+.mt svg .wt{fill:var(--wt);stroke:var(--ink);stroke-width:1.2;stroke-dasharray:6 4}
+.mt svg .hz{fill:var(--hz);stroke:var(--ink);stroke-width:1.1;stroke-dasharray:5 3}
+.mt svg .cu{fill:var(--cu);stroke:var(--ink);stroke-width:1.3}
+.mt svg .tg{fill:var(--tg);stroke:var(--ink);stroke-width:1}
+.mt svg .wr{fill:#c47b2b;stroke:var(--ink);stroke-width:1}
+.mt svg .nug{fill:var(--nug);stroke:var(--ink);stroke-width:1.2}
+.mt svg .pool{fill:#e8603c;stroke:var(--ink);stroke-width:1}
+.mt svg .arc{fill:#ffd23f;stroke:#c99a00;stroke-width:1}
+.mt svg .fo{fill:#cfe6fb;stroke:#2d8fd5;stroke-width:1.3}
+.mt svg .ff{fill:#fff2c4;stroke:#d9a400;stroke-width:1.2;stroke-dasharray:4 3}
+.mt svg .fi{fill:#fff;stroke:#1d4f91;stroke-width:1.3}
+.mt svg .gs{stroke:var(--gs);stroke-width:2;stroke-dasharray:5 4;fill:none}
+.mt svg .rod{stroke:#8a8f94;stroke-width:5;stroke-linecap:round}
+.mt svg .pl{stroke:var(--ink);stroke-width:1.2;stroke-dasharray:6 4;fill:none;opacity:.75}
+.mt svg .lw{stroke:var(--ink);stroke-width:3;fill:none}
+.mt svg .a{stroke:var(--acc);stroke-width:1.8;fill:none}
+.mt svg .ah{fill:var(--acc)}
+.mt svg .ld{stroke:var(--mute);stroke-width:1}
+.mt .ans h5{font-size:12.5px;margin:16px 0 4px;padding-bottom:3px}
+.mt .ans h5{color:var(--acc)}
+.mt .sketch{border:1px dashed var(--acc);border-radius:8px;padding:8px 12px;margin:8px 0;background:var(--card)}
+.mt .sketch>b:first-child{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--acc);margin-bottom:2px}
+.mt .final{margin:10px 0;padding:10px 14px;border:2px solid var(--acc);border-radius:8px;background:var(--accbg);text-align:center}
+.mt .final code.f{background:none;font-size:16px;font-weight:700}
+.mt svg text.c{text-anchor:middle}
+.mt svg .bx{fill:var(--card);stroke:var(--acc);stroke-width:1.4}
+.mt svg .cav{fill:var(--card);stroke:var(--ink);stroke-width:1.2}
+.mt svg .core{fill:#cbb27e;stroke:var(--ink);stroke-width:1.2}
+.mt svg .coke{fill:#4a4a4a;stroke:var(--ink)}
+.mt svg .dm{fill:#b9c2c9;stroke:var(--ink);stroke-width:1.3}
+.mt svg .w2{fill:#ead5ae;stroke:var(--ink);stroke-width:1.2;stroke-dasharray:4 3}
+.mt svg .fc{fill:#d8c79c;stroke:var(--ink);stroke-width:1;stroke-dasharray:3 3}
+.mt svg .ps{fill:#fffdf3;stroke:none}
+.mt svg .clay{fill:#9c7b4f;stroke:none;opacity:.85}
+.mt svg .refr{fill:#c9b9a6;stroke:var(--ink);stroke-width:1.2}
+.mt svg .foam{fill:#fffbe6;stroke:var(--ink);stroke-width:1.2;stroke-dasharray:3 3}
+.mt svg .gz{fill:#d9d9d9;stroke:none;opacity:.9}
+.mt svg .cr{stroke:#d0312d;stroke-width:2.2;fill:none}
+.mt svg .crf{fill:#d0312d;stroke:none}
+.mt svg .hs{fill:none;stroke:#d0312d;stroke-width:1.6;stroke-dasharray:3 2}
+.mt svg .l{stroke:var(--ink);stroke-width:1.5;fill:none}
+.mt svg .fx{fill:#e3d48f;stroke:var(--ink);stroke-width:1}
+.mt svg .sg{fill:#8c7a5a;stroke:var(--ink);stroke-width:1}
+.mt svg .c2{stroke:#d9822b;stroke-width:2;fill:none}
+.mt svg .crb{fill:#e8705a;stroke:var(--ink);stroke-width:1.2}
+.mt svg .pld{fill:none;stroke:var(--ink);stroke-width:1.2;stroke-dasharray:5 4}
+.mt svg .flw{stroke:#5b3a1e;stroke-width:1.2;fill:none}
+.mt svg .bxs{fill:#fff3b0;stroke:var(--acc);stroke-width:2}
+.mt svg .oxy{fill:#3a3f44;stroke:var(--ink)}
+.mt svg .ace{fill:#7a2230;stroke:var(--ink)}
+.mt svg .hoseO{stroke:#2a7a2a;stroke-width:3;fill:none}
+.mt svg .hoseA{stroke:#c0392b;stroke-width:3;fill:none}
+.mt svg .brz{fill:#c88a3a;stroke:var(--ink);stroke-width:1.2}
+.mt svg .arm{stroke:#6b7780;stroke-width:12;stroke-linecap:round}
+.mt svg .arm2{stroke:#6b7780;stroke-width:6;stroke-linecap:round}
+.mt svg .beam{fill:#3d8fe0;stroke:none}
+.mt svg .beamL{stroke:#e0312d;stroke-width:3}
+.mt svg .beamF{fill:#e0312d;opacity:.35;stroke:none}
+.mt svg .gl{fill:none;stroke:var(--gs);stroke-width:1.4;stroke-dasharray:4 3}
+.mt figure svg{display:block;width:100%;max-width:640px;height:auto;margin:0 auto;padding:8px}
+.mt svg .bx,.mt svg .cav{fill:var(--card)}
+.mt .box{overflow:visible}
+.mt figure{overflow-x:auto}
+.mt .tw{overflow-x:auto}
+.mcqq{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:14px 0}
+@media (max-width:720px){.mt figure svg{min-width:480px;padding:4px}}
+:root{--u:#b5652a}:root{--u:#b5652a}</style></head><body id="top" class="has-idx"><nav class="top"><div class="row1"><a href="index.html">Home</a><a href="Unit-1_Notes.html"><span class="lg">Unit </span><span class="sh">U</span>1</a><a href="Unit-2_Notes.html" class="on"><span class="lg">Unit </span><span class="sh">U</span>2</a><a href="Unit-3_Notes.html"><span class="lg">Unit </span><span class="sh">U</span>3</a><a href="Unit-4_Notes.html"><span class="lg">Unit </span><span class="sh">U</span>4</a><a href="PYQ_Home.html">PYQ</a><details class="idxm"><summary></summary><div class="idxp"><b>On this page</b><a class="i2" href="#n-map">0. The unit in one view</a><a class="i2" href="#u2a">1. Nature of plastic deformation</a><a class="i2" href="#u2b">2. Recrystallisation, hot working and cold working ★</a><a class="i2" href="#u2c">3. Forging</a><a class="i2" href="#u2d">4. Forging operations and equipment ★</a><a class="i2" href="#u2e">5. Types of forging</a><a class="i2" href="#u2f">6. Forging design and defects</a><a class="i2" href="#u2g">7. Rolling</a><a class="i2" href="#u2h">8. Rolling mechanics ★</a><a class="i2" href="#u2i">9. Rolling defects ★</a><a class="i2" href="#u2j">10. Residual stress ★</a><a class="i2" href="#u2k">11. Other topics from the Q&amp;A</a><a class="i2" href="#n-tips">What to prepare, and exam tips</a><a class="i2" href="#u2r">Quick revision</a></div></details></div><div class="row2"><a href="Unit-2_Notes.html" class="on">Notes</a><span class="off"><span class="lg">Formula Sheet</span><span class="sh">Formulas</span></span><a href="Unit-2_Question-Bank-Solved.html"><span class="lg">Question Bank</span><span class="sh">QB</span></a><a href="PYQ_Unit-2.html">PYQs</a><a href="Unit-2_Derivations.html">Derivations</a><span class="off"><span class="lg">Marks-wise</span><span class="sh">Marks</span></span></div></nav><aside class="idx"><b>On this page</b><a class="i2" href="#n-map">0. The unit in one view</a><a class="i2" href="#u2a">1. Nature of plastic deformation</a><a class="i2" href="#u2b">2. Recrystallisation, hot working and cold working ★</a><a class="i2" href="#u2c">3. Forging</a><a class="i2" href="#u2d">4. Forging operations and equipment ★</a><a class="i2" href="#u2e">5. Types of forging</a><a class="i2" href="#u2f">6. Forging design and defects</a><a class="i2" href="#u2g">7. Rolling</a><a class="i2" href="#u2h">8. Rolling mechanics ★</a><a class="i2" href="#u2i">9. Rolling defects ★</a><a class="i2" href="#u2j">10. Residual stress ★</a><a class="i2" href="#u2k">11. Other topics from the Q&amp;A</a><a class="i2" href="#n-tips">What to prepare, and exam tips</a><a class="i2" href="#u2r">Quick revision</a></aside><main><h1>Unit 2: Metal Forming - Forging and Rolling - Notes</h1><p>Manufacturing Technology 1 (UE25ME252A)</p><div class="jump"><a href="#n-map">0. The unit in one view</a><a href="#u2a">1. Nature of plastic deformation</a><a href="#u2b">2. Recrystallisation, hot working and cold working &#9733;</a><a href="#u2c">3. Forging</a><a href="#u2d">4. Forging operations and equipment &#9733;</a><a href="#u2e">5. Types of forging</a><a href="#u2f">6. Forging design and defects</a><a href="#u2g">7. Rolling</a><a href="#u2h">8. Rolling mechanics &#9733;</a><a href="#u2i">9. Rolling defects &#9733;</a><a href="#u2j">10. Residual stress &#9733;</a><a href="#u2k">11. Other topics from the Q&amp;A</a><a href="#n-tips">What to prepare, and exam tips</a><a href="#u2r">Quick revision</a></div><div class="mt"><section class="sec"><h2 id="n-map">0. The unit in one view</h2><p>Unit 2 asks how metal is shaped by squeezing: deformation, hot and cold working, forging and rolling.</p><div class="tsc"><table><tr><th>Topics</th></tr><tr><td><a href="#u2a">1. Nature of plastic deformation</a></td></tr><tr><td><a href="#u2b">2. Recrystallisation, hot working and cold working</a></td></tr><tr><td><a href="#u2c">3. Forging</a></td></tr><tr><td><a href="#u2d">4. Forging operations and equipment</a></td></tr><tr><td><a href="#u2e">5. Types of forging</a></td></tr><tr><td><a href="#u2f">6. Forging design and defects</a></td></tr><tr><td><a href="#u2g">7. Rolling</a></td></tr><tr><td><a href="#u2h">8. Rolling mechanics</a></td></tr><tr><td><a href="#u2i">9. Rolling defects</a></td></tr><tr><td><a href="#u2j">10. Residual stress</a></td></tr><tr><td><a href="#u2k">11. Other topics from the Q&amp;A</a></td></tr></table></div><p>Then use the <a href="Unit-2_Question-Bank-Solved.html">question bank</a>, <a href="PYQ_Unit-2.html">previous year questions</a>, <a href="Unit-2_Derivations.html">derivations</a>.</p>
+</section><section class="sec"><h2 id="u2a">1. Nature of plastic deformation</h2>
+<div class="def"><b>Definition</b>Deformation is a macroscopic change in the size and shape of a material under mechanical loading, thermal loading or phase transformation. Mechanically it is <b>elastic</b> or <b>plastic</b>.</div>
+<ul><li><b>Elastic deformation:</b> when the stress does not exceed the yield strength the deformation is non-permanent; when the stress is removed the material returns to its original size and shape. Stress and strain are proportional (Hooke's law).</li>
+<li><b>Plastic deformation:</b> when the stress goes above the yield point the material deforms much more quickly and <b>permanently</b>. On a stress-strain curve point A is the proportional limit (the straight line ends) and point B is the yield strength (elastic limit). Beyond B is the plastic region where strain is permanent; with further deformation cracks can form and grow until fracture.</li></ul>
+<h4>Mechanism: why a metal deforms plastically</h4>
+<p>The basic mechanism is the <b>movement of dislocations</b>. In the elastic region the applied stress is too low to move dislocations, so atomic bonds only stretch for a while and return when the stress is removed. In the plastic region the stress is high enough to move dislocations: atomic bonds stretch and break and re-form, and atomic planes <b>shear over each other</b>, so the shape change remains. A real crystal deforms at far less stress than a perfect crystal because dislocations let the planes slip one row at a time rather than all at once.</p>
+<ul><li><b>Edge dislocation:</b> an extra half-plane of atoms inserted into the lattice, creating a local distortion.</li>
+<li><b>Screw dislocation:</b> a helical arrangement of atoms around a central axis.</li>
+<li><b>Slip:</b> the most common mode: dislocations move along particular slip planes in slip directions (the close-packed planes and directions).</li>
+<li><b>Twinning:</b> part of the lattice shifts to give a mirror-image region of the crystal structure. It is common in HCP metals and at low temperature or high strain rate.</li></ul>
+<h4>Factors influencing plastic deformation <span class="star">&#9733;</span></h4>
+<ul><li><b>Temperature:</b> high temperature raises dislocation mobility, so the metal is more ductile and easier to deform. At low temperature a metal may become brittle and fracture.</li>
+<li><b>Strain rate:</b> a higher rate of loading gives higher strength (dislocations have less time to move) but may reduce ductility; a low rate gives more plastic deformation.</li>
+<li><b>Material composition:</b> alloying elements and impurities can strengthen a metal by blocking dislocations, or increase ductility by giving more slip systems.</li>
+<li><b>Microstructure:</b> size, shape and distribution of grains and phases. Fine grains give higher strength; the grain boundaries block dislocations.</li></ul>
+<p><b>Strain (work) hardening:</b> as plastic deformation continues the dislocations multiply and tangle, so the strength and hardness rise and ductility falls. Expressed as <code class="f">&sigma; = K&epsilon;<sup>n</sup></code> (K strength coefficient, n strain-hardening exponent). Applications of plastic deformation: forging, rolling, extrusion and other metalworking processes.</p>
+<p><b>Effect of strain rate in forming (Q&amp;A):</b> higher strain rate increases yield and tensile strength and flow stress (dislocations pile up faster than they can rearrange, "incomplete dynamic recovery"); the effect on ductility varies; at very high rates adiabatic heating and deformation twins appear. The effect depends on alloy, microstructure and temperature.</p>
+
+</section><section class="sec"><h2 id="u2b">2. Recrystallisation, hot working and cold working <span class="star">&#9733;</span></h2>
+<div class="def"><b>Recrystallisation</b>When a cold-worked metal is heated, new strain-free grains form and grow, replacing the deformed grains. Heating proceeds through three stages: <b>recovery</b> (internal stress is relieved, no change in grain shape), <b>recrystallisation</b> (new equiaxed grains nucleate and strength drops, ductility returns) and <b>grain growth</b> (grains coarsen if heating continues). The <b>recrystallisation temperature</b> is the temperature at which recrystallisation is complete in about one hour; for pure metals it is about 0.3-0.4 of the melting point (absolute scale), and for alloys about 0.5.</div>
+<p><b>Significance in metal forming:</b> it divides forming into <b>hot working</b> (above it) and <b>cold working</b> (below it). Above this temperature the strain hardening is removed as fast as it forms, so very large deformation is possible with low force and no cracking. The recrystallisation temperature also decides the finishing temperature in forging and the annealing temperature between cold working passes.</p>
+<div class="tw"><div class="tsc"><table><tr><th></th><th>Hot working</th><th>Cold working</th></tr>
+<tr><td>Temperature</td><td>Above recrystallisation temperature</td><td>Below it (room temperature)</td></tr>
+<tr><td>Force and power</td><td>Low, metal is soft</td><td>High</td></tr>
+<tr><td>Strain hardening</td><td>None; recrystallisation removes it</td><td>Yes: strength and hardness rise, ductility falls</td></tr>
+<tr><td>Surface and tolerance</td><td>Scale and oxidation; rough finish; thermal contraction on cooling, so <b>close tolerance cannot be maintained</b></td><td>Good finish and close tolerance</td></tr>
+<tr><td>Structure</td><td>Refined, equiaxed grain; casting defects (blowholes, porosity) are closed up; grain flow</td><td>Distorted, elongated grains; directional properties; residual stress</td></tr>
+<tr><td>Amount of deformation</td><td>Very large in one operation</td><td>Limited by ductility; intermediate annealing needed</td></tr>
+<tr><td>Cost</td><td>Furnace and fuel, die wear, scale loss</td><td>No heating (saves energy), higher forces</td></tr>
+<tr><td>Examples</td><td>Hot rolling, hot forging, hot extrusion</td><td>Cold rolling, wire drawing, cold forging</td></tr></table></div></div>
+<p><b>Advantages of cold working (Q&amp;A):</b> greater accuracy and closer tolerance; better surface finish; higher strength and hardness from strain hardening; grain flow gives desirable directional properties; no heating, so lower cost and higher production rates. <b>Limitations:</b> higher forces and power; the starting surface must be free of scale and dirt; the ductility and strain hardening of the metal limit the amount of forming.</p>
+<p><b>Why close tolerances are not possible in hot working:</b> (i) oxidation and scale form on the hot surface; (ii) the work expands when hot and contracts on cooling by an amount that is hard to control; (iii) non-uniform cooling; (iv) die wear and difficult lubrication at high temperature.</p>
+<p><b>Effects of strain hardening:</b> yield strength, tensile strength and hardness increase; ductility and toughness decrease; this limits further cold working until the metal is annealed.</p>
+<p><b>Warm working:</b> between the two; lower force than cold working and better finish and accuracy than hot working.</p>
+<p><b>Friction and lubrication in metal forming (Q&amp;A):</b> friction arises from the close contact of the tool and work under high pressure. It is undesirable because it retards metal flow (residual stress and defects), increases forces and power, and wears tools so accuracy is lost. If the coefficient of friction is large enough, <b>sticking</b> occurs. Lubricant choice depends on the process, whether the work is hot or cold, the work material, chemical reactivity, toxicity, ease of application, flammability and cost. Cold working uses mineral oils, fats and fatty oils, water-based emulsions and soaps. Hot working may be dry (hot rolling of steel, extrusion of aluminium) or use mineral oils, graphite and glass.</p>
+
+</section><section class="sec"><h2 id="u2c">3. Forging</h2>
+<div class="def"><b>Definition</b>Forging is a manufacturing process that uses heat and high pressure (compressive force from hammering or pressing) to shape metal into the desired form. When heated, the metal becomes malleable. Most forgings today are made on electrically powered presses.</div>
+<p><b>Why forging gives strong parts:</b> deformation refines and elongates the grains along the shape of the part (<b>grain flow</b>), closes internal voids and removes defects inherited from casting. Grains and inclusions are elongated in the direction of metal flow. Mechanical properties are best along the flow lines, so the part can be designed with the flow lines in the critical direction.</p>
+<p><b>Materials:</b> alloy steel, carbon steel, aluminium, brass, copper, duplex steel, nickel, stainless steel, titanium and tool steel. Cast iron, some high-carbon steels and other brittle alloys are unsuitable because they cannot withstand impact loads. <b>Forgeability</b> = the ability of a metal to be deformed by forging without cracking.</p>
+<p><b>Advantages:</b> refined grain structure, higher fatigue resistance and strength; free from porosity, cracks and blowholes; mass production with little excess metal. <b>Applications:</b> aerospace, automotive, oil and gas: crankshafts, connecting rods, high-pressure valves, ball joints, cams, gears.</p>
+<h4>Forging process steps</h4>
+<div class="flow"><span>Die design and manufacture</span><i>&rarr;</i><span>Billet / ingot preparation</span><i>&rarr;</i><span>Heating</span><i>&rarr;</i><span>Forging</span><i>&rarr;</i><span>Heat treatment</span><i>&rarr;</i><span>Cooling</span><i>&rarr;</i><span>Finishing</span></div>
+<h4>Classification by temperature <span class="star">&#9733;</span></h4>
+<div class="tw"><div class="tsc"><table><tr><th></th><th>Hot forging</th><th>Warm forging</th><th>Cold forging</th></tr>
+<tr><td>Temperature</td><td>Above the recrystallisation temperature</td><td>Above room temperature, below the recrystallisation temperature</td><td>Room temperature</td></tr>
+<tr><td>What happens</td><td>Microstructure relieves internal stresses and forms new grains: better strength and ductility. Complex shapes possible.</td><td>Metal is pliable but more resistant than hot metal.</td><td>Metal is not heated; compressive force shapes it directly (rolling, pressing, drawing, heading, extruding).</td></tr>
+<tr><td>Force</td><td>Low</td><td>Higher than hot</td><td>Highest; high-tonnage presses</td></tr>
+<tr><td>Finish and accuracy</td><td>Low precision, rough finish; risk of oxidation, decarburisation, burning</td><td>Smoother and more precise than hot forging</td><td>Superior finish, high dimensional accuracy, finished parts, simple to automate</td></tr>
+<tr><td>Drawback</td><td>Scale, loss of tolerance, extra heat treatment, risk of warping</td><td>Needs more force</td><td>Cracking because of low plasticity, residual stress, work hardening</td></tr></table></div></div>
+<p><b>Hot vs cold forging benefits (Q&amp;A):</b> cold forging gives near-net shapes with the weight of the part equal to the starting weight, no waste, little finishing, good accuracy and surface quality, high production rates and long die life; bars are annealed beforehand so no extra heat treatment is needed. Hot forging gives optimum yield strength, low hardness and high ductility, needed for complex parts. The choice is usually economic: depends on the function of the part, industry and production volume.</p>
+<p><b>Importance of heating and finishing temperature:</b> the <i>heating (forging) temperature</i> must be high enough for good plasticity and low force but below the temperature where the metal burns or grains grow too large. The <i>finishing temperature</i> must stay above the recrystallisation temperature so that the final blows refine the grain and no work hardening remains; if forging is continued at too low a temperature, surface cracks occur and the metal must be reheated. Overheating gives coarse grain and oxidation; too low gives cracks.</p>
+
+</section><section class="sec"><h2 id="u2d">4. Forging operations and equipment <span class="star">&#9733;</span></h2>
+<figure><svg viewBox="0 0 560 196" role="img" aria-label="Forging operations"><text x="20" y="20" class="tt">Upsetting</text><rect class="m" x="50" y="44" width="90" height="14"/><rect class="h" x="62" y="58" width="66" height="62"/><rect class="m" x="50" y="120" width="90" height="14"/><line class="a" x1="150" y1="30" x2="150.0" y2="42.0"/><polygon class="ah" points="150,50 154.0,42.0 146.0,42.0"/><text x="20" y="162" class="sm">Height falls,</text><text x="20" y="178" class="sm">cross-section rises</text><text x="200" y="20" class="tt">Drawing out</text><rect class="h" x="200" y="80" width="160" height="22"/><rect class="m" x="262" y="56" width="32" height="24"/><rect class="m" x="262" y="102" width="32" height="24"/><text x="200" y="162" class="sm">Length rises, area falls</text><text x="200" y="178" class="sm">(hammered in steps)</text><text x="390" y="20" class="tt">Fullering</text><path class="h" d="M390 78 H452 L465 90 L478 78 H540 V106 H478 L465 94 L452 106 H390 Z"/><path class="m" d="M450 46 H480 L465 84 Z"/><path class="m" d="M450 138 H480 L465 100 Z"/><text x="390" y="162" class="sm">Fuller necks the bar</text><text x="390" y="178" class="sm">(local reduction)</text></svg><figcaption>Three basic forging operations (schematic).</figcaption></figure>
+<ul><li><b>Drawing out:</b> reduces the cross-section and increases the length; the bar is hammered between flat dies in steps and turned.</li>
+<li><b>Upsetting:</b> reduces the length and increases the cross-section by compressing along the axis (heads of bolts, valves). To avoid buckling the unsupported length should not be more than about 3 times the diameter.</li>
+<li><b>Fullering (necking):</b> local reduction of section with a rounded fuller tool, to distribute metal before the main operation or to prepare a neck.</li>
+<li><b>Edging:</b> shapes the ends of the stock or gathers metal at a certain place.</li>
+<li><b>Cogging:</b> drawing out a bar between flat dies (or with claws holding the work and manipulators approaching from two or four directions); each bite reduces the thickness along the length.</li>
+<li>Others: bending, punching, piercing, flattening, swaging.</li></ul>
+<p><b>Equipment:</b> <b>hammers</b> (power or drop hammers up to 50,000 lb driving force) give controlled high-pressure impact blows; <b>presses</b> (mechanical or hydraulic, up to 50,000 tons) squeeze the metal gradually; <b>upsetters</b> are horizontal forging presses for upsetting; <b>ring rollers</b> roll a hollow ring into a seamless ring with no welding. <b>Smith forging tools:</b> anvil (support), tongs, fullers, swages, flatters, hot chisel, drifts.</p>
+<p><b>Heating and finishing:</b> described in section 3. After forging: cooling slowly to avoid residual stress and flakes.</p>
+
+</section><section class="sec"><h2 id="u2e">5. Types of forging</h2>
+<p>Forging methods are chosen by layout, type of parts, automation and equipment: drop forging (open die and closed die), press forging, upset forging, automatic hot forging, roll forging, rolled-ring forging, precision (cold) forging, isothermal forging, induction forging and swaging.</p>
+<h4>Open die forging (drop forging, smith forging) <span class="star">&#9733;</span></h4>
+<p>A <b>drop hammer</b> is released onto the workpiece from a height. The workpiece lies on a stationary anvil and the forces from repeated impacts gradually compress it. In <b>open die</b> forging there is no die above the work and no cavity; the hammer touches the workpiece directly and the shape is formed by blows and turning. A variation is <b>cogging</b>. Used for large parts, custom shapes and small lots. <b>Advantages:</b> improved fatigue resistance, continuous grain flow, longer part life, increased strength, less chance of voids, finer grain, custom shape ability.</p>
+<h4>Closed die (impression die) forging <span class="star">&#9733;</span></h4>
+<p>The workpiece is enclosed within the die. The desired final shape is cut as a cavity (impression) in one or both dies (upper and lower). As the hammer or press moves the top die, the metal is forced to fill the cavity. The excess metal squeezes out as <b>flash</b> between the die faces into the gutter; the flash cools quickly and so resists flow, which helps to build pressure and fill the cavity. After forging the flash is removed by trimming (a trimming die in a press). <b>Advantages:</b> tight tolerance and complex shapes, more precise and consistent impressions, better surface finish, less machining, cost-effective for large production runs.</p>
+<figure><svg viewBox="0 0 560 200" role="img" aria-label="Open die and closed die forging"><text x="30" y="20" class="tt">Open die</text><rect class="m" x="40" y="34" width="190" height="30"/><text x="92" y="54" class="sm">Upper flat die</text><rect class="h" x="85" y="64" width="100" height="50"/><text x="104" y="94" class="sm">Workpiece</text><rect class="m" x="40" y="114" width="190" height="30"/><text x="92" y="134" class="sm">Lower flat die</text><line class="a" x1="60" y1="89" x2="38.0" y2="89.0"/><polygon class="ah" points="30,89 38.0,93.0 38.0,85.0"/><line class="a" x1="210" y1="89" x2="232.0" y2="89.0"/><polygon class="ah" points="240,89 232.0,85.0 232.0,93.0"/><text x="30" y="172" class="sm">Metal is free to flow sideways</text><text x="310" y="20" class="tt">Closed (impression) die</text><path class="m" d="M320 34 H520 V76 H460 V62 H380 V76 H320 Z"/><text x="466" y="56" class="sm">Upper die</text><path class="m" d="M320 96 H380 V110 H460 V96 H520 V144 H320 Z"/><text x="466" y="128" class="sm">Lower die</text><rect class="h" x="380" y="62" width="80" height="48"/><text x="404" y="90" class="sm">Work</text><rect class="h" x="330" y="82" width="50" height="8"/><rect class="h" x="460" y="82" width="50" height="8"/><text x="516" y="90" class="sm">Flash</text><text x="310" y="172" class="sm">Metal fills the impression;</text><text x="310" y="188" class="sm">excess squeezes out as flash.</text></svg><figcaption>Open die and closed die forging (schematic).</figcaption></figure>
+<div class="tw"><div class="tsc"><table><tr><th>Open die</th><th>Closed die</th></tr>
+<tr><td>Metal shaped in open space between flat dies</td><td>Metal enclosed in shaped dies under high pressure</td></tr>
+<tr><td>Can make large parts; custom shapes</td><td>Best for small parts; limited to the die shape</td></tr>
+<tr><td>Lower accuracy, more machining</td><td>Tighter tolerance, better finish</td></tr>
+<tr><td>Economic for low volume</td><td>Economic for high volume</td></tr>
+<tr><td>No flash</td><td>Flash formed and trimmed</td></tr></table></div></div>
+<p><b>Features of a closed die <span class="tag">Textbook add-on</span> <span class="star">&#9733;</span>:</b> upper and lower die halves; <b>parting line</b> (where the dies meet, kept in one plane); <b>draft</b> on the cavity walls for removal of the forging; <b>fillet and corner radii</b> for metal flow and long die life; <b>rib</b> (thin projection) and <b>web</b> (thin plate-like section); <b>flash region</b> made of a <b>land</b> (narrow gap that restricts flow) and a <b>gutter</b> (pocket to collect the excess flash); fuller, edger and blocker impressions in multi-impression dies.</p>
+<h4>Drop forging vs press forging <span class="star">&#9733;</span></h4>
+<div class="tw"><div class="tsc"><table><tr><th></th><th>Drop (hammer, impact) forging</th><th>Press forging</th></tr>
+<tr><td>Force</td><td>Rapid impact from a falling ram</td><td>Slowly and gradually increasing squeeze (mechanical or hydraulic ram)</td></tr>
+<tr><td>Deformation</td><td>Mostly near the surface; metal flows as far as the energy lasts; noise and vibration</td><td>Deeper, uniform deformation through the whole section</td></tr>
+<tr><td>Speed, use</td><td>Small and medium parts; fast</td><td>Large volume, high precision and large parts</td></tr></table></div></div>
+<h4>Other methods</h4>
+<ul><li><b>Upset forging:</b> plastically deforms the end of a long bar to gather metal at one place (bolt heads, valves); a horizontal press.</li>
+<li><b>Roll forging:</b> round or flat bar is reduced in thickness and increased in length between cylindrical or semi-cylindrical rolls with grooves; used for axles, tapered levers and leaf springs.</li>
+<li><b>Rolled-ring forging:</b> a pierced disc is rolled between a drive roll and a mandrel to make a seamless ring.</li>
+<li><b>Precision (cold) forging, isothermal forging, induction forging (induction-heated billets), swaging.</b></li></ul>
+
+</section><section class="sec"><h2 id="u2f">6. Forging design and defects</h2>
+<h4>Design considerations</h4>
+<ul><li>A forging can be made in almost any shape, but metal flows smoothly in simple shapes. The estimated forging load and energy should be considered. The design must take account of machining locations, machining operations and the function of the part.</li>
+<li>Keep <b>fibre (grain flow) lines parallel to tensile forces and perpendicular to shear forces</b>; give an adequate <b>draft angle</b>; keep the <b>parting line in one plane</b> as far as possible; provide adequate <b>fillet and corner radii</b>; avoid ribs and thin sections.</li>
+<li><b>Material:</b> steel for strength, toughness and wear resistance (high carbon: hard but brittle; low carbon: ductile but lower strength); aluminium for lightness and corrosion resistance but lower strength, so wall thickness and geometry must be chosen with care.</li>
+<li><b>Size:</b> larger components use open die; small precise parts use closed die. <b>Tolerance</b> is the allowable variation in dimension; it is vital for fit.</li>
+<li><b>Factors influencing the design of a forging:</b> shape and size, grade and composition of metal, quantity required, subsequent processing and heat treatment, end use.</li></ul>
+<h4>Forging defects <span class="star">&#9733;</span></h4>
+<div class="tw"><div class="tsc"><table><tr><th>Defect</th><th>What it is</th><th>Cause</th><th>Remedy</th></tr>
+<tr><td>Unfilled section</td><td>Part of the die cavity is not filled</td><td>Poor die design or layout, too little raw material, poor heating, poor technique</td><td>Better die design and heating; enough material</td></tr>
+<tr><td>Scale pits</td><td>Small pits or cracks on the surface from oxide scale pressed in</td><td>Improper cleaning of the surface; forging in the open</td><td>Clean the surface and remove debris</td></tr>
+<tr><td>Cold shut</td><td>Small cracks at corners where folded metal does not fuse</td><td>Badly designed die, sharp corners, excessive cooling after forging</td><td>Increase the die fillet radius; proper temperature</td></tr>
+<tr><td>Die shift</td><td>Top and bottom of the forging displaced (mismatch)</td><td>Upper and lower dies not aligned</td><td>Align the dies correctly</td></tr>
+<tr><td>Flakes</td><td>Internal cracks that lower strength</td><td>Quick cooling of the forging (hydrogen)</td><td>Slow, controlled cooling</td></tr>
+<tr><td>Improper grain growth</td><td>Grain flow disturbed</td><td>Improper metal flow in the die</td><td>Improved die design</td></tr>
+<tr><td>Surface cracking</td><td>Cracks on the surface</td><td>Forging at too low a temperature</td><td>Work at the right temperature</td></tr>
+<tr><td>Residual stress</td><td>Locked-in stress causing distortion</td><td>Improper (rapid) cooling</td><td>Slow cooling, stress relieving</td></tr>
+<tr><td>Cracking at the flash</td><td>Cracks entering the part when flash is trimmed</td><td>Flash too thin</td><td>Correct flash thickness</td></tr>
+<tr><td>Internal cracks</td><td>Cracks inside the forging</td><td>Secondary tensile stresses in forging</td><td>Proper die design</td></tr></table></div></div>
+
+</section><section class="sec"><h2 id="u2g">7. Rolling</h2>
+<div class="def"><b>Definition</b>Rolling is a metal-forming process in which a workpiece (slab or plate) is passed between two rolls rotating in opposite directions. The compressive forces from the rolls reduce its thickness (or diameter). The rotating rolls draw the slab into the gap by friction and compress it. Volume stays constant, so the length and width increase as thickness decreases.</div>
+<p>Rolling is a bulk forming process (also used in sheet forming). Metals commonly rolled: steel, aluminium, magnesium, copper and their alloys. It gives high production rate, good grain structure and finish, and is economical when long lengths of uniform cross-section are needed (more than forging). Set-up cost of a rolling mill is high. Plain or grooved rolls are used depending on the shape of the product.</p>
+<h4>Terminology of rolled products</h4>
+<div class="tw"><div class="tsc"><table><tr><th>Term</th><th>Meaning (from your notes)</th></tr>
+<tr><td>Ingot</td><td>Starting metal from casting, input to primary rolling</td></tr>
+<tr><td>Bloom</td><td>First rolled product of the ingot, cross-section more than 230 cm<sup>2</sup></td></tr>
+<tr><td>Billet</td><td>Obtained by further rolling of the bloom, cross-section more than 1600 mm<sup>2</sup></td></tr>
+<tr><td>Slab</td><td>Hot-rolled ingot, area greater than 100 cm<sup>2</sup>, width at least twice the thickness</td></tr>
+<tr><td>Plate</td><td>Mill product more than 6 mm thick</td></tr>
+<tr><td>Sheet</td><td>Less than 6 mm thick and more than 600 mm wide</td></tr>
+<tr><td>Strip</td><td>Less than 6 mm thick and less than 600 mm wide</td></tr>
+<tr><td>Foil</td><td>Thin strip, maximum thickness about 1.5 mm</td></tr>
+<tr><td>Bar, wire</td><td>Bar: uniform circular cylinder; wire: bar of small cross-section (up to about 9.5 mm)</td></tr></table></div></div>
+<h4>Stages of rolling</h4>
+<ul><li><b>Primary rolling:</b> ingot to simple stock such as blooms and slabs; refines structure, improves properties and removes internal defects.</li>
+<li><b>Hot rolling</b> (above the recrystallisation temperature): blooms and slabs to plate, sheet, bar, rod, rail, pipe; large deformation; the product is free of residual stress but has scale and poorer dimensional accuracy.</li>
+<li><b>Cold rolling</b> (below the recrystallisation temperature): final finishing; sheet, strip, foil with high strength, good finish and accuracy.</li></ul>
+<p><b>Typical products:</b> plates, sheets, strips, bars, rods, rails, structural sections (I, H, channel, angle), pipes, ball-bearing balls, turbine parts.</p>
+<h4>Types of rolling mills (stand arrangement) <span class="star">&#9733;</span></h4>
+<figure><svg viewBox="0 0 560 212" role="img" aria-label="Types of rolling mills"><text x="40" y="18" class="tt">Two-high</text><text x="170" y="18" class="tt">Three-high</text><text x="316" y="18" class="tt">Four-high</text><text x="462" y="18" class="tt">Cluster</text><rect class="h" x="20" y="88" width="100" height="8"/><circle class="m" cx="70" cy="58" r="28"/><circle class="m" cx="70" cy="126" r="28"/><rect class="h" x="160" y="67" width="100" height="6"/><rect class="h" x="160" y="115" width="100" height="6"/><circle class="m" cx="210" cy="46" r="20"/><circle class="m" cx="210" cy="94" r="20"/><circle class="m" cx="210" cy="142" r="20"/><rect class="h" x="300" y="100" width="100" height="6"/><circle class="m" cx="350" cy="48" r="24"/><circle class="m" cx="350" cy="86" r="14"/><circle class="m" cx="350" cy="120" r="14"/><circle class="m" cx="350" cy="158" r="24"/><text x="378" y="52" class="sm">backup</text><text x="368" y="90" class="sm">work</text><rect class="h" x="440" y="96" width="100" height="8"/><circle class="m" cx="490" cy="83" r="12"/><circle class="m" cx="490" cy="117" r="12"/><circle class="m" cx="476" cy="59" r="12"/><circle class="m" cx="504" cy="59" r="12"/><circle class="m" cx="476" cy="141" r="12"/><circle class="m" cx="504" cy="141" r="12"/><text x="20" y="204" class="sm">Small work rolls need large backup rolls so they do not bend under load.</text></svg><figcaption>Two-high, three-high, four-high and cluster mills (schematic).</figcaption></figure>
+<div class="tw"><div class="tsc"><table><tr><th>Mill</th><th>Description</th><th>Remarks</th></tr>
+<tr><td><b>Two-high</b></td><td>Two rolls rotating in opposite directions, diameter about 0.6-1.4 m.</td><td><b>Non-reversing</b>: rolls rotate one way, the slab always moves from entry to exit. <b>Reversing</b>: the rotation is reversed after each pass so the slab passes both ways through the same rolls; about 25-30 passes to convert ingot to bloom.</td></tr>
+<tr><td><b>Three-high</b></td><td>Three rolls one above the other (top and bottom rotate in the same direction, middle opposite). Roll direction is not changed.</td><td>Two rolls are used per pass: the top two for the first reduction; the metal is shifted to the bottom two for the next. More productive than two-high.</td></tr>
+<tr><td><b>Four-high</b></td><td>Two small <b>work rolls</b> in contact with the metal and two large <b>backup rolls</b> behind them.</td><td>Small rolls reduce the contact area, so the roll force and power; backup rolls prevent the elastic deflection (bending) of the small rolls that would give non-uniform thickness. Used for sheet.</td></tr>
+<tr><td><b>Cluster</b></td><td>Small work rolls supported by two or more backup rolls each.</td><td>Mostly cold rolling of thin hard strip.</td></tr>
+<tr><td><b>Multi-high</b></td><td>Two small work rolls, an intermediate row of driving rolls and a row of backup rolls.</td><td>Very rigid; used for the thinnest sheet.</td></tr>
+<tr><td><b>Tandem</b> (continuous)</td><td>Series of stands (2 to 18); the metal passes through each in succession, each giving a reduction; the material moves in one direction.</td><td>High production; hot or cold rolling.</td></tr>
+<tr><td><b>Universal</b></td><td>Two vertical rolls placed between the bearings of two horizontal rolls.</td><td>Blooms from ingot and wide-flange H beams.</td></tr></table></div></div>
+<p><b>Why backup rolls:</b> they support the small work rolls against bending, so the strip thickness stays uniform across the width. <b>Classification of mills:</b> by temperature (hot, cold), by product (flat mills for plate, sheet, strip; long product mills for rod, bar, shapes), by stand arrangement (cross-country or straight line) and by the process (reversing, semi-continuous, continuous, tandem).</p>
+<h4>Other rolling processes (from your notes)</h4>
+<ul><li><b>Thread and gear rolling:</b> thread dies on rolls press into a blank and form threads or gear teeth.</li><li><b>Shape rolling:</b> grooved rolls form I, H and other sections.</li><li><b>Ring rolling:</b> drive roll, idler roll and axial rolls make seamless rings.</li><li><b>Tube piercing:</b> rolls and a stationary mandrel produce a seamless thick-walled tube.</li><li><b>Skew rolling:</b> makes ball-bearing balls.</li><li><b>Transverse rolling:</b> tapered shafts, leaf springs.</li><li><b>Roll bending:</b> bends tubes and plates to a curvature.</li><li><b>Flat rolling:</b> the basic process, thickness reduced at exit only.</li><li><b>Controlled rolling:</b> rolling carried out in a controlled manner (for example fixed final grain size in steel).</li></ul>
+<p><b>Roll forging and rotary swaging (QB 12):</b> <b>roll forging</b> reduces the thickness and increases the length of bar stock by passing it between two grooved rolls; it is a forging process done by rolls and is used for axles, levers, tapered shapes. <b>Rotary swaging</b> reduces the diameter of a bar or tube by rapid radial hammering from two or four split dies that rotate around the work.</p>
+
+</section><section class="sec"><h2 id="u2h">8. Rolling mechanics <span class="star">&#9733;</span></h2>
+<figure><svg viewBox="0 0 560 256" role="img" aria-label="Rolling geometry"><circle class="m" cx="280" cy="64" r="56"/><circle class="m" cx="280" cy="192" r="56"/><path class="h" d="M30 108 H245 Q262 117 280 120 H530 V136 H280 Q262 139 245 148 H30 Z"/><line class="pl" x1="280" y1="64" x2="280" y2="120"/><line class="a" x1="280" y1="64" x2="251.0" y2="100.7"/><polygon class="ah" points="246,107 254.1,103.2 247.8,98.2"/><line class="pl" x1="262" y1="104" x2="262" y2="152"/><text x="345" y="26">Upper roll (radius R)</text><text x="345" y="240">Lower roll</text><text x="30" y="98" class="sm">Entry: thickness t0, speed v0</text><text x="372" y="112" class="sm">Exit: tf, vf (faster)</text><text x="60" y="62" class="sm">Angle of bite α</text><line class="ld" x1="150" y1="66" x2="258" y2="96"/><text x="30" y="176" class="sm">Neutral point N: strip speed</text><text x="30" y="192" class="sm">= roll surface speed</text><line class="ld" x1="200" y1="172" x2="260" y2="150"/><text x="380" y="160" class="sm">Contact arc length L</text></svg><figcaption>Flat rolling: the strip is drawn in by friction; its speed rises from v0 to vf; at the neutral point strip speed equals roll speed (schematic).</figcaption></figure>
+<ul><li><b>Draft:</b> reduction of thickness, <code class="f">d = t<sub>0</sub> &minus; t<sub>f</sub></code>; <b>reduction ratio</b> <code class="f">r = d / t<sub>0</sub></code>.</li>
+<li><b>Spreading:</b> the work width increases; large when the width-to-thickness ratio is low and friction is low. In strip rolling the width change is small.</li>
+<li><b>Contact arc and angle of bite (&alpha;):</b> the rolls contact the strip along an arc defined by the angle &alpha; at the roll centre. Each roll has radius R and surface velocity v<sub>r</sub>.</li>
+<li><b>Condition for the roll to bite (why friction is essential):</b> at the entry contact point, the roll exerts a normal force N and a friction force &mu;N. The horizontal component of N (N sin&alpha;) pushes the metal back out; the horizontal component of friction (&mu;N cos&alpha;) pulls the metal in. Rolling starts only if &mu;N cos&alpha; &ge; N sin&alpha;, that is <code class="f">tan &alpha; &le; &mu;</code>. The maximum draft is therefore <code class="f">d<sub>max</sub> = &mu;<sup>2</sup>R</code> (from d = 2R(1 &minus; cos&alpha;), for small &alpha;). The significance of the angle of bite: it sets the largest reduction one pass can give; larger rolls or higher friction allow larger draft; if the angle is too large, the strip is not drawn in.</li>
+<li><b>Volume constancy (no spread):</b> volume flow rate is the same at all sections: <code class="f">b t<sub>0</sub> v<sub>0</sub> = b t<sub>n</sub> v<sub>n</sub> = b t<sub>f</sub> v<sub>f</sub></code>, so <code class="f">v<sub>f</sub> = v<sub>0</sub>(t<sub>0</sub>/t<sub>f</sub>)</code>. Since t<sub>0</sub> &gt; t<sub>f</sub>, v<sub>f</sub> &gt; v<sub>n</sub> &gt; v<sub>0</sub>: the velocity of the strip increases continuously from entry to exit. The roll surface speed v<sub>r</sub> lies between entry and exit velocities.</li>
+<li><b>Neutral plane (point, no-slip point):</b> the point along the contact arc where the strip velocity equals the roll surface velocity. On the entry side of N the roll is faster than the strip (it drags the metal in); beyond N the strip is faster than the roll. Slipping and friction occur on either side of N and act <b>towards</b> the neutral point. The friction force on the entry side is larger, so the net force pulls the strip through the rolls; otherwise rolling would not be possible.</li>
+<li><b>Slip:</b> the relative sliding between roll and strip. <b>Backward slip</b> (entry zone) and <b>forward slip</b> (exit zone): <code class="f">forward slip S<sub>f</sub> = (v<sub>f</sub> &minus; v<sub>r</sub>)/v<sub>r</sub></code>, <code class="f">backward slip = (v<sub>r</sub> &minus; v<sub>0</sub>)/v<sub>r</sub></code>. (Your slide divides by v<sub>1</sub> and v<sub>n</sub>; follow your faculty's version.)</li>
+<li><b>Rolling load (statement) <span class="tag">Textbook add-on</span>:</b> roll force F = (average flow stress &times; width &times; contact length); contact length L &asymp; &radic;(R d); average flow stress = K&epsilon;<sup>n</sup>/(1+n) with K the strength coefficient and n the strain-hardening exponent (your slide labels K as "bulk modulus", which is not correct). Torque and power rise with contact length. The friction coefficient depends on lubrication, work material and temperature.</li>
+<li><b>Why use small rolls?</b> A small roll has a smaller contact area, so less roll force and power; but it bends more, so backup rolls are used.</li></ul>
+<h4>Why are rolls given a convex camber? <span class="star">&#9733;</span></h4>
+<p>Under the high rolling pressure the rolls bend (deflect), moving apart in the middle, so the strip becomes thicker at the centre than at the edges (and the edges elongate more, giving wavy edges). To compensate, the rolls are ground with a slightly larger diameter at the centre (a <b>convex camber</b>, or crown). When the roll deflects under the normal load, its surface becomes straight and parallel, and the strip has a uniform thickness. The camber is designed for one particular load.</p>
+
+</section><section class="sec"><h2 id="u2i">9. Rolling defects <span class="star">&#9733;</span></h2>
+<div class="tw"><div class="tsc"><table><tr><th>Defect</th><th>Description</th><th>Cause</th><th>Remedy</th></tr>
+<tr><td>Edge cracks</td><td>Cracks along the sides during hot or cold rolling</td><td>Limited ductility; high tensile stress at the edges from uneven heating, uneven rolling or excess quenching</td><td>Trim edges, edge rolls, adjust the rolling to the strength and thickness of the work; pre-strain</td></tr>
+<tr><td>Alligatoring (alligator cracks)</td><td>The slab splits into two pieces in the horizontal plane at the end, like an alligator mouth</td><td>Non-homogeneous flow through the thickness; too much friction or load; non-uniform metal composition; occurs in slabs when thickness-to-contact-length ratio is in a particular range (1.4-1.65 in your notes)</td><td>Cambering of rolls; reduce load and friction; larger diameter rolls and thicker stock</td></tr>
+<tr><td>Wavy edges</td><td>Edges longer (more elongated) than the centre</td><td>Roll bending under load: centre becomes thicker, edges elongate more</td><td>Hydraulic jacks (roll bending), cambered or smaller diameter rolls</td></tr>
+<tr><td>Zipper cracks</td><td>Small cracks in the centre of the strip</td><td>Roll bending under high pressure, giving compression at the edge and tension at the centre</td><td>Cambering the rolls (larger diameter at the centre)</td></tr>
+<tr><td>Centre buckling</td><td>Humps along the centre length</td><td>Unequal roll pressure across the face</td><td>Equal pressure across the face</td></tr>
+<tr><td>Folds</td><td>Metal is folded over, common in plate rolling</td><td>Very small reduction per pass</td><td>Adequate reduction per pass</td></tr>
+<tr><td>Scale formation</td><td>Oxide layer on hot-rolled metal</td><td>Hot rolling in air</td><td>Descaling (pickling, water jets)</td></tr>
+<tr><td>Surface impurities</td><td>Dust, rust, scratches, scabs</td><td>Handling and earlier processing</td><td>Grinding, scarfing, cleaning</td></tr></table></div></div>
+
+</section><section class="sec"><h2 id="u2j">10. Residual stress <span class="star">&#9733;</span></h2>
+<div class="def"><b>Definition</b>Residual stresses are locked-in stresses within a metal object, even when no external force acts on it. They are produced when one region of the metal is constrained by neighbouring regions from expanding, contracting or releasing elastic strain, and the stress exceeded the yield strength somewhere. They can be tensile or compressive.</div>
+<h4>Mechanism and causes</h4>
+<ul><li><b>Non-uniform plastic deformation:</b> in rolling the surface undergoes heavier plastic deformation and friction than the core; when the load is removed the elastic core pushes against the permanently deformed surface and the two lock stress into each other. Also in bending, forming and machining.</li>
+<li><b>Thermal gradients:</b> in hot or cold rolling, welding, quenching: the outer layers cool and contract earlier than the inner part; the slow inner part later contracts against an already hard shell, giving tension in the inner part and compression outside (or the reverse).</li>
+<li><b>Phase transformations</b> that occur non-uniformly during cooling (volume change not uniform), and chemical or crystallographic variations (nitriding, case hardening).</li></ul>
+<p><b>Distribution in rolling:</b> with <b>small rolls or small reductions</b> only the surface deforms: surface compressive, core tensile. With <b>large rolls or large reductions</b> the deformation reaches the core: surface tensile and bulk compressive.</p>
+<p><b>Effects:</b> distortion (warping, twisting) when later machined or cut; springback and unpredictable shape change in later forming; early fatigue, corrosion cracking and part rejection. Controlled compressive surface stress (such as by deep rolling) improves fatigue life.</p>
+<div class="box exam"><b>Stress relieving and why forged/rolled parts need it <span class="star">&#9733;</span></b><p>Stress relieving is a heat treatment that reduces stresses caused by thermal or mechanical processing (uneven cooling after forging or rolling, machining, heat treatment). Without it the stresses are released later (especially during higher-temperature heat treatment) and cause dimensional change, distortion or cracks.</p><p><b>Process:</b> residual stress can only be relieved by plastic flow in the micro range. During annealing the yield point and tensile strength fall while the part is hot, so the stress is relieved by micro-plastic flow. For steel the temperature is 550-650 &deg;C, with <b>very slow heating and cooling</b> so no new stresses, cracks or dimensional change appear. <b>Benefits:</b> the temperature is relatively low so no significant structural change; no significant pre-treatment; no build-up of new residual stress.</p></div>
+
+</section><section class="sec"><h2 id="u2k">11. Other topics from the Q&amp;A</h2>
+<ul><li><b>Slab method of analysis:</b> an early method of forming analysis (others: slip-line field and upper-bound analysis). The workpiece is sliced into thin slabs; a force balance on one element gives a differential equation in terms of forming stress, geometry and friction; it is integrated with boundary conditions. Assumptions: reference axes are in the directions of the applied stresses; friction does not cause non-uniform deformation, so the metal deforms homogeneously (a plane remains a plane). It is approximate and hard to use for impression-die forging.</li>
+<li><b>Superplasticity:</b> the ability of some alloys to undergo very large plastic strains with almost no necking. Needs a fine, stable grain (5-15 &micro;m), slow strain rates (about 10<sup>-4</sup> to 10<sup>-3</sup> per second) and temperature above 0.5 T<sub>m</sub>; flow stresses are low and flow is uniform. <b>Superplastic forming (SPF):</b> a fine-grained sheet is blown into a die by gas pressure at elevated temperature (argon, air, with or without vacuum), with a variable pressure-time curve to control speed and thickness; makes complex, highly contoured sheet parts for automotive, aerospace and biomedical industries.</li>
+<li><b>Equipment for forgings:</b> hammers, presses, upsetters, ring rollers (section 4).</li></ul>
+
+
+</section><section class="sec"><h2 id="n-tips">What to prepare, and exam tips</h2><p>Counted from 21 past papers (2023-2026), most marks first. Past frequency does not guarantee what will be asked next.</p><p>Only one of these papers (Dec 2025, UE24ME252A) asks forging, rolling or extrusion, so these counts say little: prepare the whole unit.</p><div class="tsc"><table><tr><th>Topic</th><th>Papers</th><th>Marks printed</th></tr><tr><td>Rolling and plastic deformation</td><td>1 of 21</td><td>18</td></tr><tr><td>Forging</td><td>1 of 21</td><td>7</td></tr></table></div><ul><li>Draw the labelled sketch first for any process question.</li><li>Write definition, working, diagram, advantages, limitations and applications under headings.</li><li>Use a table for every difference question.</li></ul>
+</section><section class="sec"><h2 id="u2r">Quick revision</h2>
+<ul><li>Plastic deformation = dislocation movement (slip, twinning). Strain hardening: strength up, ductility down.</li>
+<li>Recrystallisation: recovery, recrystallisation, grain growth. T<sub>rex</sub> = 0.3-0.5 T<sub>m</sub>. Hot working above, cold below.</li>
+<li>Forging operations: drawing out, upsetting, fullering, edging, cogging.</li>
+<li>Open die = flat dies, no flash, large low volume. Closed die = impression, flash and gutter, accurate, large volume. Drop = impact, press = slow squeeze.</li>
+<li>Forging defects: unfilled section, cold shut, scale pits, die shift, flakes, surface cracks, residual stress.</li>
+<li>Rolling: draft d = t<sub>0</sub> &minus; t<sub>f</sub>; bite if tan&alpha; &le; &mu;; d<sub>max</sub> = &mu;<sup>2</sup>R; v<sub>f</sub> &gt; v<sub>n</sub> &gt; v<sub>0</sub>; neutral point.</li>
+<li>Mills: 2-high (reversing/non-reversing), 3-high, 4-high (backup rolls), cluster, multi-high, tandem, universal.</li>
+<li>Bloom &gt; billet; plate &gt; 6 mm; sheet &lt; 6 mm and &gt; 600 mm wide; strip &lt; 600 mm wide.</li>
+<li>Rolling defects: edge cracks, alligatoring, wavy edges, zipper cracks, centre buckling, folds, scale. Roll camber corrects deflection.</li>
+<li>Residual stress: non-uniform deformation, thermal gradient, phase change. Stress relieve steel at 550-650 &deg;C with slow heating and cooling.</li></ul>
+</div>
+</section></main><a class="fab" href="#top">Top &uarr;</a></body></html>

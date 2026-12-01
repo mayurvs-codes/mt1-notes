@@ -1,0 +1,648 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Unit 1: Metal Casting Processes - Notes</title><style>
+:root{--u:#3b6fd4;--bg:#f6f6f3;--fg:#1d2125;--mut:#5d646d;--card:#ffffff;--soft:#f3f4f6;--line:#e2e4e8;--box:#f5f8fc;--boxl:#dce5f2;--ok:#eef6f0;--okl:#b9d9c3}
+@media (prefers-color-scheme:dark){:root{--bg:#17191d;--fg:#e3e5e8;--mut:#a2a9b2;--card:#1f2227;--soft:#262a30;--line:#33383f;--box:#1d2330;--boxl:#2f3b50;--ok:#1b2a21;--okl:#2f4a39}}
+*{box-sizing:border-box}
+html{scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+[id]{scroll-margin-top:64px}
+body{margin:0;background:var(--bg);color:var(--fg);font:16.5px/1.7 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--ut:color-mix(in srgb,var(--u) 80%,#000000)}
+@media (prefers-color-scheme:dark){body{--ut:color-mix(in srgb,var(--u) 45%,#ffffff)}}
+main{max-width:880px;margin:0 auto;padding:16px 20px 96px}
+.top{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:3px solid var(--u);display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 12px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.top a,.top .off{white-space:nowrap;color:var(--fg);text-decoration:none;padding:6px 12px;border-radius:7px;font-size:14px;line-height:1.2;border:1px solid var(--line);background:var(--card)}
+.top a:hover{background:var(--soft)}
+.top a.on{background:var(--u);border-color:var(--u);color:#fff;font-weight:600}
+.top .off{color:var(--mut);opacity:.6;cursor:not-allowed}
+.top .sep{width:1px;align-self:stretch;background:var(--line);margin:2px 4px}
+h1{font-size:1.55em;line-height:1.3;margin:.6em 0 .15em;font-weight:700}
+h1+p{color:var(--mut);margin:0 0 10px}
+h2{font-size:1.28em;line-height:1.35;border-bottom:2px solid var(--u);padding-bottom:5px;margin:2.4em 0 .8em;font-weight:700}
+h3{font-size:1.08em;margin:1.8em 0 .55em;font-weight:700;color:var(--fg);padding-left:10px;border-left:4px solid var(--u)}
+a{color:var(--ut)}
+p{margin:.6em 0}
+ul,ol{padding-left:1.5em;margin:.55em 0}
+li{margin:.35em 0}
+strong,b{font-weight:650}
+code{background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:0 4px;font-size:.9em}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 24px;padding:12px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.jump a{border:1px solid var(--line);color:var(--fg);background:var(--soft);border-radius:999px;padding:5px 12px;font-size:14px;line-height:1.3;text-decoration:none}
+.jump a:hover{border-color:var(--u)}
+table{border-collapse:collapse;margin:14px 0;width:100%;font-size:15px;background:var(--card)}
+th,td{border:1px solid var(--line);padding:8px 11px;vertical-align:top;text-align:left;overflow-wrap:break-word}
+th{background:var(--soft);font-weight:650}
+.box{background:var(--box);border:1px solid var(--boxl);border-radius:10px;margin:14px 0 16px;overflow:hidden}
+.frow{display:grid;grid-template-columns:200px minmax(0,1fr);gap:4px 18px;padding:10px 16px;border-top:1px solid var(--boxl);align-items:baseline}
+.frow:first-child{border-top:0}
+.frow.wide{grid-template-columns:minmax(0,1fr)}
+.flab{font-weight:650;font-size:14.5px;color:var(--fg)}
+.fml{min-width:0}
+.fml>p{margin:.2em 0}
+.fml math{font-size:1.12em}
+.fml math[display=block]{width:fit-content;max-width:100%;margin:2px 0}
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:20px 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.qhead{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12.5px;color:var(--mut);margin-bottom:8px;line-height:1.4}
+.qhead .id{background:var(--soft);border:1px solid var(--line);color:var(--fg);border-radius:6px;padding:1px 8px;font-weight:700}
+.qhead .mk{border:1px solid var(--line);color:var(--fg);border-radius:999px;padding:0 8px;font-weight:600}
+.qtext>p:first-child{margin-top:0}
+.opts{list-style:none;padding:0;margin:10px 0 6px;display:grid;gap:6px}
+.opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opts li{margin:0;padding:6px 11px;border:1px solid var(--line);border-radius:8px;background:var(--soft)}
+.opts .ok{color:var(--mut);margin-right:2px}
+details{margin-top:10px}
+details>summary{cursor:pointer;font-weight:650;color:var(--fg);list-style:none;padding:4px 0;display:inline-flex;align-items:center;gap:8px}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"";width:7px;height:7px;border-right:2px solid var(--u);border-bottom:2px solid var(--u);transform:rotate(-45deg)}
+details[open]>summary::before{transform:rotate(45deg)}
+.ans{border-top:1px solid var(--line);margin-top:6px;padding-top:8px}
+.ans li{margin:.45em 0}
+math{font-size:1.07em}
+math:not([display=block]),mstyle[displaystyle=false]{math-style:normal}
+math:not([display=block]) munder,math:not([display=block]) munderover{math-style:compact}
+math[display=block]{overflow-x:auto;overflow-y:hidden;padding:6px 0;margin:4px 0}
+.mw{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}
+.texerr{color:#cf222e}
+.mw,math[display=block]{scrollbar-width:thin}
+menclose[notation~=box]{border:1.5px solid var(--okl);padding:4px 10px;border-radius:6px;background:var(--ok)}
+.home{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:18px}
+.card{border:1px solid var(--line);border-top:4px solid var(--c);border-radius:10px;padding:16px 18px;background:var(--card)}
+.card h2{margin:0 0 2px;font-size:1.2em;border:0;padding:0}
+.card p{color:var(--mut);margin:0 0 12px}
+.card a{display:block;margin:8px 0;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--fg);text-decoration:none;font-weight:600}
+.card a:hover{border-color:var(--c)}
+.fab{position:fixed;right:14px;bottom:14px;z-index:6;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:8px 15px;font-size:14px;font-weight:600;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.dm-w{display:block}.dm-n{display:none}
+.tsc{overflow-x:auto;scrollbar-width:thin;margin:14px 0}.tsc table{margin:0}
+table.t-alt{display:none;width:auto;min-width:60%}
+@media (max-width:1000px){table.t-wide.t10{display:none}table.t-alt.t10{display:table}}
+@media (max-width:700px){table.t-wide{display:none}table.t-alt{display:table}}
+@media (max-width:700px){.dm-w{display:none}.dm-n{display:block}table.stk,table.stk tbody,table.stk tr,table.stk td{display:block;width:100%}table.stk thead{display:none}table.stk tr{border:1px solid var(--line);border-radius:8px;margin:0 0 10px;overflow:hidden;background:var(--card)}table.stk td{border:0;border-top:1px solid var(--line);padding:6px 10px}table.stk td:first-child{border-top:0;background:var(--soft);font-weight:600}table.stk td[data-l]:not(:first-child)::before{content:attr(data-l);display:block;font-size:12px;font-weight:700;color:var(--mut)}}
+@media (max-width:640px){body{font-size:16px}main{padding:10px 12px 88px}.q{padding:12px 13px}h1{font-size:1.32em}h2{font-size:1.16em}.opts.two{grid-template-columns:1fr}table{font-size:14px}th,td{padding:6px 7px}.frow{grid-template-columns:minmax(0,1fr);padding:9px 12px}.flab{font-size:13.5px;color:var(--mut)}.top{gap:5px;padding:6px 8px}.top a,.top .off{padding:5px 9px;font-size:13.5px}.fab{right:10px;bottom:10px;padding:7px 13px;font-size:13px}}
+:root{--navh:52px;--h2h:46px}
+.lg{display:inline}.sh{display:none}
+.sec>h2{position:sticky;top:var(--navh);z-index:3;background:var(--bg);height:var(--h2h);margin:2.2em 0 .6em;padding:12px 0 6px;font-size:1.15em;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-sizing:border-box}
+.sub>h3{position:sticky;top:calc(var(--navh) + var(--h2h));z-index:2;background:var(--bg);margin:1.4em 0 .5em;padding:7px 10px;line-height:1.35;font-size:1em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 6px 6px -6px rgba(0,0,0,.12)}
+[id]{scroll-margin-top:calc(var(--navh) + var(--h2h) + 44px)}
+.sec>h2[id],.sub>h3[id]{scroll-margin-top:var(--navh)}
+.idx{display:none}
+.idx b,.idxp b{display:block;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);margin:4px 8px 8px}
+.idx a,.idxp a{display:flex;justify-content:space-between;gap:8px;text-decoration:none;color:var(--fg);border-radius:6px;padding:5px 8px;font-size:13.5px;line-height:1.35}
+.idx a:hover,.idxp a:hover{background:var(--soft)}
+.idx a.i2,.idxp a.i2{font-weight:700;margin-top:10px;border-top:1px solid var(--line);border-radius:0 0 6px 6px;padding-top:9px}
+.idx a.i3,.idxp a.i3{padding-left:18px;color:var(--fg)}
+.idx .n,.idxp .n{flex:0 0 auto;color:var(--mut);font-size:12px;font-weight:600;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:0 7px;height:fit-content}
+.idxm{position:static;margin-left:auto}
+.idxm>summary{list-style:none;cursor:pointer;white-space:nowrap;padding:6px 12px;border-radius:7px;font-size:14px;line-height:1.2;border:1px solid var(--u);background:var(--u);color:#fff;font-weight:600}
+.idxm>summary::-webkit-details-marker{display:none}
+.idxm>summary::before{content:"\2630  Index"}
+.idxm[open]>summary::before{content:"\2715  Close"}
+.top .idxp a{border:0;background:none;white-space:normal;color:var(--fg);font-size:14px;padding:7px 8px}
+.top .idxp a:hover{background:var(--soft)}
+.top .idxp a.i2{border-top:1px solid var(--line);border-radius:0}
+.idxm[open]>summary{background:var(--card);color:var(--fg)}
+details.idxm>summary::before,details.idxm[open]>summary::before{width:auto;height:auto;border:0;transform:none;display:inline}
+.idxp{position:absolute;left:8px;right:8px;top:100%;margin-top:6px;max-height:62vh;overflow-y:auto;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px;box-shadow:0 8px 24px rgba(0,0,0,.18);z-index:9}
+@media (min-width:1180px){
+ body.has-idx{padding-left:290px}
+ body.has-idx .idx{display:block;position:fixed;left:0;top:var(--navh);bottom:0;width:280px;overflow-y:auto;padding:12px 10px 40px;border-right:1px solid var(--line);background:var(--card);z-index:4}
+ body.has-idx .idxm{display:none}
+}
+@media (min-width:701px) and (max-width:1179px){:root{--navh:60px}}
+@media (max-width:700px){:root{--navh:86px;--h2h:42px}.lg{display:none}.sh{display:inline}.top{height:var(--navh);align-content:flex-start}.sec>h2{font-size:1.02em;padding:11px 0 6px}.sub>h3{font-size:.95em}}
+@media print{.idx,.idxm{display:none}body.has-idx{padding-left:0}.sec>h2,.sub>h3{position:static}}
+.top{display:block;padding:0}
+.top .row1,.top .row2{display:flex;align-items:center;gap:6px;padding:7px 12px;overflow-x:auto;scrollbar-width:none}
+.top .row2{border-top:1px solid var(--line);background:var(--soft)}
+.top .row1{overflow:visible}
+.top .row2 a,.top .row2 .off{flex:0 0 auto}
+.idxm .idxp{left:8px;right:8px}
+.idx details.iu>summary,.idxp details.iu>summary{cursor:pointer;font-weight:700;font-size:13.5px;padding:7px 8px;border-top:1px solid var(--line)}
+.idx a.on,.idxp a.on,.top .idxp a.on{background:var(--u);color:#fff}
+.idx b{margin-top:14px}
+.mrow .mlink{display:flex;justify-content:space-between;gap:10px}
+:root{--navh:98px}
+@media (min-width:701px){:root{--navh:98px}}
+@media (min-width:780px){
+ body.has-idx{padding-left:226px}
+ body.has-idx .idx{display:block;position:fixed;left:0;top:0;bottom:0;width:216px;overflow-y:auto;padding:4px 8px 40px;border-right:1px solid var(--line);background:var(--card);z-index:4}
+ body.has-idx .idxm{display:none}
+}
+@media (max-width:700px){:root{--navh:92px}.top{height:var(--navh)}.top .row1,.top .row2{padding:6px 8px;gap:4px}.top .row1 a,.top .row1 .off{padding:6px 8px}.top .idxm>summary{padding:6px 9px;font-size:13px}}
+@media print{body.has-idx{padding-left:0}.idx{display:none!important}}
+@media print{.top,.jump,.fab{display:none}body{font-size:12pt;background:#fff;color:#000}.q,.box{break-inside:avoid;box-shadow:none}details>summary{display:none}}
+.sbars{margin:10px 0 16px}
+.sbar{display:grid;grid-template-columns:minmax(0,17em) minmax(60px,1fr) 3.6em;gap:10px;align-items:center;margin:6px 0}
+.sbar .sl{line-height:1.3}.sbar .st{height:12px}
+.sbar .st i{display:block;height:100%;background:#3b6fd4;border-radius:0 4px 4px 0}
+.sbar .sv{text-align:right;font-variant-numeric:tabular-nums}
+@media (max-width:560px){.sbar{grid-template-columns:1fr 3.6em;gap:3px 8px}.sbar .sl{grid-column:1/-1}}
+@media print{.sbar .st i{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+/* reading layout shared with the other subjects: compact lines, one idea per line */
+body{font-size:16px;line-height:1.5}
+main{max-width:760px}
+p{margin:5px 0}
+ul,ol{margin:4px 0 8px;padding-left:1.6em}
+li{margin:2px 0;line-height:1.5}
+li>p{margin:2px 0}
+li>ul,li>ol{margin:2px 0}
+.ans{padding-top:8px}
+.ans>p,.qtext>p{margin:5px 0}
+.ans>p>strong:first-child{display:block;margin-bottom:2px}
+math{line-height:1.4;font-size:1.1em}
+math[display=block]{margin:8px 0;padding:2px 0;white-space:nowrap}
+.q{padding:14px 18px;margin:20px 0}
+.qhead{margin-bottom:8px}
+.box{margin:14px 0}
+table{margin:10px 0;line-height:1.45}
+th,td{padding:6px 10px}
+h2{margin:1.8em 0 .6em}
+h3{margin:1.2em 0 .4em}
+/* detailed index: question links under each heading */
+.qn{display:flex;flex-wrap:wrap;gap:4px;padding:3px 8px 8px 12px}
+.idx .qn a,.top .idxp .qn a,.toc .qn a{display:inline-block;font-size:11.5px;line-height:1.2;padding:3px 6px;border:1px solid var(--line);border-radius:5px;background:var(--soft);color:var(--fg);text-decoration:none;white-space:nowrap}
+.idx .qn a:hover,.top .idxp .qn a:hover,.toc .qn a:hover{border-color:var(--u)}
+/* detailed home page */
+.units{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.units a{border:1px solid var(--line);border-left:4px solid var(--c);border-radius:8px;padding:6px 10px;text-decoration:none;color:var(--fg);font-size:14px;background:var(--card)}
+.home.detail{display:block}
+.home.detail .card{margin:16px 0;scroll-margin-top:calc(var(--navh) + 8px)}
+.home.detail .card a.open{display:block;margin:10px 0 0;font-weight:650}
+.toc{margin:6px 0 4px}
+.toc>a{display:flex;justify-content:space-between;gap:8px;margin:0;padding:4px 8px;border:0;background:none;border-radius:6px;font-size:14px;line-height:1.35;text-decoration:none;color:var(--fg)}
+.toc>a.t2{font-weight:650;border-top:1px solid var(--line);border-radius:0;margin-top:4px;padding-top:7px}
+.toc>a.t3{padding-left:20px}
+.toc .n,.idx .n,.idxp .n{color:var(--mut);font-size:12px}
+@media (max-width:640px){body{font-size:16px}.q{padding:12px 12px}}
+.home.detail h3.bm{border:0;padding:0;margin:14px 0 4px;font-size:1em}
+.mrow{border:1px solid var(--line);border-radius:8px;margin:6px 0;padding:2px 8px 4px}
+.home.detail .card .mrow a.mlink{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0;padding:8px 2px 4px;border:0;background:none;text-decoration:none;color:var(--fg)}
+.mrow .toc{margin:0}
+.mrow .toc>summary{font-weight:500;font-size:13.5px;color:var(--mut)}
+.jump.marks a.on{background:var(--u);border-color:var(--u);color:#fff}
+/* headings wrap in full and scroll with the page; only the header stays pinned */
+.sec>h2,.sub>h3{position:static;height:auto;white-space:normal;overflow:visible;text-overflow:clip;box-shadow:none}
+.sub>h3{padding:0 0 0 10px}
+[id],.sec>h2[id],.sub>h3[id]{scroll-margin-top:calc(var(--navh) + 12px)}
+.top .row2 .sh,.top .row1 .sh{display:none}
+.idx b{margin-top:10px}
+.mw .katex,.ans .katex,.qtext .katex{max-width:100%}
+@media (max-width:900px){.top .row2 a,.top .row2 .off{padding:6px 8px;font-size:13px}}
+@media (max-width:700px){.top .row1 .lg,.top .row2 .lg{display:none}.top .row1 .sh,.top .row2 .sh{display:inline}
+ .top .row2 a,.top .row2 .off{flex:1 1 auto;text-align:center;padding:6px 3px;font-size:12.5px}.top .row2{gap:3px}
+ math[display=block]{font-size:.94em}.dm-n math[display=block]{font-size:.86em}.q{padding:12px 10px}
+ main .katex{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;scrollbar-width:thin}
+ .dm-w .katex,.dm-n .katex,main .katex:has(math[display=block]){display:block}}
+@media (min-width:780px){body.has-idx .jump:not(.marks),body.has-idx .units{display:none}}
+@media (max-width:700px){.top:not(:has(.row2)){height:auto}:root:not(:has(.row2)){--navh:52px}}
+.fig{margin:14px 0;padding:10px 10px 6px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.fig svg{display:block;width:100%;height:auto;max-width:560px;margin:0 auto;font-family:system-ui,"Segoe UI",sans-serif}
+.fig figcaption{font-size:13.5px;color:var(--mut);text-align:center;margin-top:4px}
+@media (min-width:780px) and (max-width:900px){.dm-w{display:none}.dm-n{display:block}table.t-wide{display:none}table.t-alt{display:table}}
+table.t-wide.t10 th,table.t-wide.t10 td{padding:5px 4px;font-size:13px}
+table.t-wide.t10 math{font-size:1em}
+/* figures */
+.mrow .mlink{gap:10px}.mrow .mlink .n{white-space:nowrap}
+@media (max-width:420px){li>.katex,p>.katex,li>.mw>.katex,p>.mw>.katex{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}}
+.fig{margin:14px auto;text-align:center}.fig svg{max-width:100%;height:auto}.fig figcaption{font-size:14px;color:var(--mut)}
+.fig svg text{fill:var(--fg)}
+.fig{margin:24px auto}
+.mt,figure{--ink:var(--fg);--mute:var(--mut);--acc:var(--u);--accbg:color-mix(in srgb,var(--u) 14%,var(--card));--def:color-mix(in srgb,#2e8b57 12%,var(--card));--defb:#2e8b57;--frm:color-mix(in srgb,#c58b00 12%,var(--card));--frmb:#c58b00;--exam:color-mix(in srgb,#4a52c9 12%,var(--card));--examb:#6a72e0;--warn:color-mix(in srgb,#c0392b 12%,var(--card));--warnb:#c0392b;--code:var(--soft)}
+.mt{--s:#efe4c8;--w:#d8bd8a;--wt:#dcecf8;--hz:#f7d6b8;--cu:#e0a96d;--tg:#555c63;--nug:#f4c542;--gs:#2d8fd5}
+@media (prefers-color-scheme:dark){.mt{--s:#3a3324;--w:#6b5530;--wt:#173047;--hz:#4a3322;--cu:#8a5a2b;--tg:#aab3ba;--nug:#c99a1c;--gs:#5fb3f0}}
+.mt .box,.mt .def,.mt .frm,.mt .exam,.mt .warn{border-left:5px solid;border-radius:6px;padding:8px 12px;margin:10px 0}
+.mt .box>b:first-child,.mt .def>b:first-child,.mt .frm>b:first-child,.mt .exam>b:first-child,.mt .warn>b:first-child{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+.mt .def{background:var(--def);border-color:var(--defb)}
+.mt .def>b:first-child{color:var(--defb)}
+.mt .frm{background:var(--frm);border-color:var(--frmb)}
+.mt .frm>b:first-child{color:var(--frmb)}
+.mt .exam{background:var(--exam);border-color:var(--examb)}
+.mt .exam>b:first-child{color:var(--examb)}
+.mt .warn{background:var(--warn);border-color:var(--warnb)}
+.mt .warn>b:first-child{color:var(--warnb)}
+.mt .frm code,.mt .f{font:15px/1.5 ui-monospace,Consolas,monospace;background:var(--code);padding:1px 6px;border-radius:4px}
+.mt .tw{overflow-x:auto}
+.mt .flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}
+.mt .flow span{background:var(--accbg);border:1px solid var(--acc);border-radius:8px;padding:4px 10px;font-size:14px}
+.mt .flow i{font-style:normal;color:var(--mute)}
+.mt figure{margin:12px 0;text-align:center}
+.mt figure svg{max-width:100%;height:auto;background:var(--card);border:1px solid var(--line);border-radius:8px}
+.mt figcaption{font-size:13px;color:var(--mute)}
+.mt svg text{fill:var(--ink);font:12px system-ui,sans-serif}
+.mt svg .l{stroke:var(--ink);fill:none;stroke-width:1.6}
+.mt svg .m{fill:var(--accbg);stroke:var(--ink);stroke-width:1.4}
+.mt svg .h{fill:#f0a58a;stroke:var(--ink)}
+.mt svg .a{stroke:var(--acc);fill:none;stroke-width:1.6}
+.mt .star{color:#d98a00;font-weight:700}
+.mt .ans h5{margin:12px 0 2px;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--acc);border-bottom:1px solid var(--line)}
+.mt .def,.mt .frm,.mt .exam,.mt .warn,.mt .box{padding:10px 14px;margin:14px 0}
+.mt .tw{margin:12px 0;border-radius:8px}
+.mt figure{margin:18px 0}
+.mt figure svg{display:block;width:100%;max-width:640px;height:auto;margin:0 auto;padding:8px}
+.mt figcaption{margin-top:6px;font-size:13.5px}
+.mt svg text{font:13px system-ui,-apple-system,"Segoe UI",sans-serif;fill:var(--ink)}
+.mt svg text.sm{font-size:12px}
+.mt svg text.tt{font-size:13.5px;font-weight:700}
+.mt svg .m{fill:var(--accbg);stroke:var(--ink);stroke-width:1.3}
+.mt svg .h{fill:#f0a58a;stroke:var(--ink);stroke-width:1.3}
+.mt svg .h2{fill:#e8957a;stroke:var(--ink);stroke-width:1.3}
+.mt svg .s{fill:var(--s);stroke:var(--ink);stroke-width:1.3}
+.mt svg .w{fill:var(--w);stroke:var(--ink);stroke-width:1.3}
+.mt svg .wt{fill:var(--wt);stroke:var(--ink);stroke-width:1.2;stroke-dasharray:6 4}
+.mt svg .hz{fill:var(--hz);stroke:var(--ink);stroke-width:1.1;stroke-dasharray:5 3}
+.mt svg .cu{fill:var(--cu);stroke:var(--ink);stroke-width:1.3}
+.mt svg .tg{fill:var(--tg);stroke:var(--ink);stroke-width:1}
+.mt svg .wr{fill:#c47b2b;stroke:var(--ink);stroke-width:1}
+.mt svg .nug{fill:var(--nug);stroke:var(--ink);stroke-width:1.2}
+.mt svg .pool{fill:#e8603c;stroke:var(--ink);stroke-width:1}
+.mt svg .arc{fill:#ffd23f;stroke:#c99a00;stroke-width:1}
+.mt svg .fo{fill:#cfe6fb;stroke:#2d8fd5;stroke-width:1.3}
+.mt svg .ff{fill:#fff2c4;stroke:#d9a400;stroke-width:1.2;stroke-dasharray:4 3}
+.mt svg .fi{fill:#fff;stroke:#1d4f91;stroke-width:1.3}
+.mt svg .gs{stroke:var(--gs);stroke-width:2;stroke-dasharray:5 4;fill:none}
+.mt svg .rod{stroke:#8a8f94;stroke-width:5;stroke-linecap:round}
+.mt svg .pl{stroke:var(--ink);stroke-width:1.2;stroke-dasharray:6 4;fill:none;opacity:.75}
+.mt svg .lw{stroke:var(--ink);stroke-width:3;fill:none}
+.mt svg .a{stroke:var(--acc);stroke-width:1.8;fill:none}
+.mt svg .ah{fill:var(--acc)}
+.mt svg .ld{stroke:var(--mute);stroke-width:1}
+.mt .ans h5{font-size:12.5px;margin:16px 0 4px;padding-bottom:3px}
+.mt .ans h5{color:var(--acc)}
+.mt .sketch{border:1px dashed var(--acc);border-radius:8px;padding:8px 12px;margin:8px 0;background:var(--card)}
+.mt .sketch>b:first-child{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--acc);margin-bottom:2px}
+.mt .final{margin:10px 0;padding:10px 14px;border:2px solid var(--acc);border-radius:8px;background:var(--accbg);text-align:center}
+.mt .final code.f{background:none;font-size:16px;font-weight:700}
+.mt svg text.c{text-anchor:middle}
+.mt svg .bx{fill:var(--card);stroke:var(--acc);stroke-width:1.4}
+.mt svg .cav{fill:var(--card);stroke:var(--ink);stroke-width:1.2}
+.mt svg .core{fill:#cbb27e;stroke:var(--ink);stroke-width:1.2}
+.mt svg .coke{fill:#4a4a4a;stroke:var(--ink)}
+.mt svg .dm{fill:#b9c2c9;stroke:var(--ink);stroke-width:1.3}
+.mt svg .w2{fill:#ead5ae;stroke:var(--ink);stroke-width:1.2;stroke-dasharray:4 3}
+.mt svg .fc{fill:#d8c79c;stroke:var(--ink);stroke-width:1;stroke-dasharray:3 3}
+.mt svg .ps{fill:#fffdf3;stroke:none}
+.mt svg .clay{fill:#9c7b4f;stroke:none;opacity:.85}
+.mt svg .refr{fill:#c9b9a6;stroke:var(--ink);stroke-width:1.2}
+.mt svg .foam{fill:#fffbe6;stroke:var(--ink);stroke-width:1.2;stroke-dasharray:3 3}
+.mt svg .gz{fill:#d9d9d9;stroke:none;opacity:.9}
+.mt svg .cr{stroke:#d0312d;stroke-width:2.2;fill:none}
+.mt svg .crf{fill:#d0312d;stroke:none}
+.mt svg .hs{fill:none;stroke:#d0312d;stroke-width:1.6;stroke-dasharray:3 2}
+.mt svg .l{stroke:var(--ink);stroke-width:1.5;fill:none}
+.mt svg .fx{fill:#e3d48f;stroke:var(--ink);stroke-width:1}
+.mt svg .sg{fill:#8c7a5a;stroke:var(--ink);stroke-width:1}
+.mt svg .c2{stroke:#d9822b;stroke-width:2;fill:none}
+.mt svg .crb{fill:#e8705a;stroke:var(--ink);stroke-width:1.2}
+.mt svg .pld{fill:none;stroke:var(--ink);stroke-width:1.2;stroke-dasharray:5 4}
+.mt svg .flw{stroke:#5b3a1e;stroke-width:1.2;fill:none}
+.mt svg .bxs{fill:#fff3b0;stroke:var(--acc);stroke-width:2}
+.mt svg .oxy{fill:#3a3f44;stroke:var(--ink)}
+.mt svg .ace{fill:#7a2230;stroke:var(--ink)}
+.mt svg .hoseO{stroke:#2a7a2a;stroke-width:3;fill:none}
+.mt svg .hoseA{stroke:#c0392b;stroke-width:3;fill:none}
+.mt svg .brz{fill:#c88a3a;stroke:var(--ink);stroke-width:1.2}
+.mt svg .arm{stroke:#6b7780;stroke-width:12;stroke-linecap:round}
+.mt svg .arm2{stroke:#6b7780;stroke-width:6;stroke-linecap:round}
+.mt svg .beam{fill:#3d8fe0;stroke:none}
+.mt svg .beamL{stroke:#e0312d;stroke-width:3}
+.mt svg .beamF{fill:#e0312d;opacity:.35;stroke:none}
+.mt svg .gl{fill:none;stroke:var(--gs);stroke-width:1.4;stroke-dasharray:4 3}
+.mt figure svg{display:block;width:100%;max-width:640px;height:auto;margin:0 auto;padding:8px}
+.mt svg .bx,.mt svg .cav{fill:var(--card)}
+.mt .box{overflow:visible}
+.mt figure{overflow-x:auto}
+.mt .tw{overflow-x:auto}
+.mcqq{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:14px 0}
+@media (max-width:720px){.mt figure svg{min-width:480px;padding:4px}}
+:root{--u:#3b6fd4}:root{--u:#3b6fd4}</style></head><body id="top" class="has-idx"><nav class="top"><div class="row1"><a href="index.html">Home</a><a href="Unit-1_Notes.html" class="on"><span class="lg">Unit </span><span class="sh">U</span>1</a><a href="Unit-2_Notes.html"><span class="lg">Unit </span><span class="sh">U</span>2</a><a href="Unit-3_Notes.html"><span class="lg">Unit </span><span class="sh">U</span>3</a><a href="Unit-4_Notes.html"><span class="lg">Unit </span><span class="sh">U</span>4</a><a href="PYQ_Home.html">PYQ</a><details class="idxm"><summary></summary><div class="idxp"><b>On this page</b><a class="i2" href="#n-map">0. The unit in one view</a><a class="i2" href="#u1a">1. Manufacturing and its classification</a><a class="i2" href="#u1b">2. The casting process</a><a class="i2" href="#u1c">3. Pattern</a><a class="i2" href="#u1d">4. Moulding sand Textbook add-on Q&amp;A</a><a class="i2" href="#u1e">5. Cores, core prints, chaplets and chills Textbook add-on</a><a class="i2" href="#u1f">6. Gating system ★</a><a class="i2" href="#u1g">7. Riser ★</a><a class="i2" href="#u1h">8. Melting furnaces</a><a class="i2" href="#u1i">9. Casting defects and remedies ★</a><a class="i2" href="#u1j">10. Special casting processes</a><a class="i2" href="#u1k">11. Non-destructive testing (NDT)</a><a class="i2" href="#u1l">12. Additive manufacturing (3-D printing) and casting ★</a><a class="i2" href="#n-tips">What to prepare, and exam tips</a><a class="i2" href="#u1r">Quick revision</a></div></details></div><div class="row2"><a href="Unit-1_Notes.html" class="on">Notes</a><span class="off"><span class="lg">Formula Sheet</span><span class="sh">Formulas</span></span><a href="Unit-1_Question-Bank-Solved.html"><span class="lg">Question Bank</span><span class="sh">QB</span></a><a href="PYQ_Unit-1.html">PYQs</a><a href="Unit-1_Derivations.html">Derivations</a><span class="off"><span class="lg">Marks-wise</span><span class="sh">Marks</span></span></div></nav><aside class="idx"><b>On this page</b><a class="i2" href="#n-map">0. The unit in one view</a><a class="i2" href="#u1a">1. Manufacturing and its classification</a><a class="i2" href="#u1b">2. The casting process</a><a class="i2" href="#u1c">3. Pattern</a><a class="i2" href="#u1d">4. Moulding sand Textbook add-on Q&amp;A</a><a class="i2" href="#u1e">5. Cores, core prints, chaplets and chills Textbook add-on</a><a class="i2" href="#u1f">6. Gating system ★</a><a class="i2" href="#u1g">7. Riser ★</a><a class="i2" href="#u1h">8. Melting furnaces</a><a class="i2" href="#u1i">9. Casting defects and remedies ★</a><a class="i2" href="#u1j">10. Special casting processes</a><a class="i2" href="#u1k">11. Non-destructive testing (NDT)</a><a class="i2" href="#u1l">12. Additive manufacturing (3-D printing) and casting ★</a><a class="i2" href="#n-tips">What to prepare, and exam tips</a><a class="i2" href="#u1r">Quick revision</a></aside><main><h1>Unit 1: Metal Casting Processes - Notes</h1><p>Manufacturing Technology 1 (UE25ME252A)</p><div class="jump"><a href="#n-map">0. The unit in one view</a><a href="#u1a">1. Manufacturing and its classification</a><a href="#u1b">2. The casting process</a><a href="#u1c">3. Pattern</a><a href="#u1d">4. Moulding sand Textbook add-on Q&amp;A</a><a href="#u1e">5. Cores, core prints, chaplets and chills Textbook add-on</a><a href="#u1f">6. Gating system &#9733;</a><a href="#u1g">7. Riser &#9733;</a><a href="#u1h">8. Melting furnaces</a><a href="#u1i">9. Casting defects and remedies &#9733;</a><a href="#u1j">10. Special casting processes</a><a href="#u1k">11. Non-destructive testing (NDT)</a><a href="#u1l">12. Additive manufacturing (3-D printing) and casting &#9733;</a><a href="#n-tips">What to prepare, and exam tips</a><a href="#u1r">Quick revision</a></div><div class="mt"><section class="sec"><h2 id="n-map">0. The unit in one view</h2><p>Unit 1 asks how a metal is cast: the pattern, the mould, filling and feeding it, the defects and the special processes.</p><div class="tsc"><table><tr><th>Topics</th></tr><tr><td><a href="#u1a">1. Manufacturing and its classification</a></td></tr><tr><td><a href="#u1b">2. The casting process</a></td></tr><tr><td><a href="#u1c">3. Pattern</a></td></tr><tr><td><a href="#u1d">4. Moulding sand</a></td></tr><tr><td><a href="#u1e">5. Cores, core prints, chaplets and chills</a></td></tr><tr><td><a href="#u1f">6. Gating system</a></td></tr><tr><td><a href="#u1g">7. Riser</a></td></tr><tr><td><a href="#u1h">8. Melting furnaces</a></td></tr><tr><td><a href="#u1i">9. Casting defects and remedies</a></td></tr><tr><td><a href="#u1j">10. Special casting processes</a></td></tr><tr><td><a href="#u1k">11. Non-destructive testing (NDT)</a></td></tr><tr><td><a href="#u1l">12. Additive manufacturing (3-D printing) and casting</a></td></tr></table></div><p>Then use the <a href="Unit-1_Question-Bank-Solved.html">question bank</a>, <a href="PYQ_Unit-1.html">previous year questions</a>, <a href="Unit-1_Derivations.html">derivations</a>.</p>
+</section><section class="sec"><h2 id="u1a">1. Manufacturing and its classification</h2>
+<div class="def"><b>Definition</b>Manufacturing is the conversion of raw material or scrap into a useful product by adding substantial value. It is not one process: many processes exist because materials and shapes differ.</div>
+<div class="tw"><div class="tsc"><table><tr><th>Class</th><th>What it does</th><th>Limits</th><th>Examples</th></tr>
+<tr><td><b>Primary</b></td><td>Converts raw material or scrap into a basic shaped and sized product</td><td>Close tolerance, good surface finish and good appearance are <b>not</b> achieved</td><td>Casting; forming (forging, rolling, extrusion); joining (welding, soldering)</td></tr>
+<tr><td><b>Secondary</b></td><td>Modifies the primary output to improve properties, surface quality, appearance and tolerance</td><td>Input must already have a specific shape and size, or it will not fit the machine</td><td>Machining; surface working (heat treatment, coating)</td></tr>
+<tr><td><b>Advanced</b></td><td>New technical systems that convert raw material directly into a finished product with close tolerance, superb finish, desired properties</td><td>Costly equipment</td><td>Powder metallurgy, rapid prototyping (3-D printing), CNC machines, machining centres</td></tr></table></div></div>
+<p><b>Four ways to make a part (guest lecture):</b> forming by casting (pour molten metal into a mould), forming by forging (press or hammer hot metal), removing (machining), joining (welding). Most real products combine several: for example a cast housing, machined to size, then welded into a frame.</p>
+
+</section><section class="sec"><h2 id="u1b">2. The casting process</h2>
+<div class="def"><b>Casting</b>Manufacture of a part by heating a metal or alloy above its melting point and pouring the liquid into a cavity of approximately the same shape and size as the part. After the liquid cools and solidifies it takes the shape of the cavity. The department of the workshop where castings are made is the <b>foundry</b>.</div>
+<h4>Steps of casting (in sequence)</h4>
+<ol><li><b>Pattern preparation</b>: a model of the part (slightly bigger and with extra features) is made.</li>
+<li><b>Mould preparation</b>: the pattern is used to make a cavity in moulding sand. Gating system, riser and cores are provided.</li>
+<li><b>Melting</b> of metal in a furnace to the pouring temperature.</li>
+<li><b>Pouring</b> of molten metal into the mould through the gating system.</li>
+<li><b>Solidification and cooling</b> inside the mould.</li>
+<li><b>Breaking the mould (shake-out)</b> to retrieve the casting.</li>
+<li><b>Fettling</b>: cleaning the casting and cutting off risers, runners and gates.</li>
+<li><b>Inspection</b> of the casting (visual, NDT).</li></ol>
+<h4>Sand mould making procedure</h4>
+<ol><li>Place the drag half of the pattern on the moulding board with the drag flask over it; dust <b>parting sand</b>.</li>
+<li>Sprinkle <b>facing sand</b> over the pattern, fill the flask with backing sand, ram it uniformly, strike off the extra sand.</li>
+<li>Make <b>vent holes</b> with a vent rod. Turn the drag over.</li>
+<li>Place the cope half of the pattern, cope flask, <b>sprue pin and riser pin</b>; dust parting sand; fill and ram as before.</li>
+<li>Remove the sprue and riser pins; cut the pouring basin.</li>
+<li>Separate cope and drag, rap and withdraw the patterns, repair damaged edges, cut <b>runner and ingates</b>, apply mould wash.</li>
+<li>Place <b>cores</b> in the core prints; close the mould; clamp or weight it so that metal pressure cannot lift the cope.</li>
+<li>Pour the metal; allow solidification; shake out.</li></ol>
+<h4>Merits and limitations of casting</h4>
+<div class="tw"><div class="tsc"><table><tr><th>Merits</th><th>Limitations</th></tr>
+<tr><td>Very complex shapes with internal cavities in one piece (using cores)<br>Any size, from grams to hundreds of tonnes<br>Almost all metals and alloys, including brittle ones that cannot be forged<br>Economical for small and large quantities; cheap tooling in sand casting<br>Good damping capacity; same properties in all directions</td>
+<td>Poor dimensional accuracy and surface finish in sand casting<br>Defects such as porosity, shrinkage, inclusions<br>Lower strength than forged parts (no grain flow)<br>Labour intensive, needs machining<br>Mould is destroyed in expendable processes</td></tr></table></div></div>
+<h4>Types of casting moulds</h4>
+<ul><li><b>Sand mould</b>: oldest and most basic. Sand is packed in a flask around a wood or metal pattern. Mould is destroyed after each casting (expendable).</li>
+<li><b>Ceramic mould</b>: used in the lost-wax process. Wax model is encased in ceramic; firing melts the wax out.</li>
+<li><b>Permanent mould</b>: steel, iron, silicone or urethane; metal is poured or injected; reused many times.</li>
+<li><b>Multi-piece mould</b>: for complex castings; usually two halves locked together, more pieces as shape gets more intricate.</li>
+<li><b>Die casting</b>: liquid metal forced under pressure into a steel die. Many identical small parts, rapid.</li>
+<li><b>Vacuum-formed mould</b>: heated plastic sheet pulled over a form (buck) by vacuum; thin, light moulds.</li></ul>
+
+</section><section class="sec"><h2 id="u1c">3. Pattern</h2>
+<div class="def"><b>Definition</b>A pattern is a model or replica of the object to be made by the casting process, with some modifications. It is used to form an impression (the mould cavity) in the moulding sand.</div>
+<h4>Functions of a pattern</h4>
+<ol><li>It prepares the mould cavity for making the casting.</li><li>It may carry <b>core prints</b> if the casting must be hollow; the prints leave seats for the core.</li><li>Runner, gates and risers may form part of the pattern.</li><li>A pattern with a smooth, finished surface reduces casting defects.</li><li>A properly constructed pattern minimises the total cost of castings.</li></ol>
+<h4>Pattern materials <span class="star">&#9733;</span></h4>
+<div class="tw"><div class="tsc"><table><tr><th>Material</th><th>Advantages</th><th>Disadvantages</th><th>Suited for</th></tr>
+<tr><td>Wood (teak, mahogany, deodar, pine)</td><td>Cheap and easily available; light; easily worked, shaped and joined; easy to repair; smooth finish possible</td><td>Absorbs moisture, swells and warps; low wear resistance; wears out quickly on machine moulding; low strength</td><td>Few castings, large patterns, prototypes</td></tr>
+<tr><td>Metals (aluminium, brass, cast iron, steel)</td><td>Strong, durable, accurate and dimensionally stable; resist wear, moisture and chemical attack; long life; smooth surface</td><td>Costly; heavy (except Al); hard to repair; rust (steel, cast iron)</td><td>Mass production, machine moulding, match plates</td></tr>
+<tr><td>Plaster of Paris</td><td>Intricate shapes and fine detail; easily worked; accurate</td><td>Weak and brittle; absorbs moisture</td><td>Small intricate patterns, core boxes</td></tr>
+<tr><td>Plastics and rubbers, resins</td><td>Light, smooth surface, moisture and corrosion resistant, sand does not stick, easily made from a master</td><td>Lower strength than metal; may be damaged by heat and solvents</td><td>Medium quantity production</td></tr>
+<tr><td>Wax</td><td>Melts out of the mould leaving exact cavity; very fine detail</td><td>Weak, only for expendable patterns</td><td>Investment casting</td></tr>
+<tr><td>Old casting (as pattern)</td><td>No pattern cost for repair work</td><td>Needs allowance changes</td><td>One-off repair casting</td></tr></table></div></div>
+<p><b>Why is wood widely used?</b> It is cheap, available, light, easy to shape, join and repair, and gives a good finish, so it is economical when only a few castings are needed. <b>Its drawbacks:</b> it absorbs moisture, warps, wears and has low strength.</p>
+<p><b>Selection of pattern material depends on:</b> number of castings needed, accuracy and surface finish, casting process (sand, shell, investment, permanent mould), method of moulding (hand or machine), size and complexity of the casting. <b>Desirable properties:</b> easily worked, light, strong and durable, resistant to wear, corrosion and chemical reaction, dimensionally stable under changes of temperature and humidity, cheap.</p>
+<p><b>Pattern colour code <span class="tag">Textbook add-on</span>:</b> red = surface to be machined; black = unmachined (as cast) surface; yellow = core prints; red stripes on yellow = seats for loose pieces; black stripes on yellow = stop-offs.</p>
+<h4>Types of patterns <span class="star">&#9733;</span></h4>
+<div class="tw"><div class="tsc"><table><tr><th>Type</th><th>Description</th><th>Why / where it is used</th></tr>
+<tr><td>Single-piece (solid)</td><td>Made in one piece, no joints or loose parts. The parting line is on the largest section.</td><td>Simplest and cheapest. Large, simple castings and few pieces.</td></tr>
+<tr><td>Two-piece (split)</td><td>Made in two halves at the parting line. Upper half goes into the cope and lower half into the drag, located by dowel pins.</td><td>Complicated shapes cannot be withdrawn from sand as one piece. Gives easy moulding and placing of runner and gate.</td></tr>
+<tr><td>Loose-piece</td><td>Has one or more loose pieces fitted to the main pattern with pins.</td><td>Projections embedded in sand cannot be withdrawn with the main pattern. The main pattern is drawn first, then the loose pieces are drawn sideways.</td></tr>
+<tr><td>Cope and drag</td><td>Another form of split pattern. Each half is fixed on its own plate; runner and gate included.</td><td>Cope and drag halves are moulded independently on different machines or by different operators. Large castings and mass production.</td></tr>
+<tr><td>Gated</td><td>Several patterns joined by gates and runners in one assembly</td><td>Small castings made in large numbers in one mould.</td></tr>
+<tr><td>Match plate</td><td>Both halves of a split pattern mounted on opposite sides of one plate along with gating; the plate fits between cope and drag</td><td>Machine moulding, large production of small castings, high accuracy.</td></tr>
+<tr><td>Sweep</td><td>A form made on a wooden board, rotated about a spindle to sweep the shape into the sand all around</td><td>Large circular, symmetrical castings (kettles, bells, pipes) where a full pattern would be costly.</td></tr>
+<tr><td>Skeleton</td><td>A framework (skeleton) of the shape; filled and rammed with sand and struck off to shape</td><td>Very large castings, only a few pieces needed, saves pattern cost.</td></tr>
+<tr><td>Segmental</td><td>Only a part (segment) of a circular casting, moved round to form the full circle</td><td>Large rings, wheel rims.</td></tr></table></div></div>
+<p><b>Master pattern:</b> a pattern from which metal (production) patterns are made. A pattern directly makes a mould; the master pattern makes the pattern. It carries <b>double shrinkage allowance</b>: the shrinkage of the pattern metal as it is cast, plus the shrinkage of the final casting metal. Machining allowance is added in the same way. <span class="tag">Textbook add-on</span></p>
+<h4>Pattern allowances <span class="star">&#9733;</span></h4>
+<p>A pattern is always made larger than, or different from, the final casting because of metallurgical and mechanical reasons. This is why a pattern differs in shape and size from the casting.</p>
+<figure><svg viewBox="0 0 560 200" role="img" aria-label="Draft and distortion allowance"><text x="20" y="20" class="tt">Draft (taper) allowance</text><rect class="s" x="20" y="60" width="240" height="90"/><path class="w" d="M90 60 H190 L175 130 H105 Z"/><text x="118" y="102">Pattern</text><line class="a" x1="215" y1="110" x2="215.0" y2="42.0"/><polygon class="ah" points="215,34 211.0,42.0 219.0,42.0"/><text x="222" y="46" class="sm">lift</text><text x="20" y="172" class="sm">Taper on vertical faces lets the</text><text x="20" y="188" class="sm">pattern lift out without breaking sand.</text><text x="300" y="20" class="tt">Distortion (camber) allowance</text><path class="pl" d="M360 52 V140 H480 V52"/><path class="lw" d="M340 52 L360 140 H480 L500 52"/><text x="300" y="172" class="sm">Solid: pattern, legs bent outward.</text><text x="300" y="188" class="sm">Dashed: casting after it cools straight.</text></svg><figcaption>Draft allowance and distortion allowance (schematic).</figcaption></figure>
+<div class="tw"><div class="tsc"><table><tr><th>Allowance</th><th>Why it is needed</th><th>How it is provided, typical values</th></tr>
+<tr><td><b>Shrinkage (contraction)</b></td><td>The metal contracts as it cools from solidification temperature to room temperature (solid shrinkage). The casting would otherwise be undersize.</td><td>Pattern is made larger by a metal-dependent amount using a <b>shrink rule</b>. About 10 mm/m for grey cast iron, 16-21 mm/m for steel, 13-16 mm/m for aluminium, 15-16 mm/m for brass and copper (approximate).</td></tr>
+<tr><td><b>Machining</b></td><td>A rough casting has a skin with sand, scale and surface defects. Extra metal must be left so that machining can clean up the surface and bring it to finished size and finish.</td><td>Added only on surfaces to be machined. About 3 mm for small castings, 6 mm or more for large ones. More for ferrous castings and large dimensions.</td></tr>
+<tr><td><b>Draft (taper)</b></td><td>To let the pattern be withdrawn from the sand without tearing the mould wall.</td><td>A taper on all faces parallel to the direction of withdrawal. External surfaces about 0.5-1 degree, internal surfaces about 1-3 degrees. Depends on method of moulding, sand mixture, design, height and economics.</td></tr>
+<tr><td><b>Distortion (camber)</b></td><td>Castings of irregular shape (U, V, long thin plates, frames) are distorted by uneven cooling and shrinkage.</td><td>Pattern is made with an opposite curvature (camber) so that the casting straightens out when it distorts.</td></tr>
+<tr><td><b>Rapping (shake)</b></td><td>The pattern is rapped (tapped) to loosen it from the sand before withdrawal; this makes the cavity slightly larger than the pattern.</td><td>The pattern is made slightly <b>smaller</b> in all dimensions (a negative allowance). Machine moulding needs none.</td></tr></table></div></div>
+<div class="box exam"><b>Three stages of shrinkage, and which one the pattern allowance takes care of</b>Plot volume against temperature: (1) <b>Liquid shrinkage</b> from pouring temperature to the start of solidification, fed by the riser. (2) <b>Solidification shrinkage</b> while the metal loses latent heat and changes from liquid to solid, fed by the riser. (3) <b>Solid shrinkage</b> from solidus to room temperature. The <b>shrinkage allowance on the pattern</b> compensates only the third stage.</div>
+
+</section><section class="sec"><h2 id="u1d">4. Moulding sand <span class="tag">Textbook add-on</span> <span class="tag">Q&amp;A</span></h2>
+<p>Moulding sand (foundry sand) is chemically silica, SiO<sub>2</sub>, in granular form. River-bed sand naturally also contains clay, moisture and impurities. After treatment it is used to make moulds.</p>
+<h4>Constituents of moulding sand <span class="star">&#9733;</span></h4>
+<ul><li><b>Silica sand (base):</b> 80-90 per cent or more; gives refractoriness (high-temperature resistance) and the bulk of the mould.</li>
+<li><b>Binder:</b> holds the grains together. Clays (bentonite, kaolinite) are most used; also sodium silicate, resins, cement, oils.</li>
+<li><b>Moisture:</b> about 2-8 per cent; water activates the clay and gives bonding strength and plasticity.</li>
+<li><b>Additives:</b> coal dust (sea coal) gives a reducing atmosphere and good finish; dextrin and cereal give dry strength; wood flour and sawdust improve collapsibility; silica flour improves hot strength; molasses; fuel oil.</li></ul>
+<div class="def"><b>Green sand</b>A mixture of silica sand, clay and water (about 3-6 per cent) used in the moist (unbaked) condition for making moulds. It is the cheapest and most commonly used moulding sand.</div>
+<h4>Types of moulding sand <span class="star">&#9733;</span></h4>
+<div class="tw"><div class="tsc"><table><tr><th>Type</th><th>Meaning, use</th></tr>
+<tr><td>Green sand</td><td>Moist sand of silica + clay + water, used without drying; cheap, reusable, good collapsibility. Small and medium castings.</td></tr>
+<tr><td>Dry sand</td><td>Mould is baked in an oven before pouring (or a sand with more binder); higher strength, less gas, better finish. Large and heavy castings. Costlier and slower.</td></tr>
+<tr><td>Loam sand</td><td>Sand with about 50 per cent clay (loam), used with sweep patterns and brickwork for very large castings such as big pipes and chemical pans.</td></tr>
+<tr><td>Facing sand</td><td>Fine sand with higher clay and carbonaceous additive, in direct contact with the pattern; gives a smooth surface and resists heat.</td></tr>
+<tr><td>Backing (floor) sand</td><td>Used (old) sand that fills the rest of the flask behind the facing sand.</td></tr>
+<tr><td>System sand</td><td>Single sand used for the whole mould in mechanised foundries; replaces facing and backing sand.</td></tr>
+<tr><td>Parting sand</td><td>Clean, clay-free dry silica sand dusted on the pattern and parting surface so that cope and drag, and the pattern, separate easily.</td></tr>
+<tr><td>Core sand</td><td>Pure silica sand with binders (linseed oil, resin) used to make cores; high strength, good permeability and collapsibility.</td></tr></table></div></div>
+<p><b>Natural sand:</b> used as dug from river beds and containing natural clay. <b>Synthetic sand:</b> prepared by mixing clean silica sand with clay and water in controlled proportions, which gives better control of properties.</p>
+<p><b>Drawbacks of green sand moulding:</b> lower strength; moisture causes gas defects (blowholes, steam); lower dimensional accuracy; not for very large heavy castings; sand needs continuous reconditioning and testing.</p>
+<h4>Properties of moulding sand <span class="star">&#9733;</span></h4>
+<div class="tw"><div class="tsc"><table><tr><th>Property</th><th>Meaning</th><th>Why it matters and how it is controlled</th></tr>
+<tr><td>Permeability (porosity)</td><td>Ability of the sand to let gases and steam pass through</td><td>Gases dissolved in the metal and steam from moist sand must escape through the mould. If not, they stay as blowholes and pinholes. Increased by coarse, rounded, uniform grains, low clay and moisture, and light ramming.</td></tr>
+<tr><td>Flowability</td><td>Ability of sand to behave like a fluid when rammed and fill every corner around the pattern</td><td>Gives uniform packing and a sharp impression. Increases with clay and water content.</td></tr>
+<tr><td>Collapsibility</td><td>Sand collapses after solidification so the metal can contract freely</td><td>Without it the casting is restrained, giving hot tears and cracks. Improved by additives such as wood flour.</td></tr>
+<tr><td>Adhesiveness</td><td>Ability of the sand to cling to other bodies</td><td>Sand must stick to the flask sides so that it does not fall when the flask is lifted or turned.</td></tr>
+<tr><td>Cohesiveness (strength)</td><td>Ability of sand grains to hold together. Types: green strength (moist), dry strength, hot strength</td><td>Mould must keep its shape during handling, closing and pouring and resist erosion by flowing metal. Weak sand gives cuts, washes and swells.</td></tr>
+<tr><td>Refractoriness</td><td>Ability to withstand the high temperature of the molten metal without fusing into the casting</td><td>Measured by the sinter point, not the melting point. Low refractoriness gives a fused glassy crust on the casting.</td></tr>
+<tr><td>Grain size and shape</td><td>Fineness of grains (AFS number) and roundness</td><td>Fine grains give a smooth surface but lower permeability; coarse grains give high permeability but metal penetration and rough surface.</td></tr></table></div></div>
+<h4>Sand testing <span class="star">&#9733;</span></h4>
+<p>Sand testing checks the moulding sand to keep its quality uniform, because sand properties change with every reuse.</p>
+<div class="tw"><div class="tsc"><table><tr><th>Test</th><th>Method</th></tr>
+<tr><td>Moisture content</td><td>A weighed sample is dried in an oven or by infrared lamp and reweighed; the loss in weight is the moisture. A <b>speedy moisture tester</b> measures the pressure of acetylene formed when the sand reacts with calcium carbide.</td></tr>
+<tr><td>Clay content</td><td>A dried sample is washed with water and sodium hydroxide, the clay is suspended and drained off; repeated until the water is clear. The dried remaining sand is weighed. Loss in weight gives the clay per cent (AFS method).</td></tr>
+<tr><td>Grain fineness (AFS number)</td><td>Clay-free dried sand is sieved on a stack of standard sieves on a <b>sieve shaker</b>. The weight retained on each sieve is multiplied by a factor and summed. <code class="f">AFS number = &sum;(W<sub>i</sub> M<sub>i</sub>) / &sum;W<sub>i</sub></code>.</td></tr>
+<tr><td>Permeability</td><td>A standard rammed specimen (50.8 mm diameter, 50.8 mm height) in a <b>permeability meter</b>; a standard volume of air (2000 cm<sup>3</sup>) is passed under pressure and the time and pressure are noted. <code class="f">P = (V&middot;H)/(p&middot;A&middot;t)</code> (V air volume, H specimen height, p pressure, A area, t time).</td></tr>
+<tr><td>Green compression strength</td><td>A standard specimen is crushed in a universal sand strength testing machine; maximum load divided by area is the strength.</td></tr>
+<tr><td>Mould hardness</td><td>A <b>mould hardness tester</b> with a spring-loaded hemispherical indenter is pressed on the mould surface; the dial gives a hardness number (shows how hard the sand is rammed).</td></tr></table></div></div>
+<h4>Classification of moulding by the sand used <span class="star">&#9733;</span></h4>
+<ul><li><b>Green sand moulding:</b> mould used moist. Cheapest.</li><li><b>Dry sand moulding:</b> mould baked before pouring. Large castings.</li><li><b>Skin-dried moulding:</b> only a surface layer (about 10-25 mm) is dried by torch or lamp.</li><li><b>Loam moulding:</b> loam sand with brick framework and sweeps.</li><li><b>CO<sub>2</sub> moulding:</b> sand mixed with sodium silicate is hardened rapidly by passing CO<sub>2</sub> gas; accurate, high strength, no baking.</li><li><b>Pit moulding:</b> the mould is made in a pit in the foundry floor, which acts as the drag; a cope is placed over it. Used for very large castings such as machine beds, big gears and flywheels.</li></ul>
+
+</section><section class="sec"><h2 id="u1e">5. Cores, core prints, chaplets and chills <span class="tag">Textbook add-on</span></h2>
+<div class="def"><b>Core</b>A core is a sand (or metal) insert placed in the mould to form a hollow cavity, hole or internal feature in the casting that the pattern alone cannot form. It is made separately in a <b>core box</b> and baked.</div>
+<ul><li><b>Core print:</b> an extension on the pattern that leaves a recess (seat) in the mould to locate, support and fix the core.</li>
+<li><b>Chaplet:</b> a metal support put between the core and the mould wall when the core prints alone cannot hold it (for example against the buoyancy of the metal). It fuses into the casting.</li>
+<li><b>Composition of a dry sand core:</b> pure silica sand with a binder such as linseed oil or core oil, cereal, resin and a little water. The core is baked to harden.</li>
+<li><b>Green sand core</b> is formed by the pattern itself in the mould (no separate core box); <b>dry sand core</b> is made separately and baked.</li>
+<li><b>Types of cores:</b> horizontal (axis horizontal, supported at both ends), vertical, balanced (one end supported by one print), drop (placed below the print in the cope), cover core, hanging core (hung from the cope), kiss core (held between cope and drag with no print).</li>
+<li><b>Core making:</b> mix sand and binder; fill and ram in the core box; vent; insert reinforcing wires; remove and bake; finish and coat.</li></ul>
+<div class="def"><b>Chills</b>Metallic pieces placed in or on the mould to speed up local solidification by increasing the heat removal rate. <b>External chills</b> are placed in the mould wall next to heavy sections that are hard to feed. <b>Internal chills</b> are placed inside the cavity and become part of the casting; they must have the same composition as the metal.</div>
+
+</section><section class="sec"><h2 id="u1f">6. Gating system <span class="star">&#9733;</span></h2>
+<div class="def"><b>Definition</b>The gating system is the network of channels through which molten metal flows from the ladle into the mould cavity. Its main purpose is a smooth and complete flow between the ladle and the cavity. It decides the flow rate of the metal: too fast gives erosion of the mould, too slow lets the metal cool before the cavity is filled.</div>
+<figure><svg viewBox="0 0 560 262" role="img" aria-label="Gating system"><rect class="s" x="20" y="44" width="520" height="200"/><line class="pl" x1="20" y1="134" x2="540" y2="134"/><text x="30" y="64" class="sm">Cope</text><text x="30" y="232" class="sm">Drag</text><text x="470" y="128" class="sm">Parting</text><path class="h" d="M75 16 H135 L113 46 H97 Z"/><path class="h" d="M97 46 H113 L109 172 H101 Z"/><ellipse class="h" cx="105" cy="180" rx="15" ry="9"/><rect class="h" x="118" y="174" width="180" height="12"/><rect class="h" x="298" y="168" width="28" height="14"/><rect class="h" x="326" y="100" width="134" height="90"/><rect class="h" x="416" y="56" width="40" height="44"/><text x="145" y="30">Pouring basin</text><text x="120" y="112">Sprue (tapered)</text><text x="36" y="210" class="sm">Sprue well</text><text x="178" y="206" class="sm">Runner</text><text x="290" y="206" class="sm">Ingate</text><text x="352" y="152">Mould cavity</text><text x="372" y="76" class="sm">Riser</text></svg><figcaption>Typical gating system (schematic). Parting line dashed.</figcaption></figure>
+<h4>Components and what each does</h4>
+<ul><li><b>Pouring basin / cup:</b> funnel-shaped inlet on top where metal is poured from the ladle. It regulates flow, reduces turbulence at the sprue entrance and helps separate slag and sediment before they enter the sprue. Types: with strainer (filter core), with skim bob or skimming dam.</li>
+<li><b>Sprue (down sprue):</b> vertical passage from basin to runner. Falling metal loses pressure but gains speed due to gravity. It is circular and <b>tapered</b> (big end above for metal pick-up, small end joins the runner) to avoid air aspiration.</li>
+<li><b>Sprue well:</b> enlarged base of the sprue, a cylinder about twice the sprue exit diameter and twice the runner depth, with a fillet to the runner. It absorbs the momentum of the falling stream, preventing splash and erosion, and turns the metal through a right angle smoothly.</li>
+<li><b>Runner (cross gate):</b> horizontal channel connecting the sprue well to the ingates. It slows the high-speed metal, must run full of metal to keep slag out of the cavity, and distributes metal to the ingates.</li>
+<li><b>Ingate (gate):</b> the last part, where metal enters the cavity. Number and size depend on the casting. Small gates for slow-freezing castings, large gates for fast-freezing. No sharp edges (they break and let sand into the metal).</li>
+<li><b>Choke:</b> the smallest cross-section in the system; it controls the flow so that the cavity fills in the calculated pouring time.</li></ul>
+<h4>Functions (four main goals)</h4>
+<ol><li>Fill the mould cavity with enough metal in the shortest time without raising the metal temperature.</li><li>Let the metal flow smoothly with minimum turbulence and air trapping.</li><li>Set the temperature distribution so that shrinkage happens in the gating/riser and not in the casting.</li><li>Work with a system to remove impurities (slag, dross) from the metal.</li></ol>
+<h4>Design requirements</h4>
+<p>Good control of metal flow (no impact, no splash, smooth steady flow); do not carry slag, impurities or gas into the cavity; fill the cavity quickly without chilling the metal; control cavity temperature so metal cools steadily; allow feeding without wasting much metal; easy to remove after solidification; economical, with maximum casting yield.</p>
+<p><b>If designed wrongly:</b> metal oxidation, erosion of the mould, shrinkage in the casting, metal penetration into the mould wall, uneven cooling.</p>
+<h4>Classification of gating systems <span class="star">&#9733;</span></h4>
+<div class="tw"><div class="tsc"><table><tr><th>Basis</th><th>Types and notes</th></tr>
+<tr><td>Parting plane</td><td><b>Horizontal</b>: ideal for flat castings filled by gravity; used in ferrous sand casting and non-ferrous die casting. <b>Vertical</b>: for tall castings; used in high-pressure sand casting, shell mould casting and die casting.</td></tr>
+<tr><td>Position of ingate</td><td><b>Top gate</b>: metal poured into the top of the cavity; promotes directional solidification (hot metal at the top); suits only flat castings because the falling metal gives turbulence, erosion and poor surface. <b>Bottom gate</b>: metal enters slowly from the bottom; suits tall castings; quiet filling, less erosion; but the metal may freeze early and the temperature distribution is poor. <b>Middle / parting-line gate</b>: lower part fills like a top gate and the upper part like a bottom gate; combines advantages.</td></tr>
+<tr><td>Shape of gate</td><td>Simple top gate, simple bottom gate, parting-line gate, <b>step gate</b> (a vertical series of gates at different heights, to fill tall castings from the bottom up), <b>whirl gate</b> (metal spins in a circular chamber so heavy slag collects at the centre), <b>horn gate</b>.</td></tr>
+<tr><td>Pressure</td><td>Pressurized and unpressurized (below).</td></tr></table></div></div>
+<h4>Gating ratio, pressurized and unpressurized systems <span class="star">&#9733;</span></h4>
+<div class="frm"><b>Formula</b><code>Gating ratio = A<sub>s</sub> : A<sub>r</sub> : A<sub>g</sub></code> = cross-sectional area of the sprue (choke) : total area of runners : total area of ingates. <b>Significance:</b> it fixes how fast the metal flows and where the control (choke) is.</div>
+<div class="tw"><div class="tsc"><table><tr><th></th><th>Pressurized (gate control system)</th><th>Unpressurized (choke control system)</th></tr>
+<tr><td>Area change</td><td>Total area <b>decreases</b> towards the cavity; ingates are the smallest area</td><td>Total area <b>increases</b> towards the cavity; sprue base (choke) is the smallest</td></tr>
+<tr><td>Typical ratio</td><td>1 : 2 : 1 or 1 : 0.75 : 0.5</td><td>1 : 2 : 2, 1 : 3 : 3 or 1 : 1 : 3</td></tr>
+<tr><td>Flow</td><td>Sprue always full, back pressure removes air aspiration; flow at all gates almost equal. Metal runs fast, so turbulence, eddies and erosion are more likely.</td><td>Metal velocity falls after the choke, so flow is calmer with less turbulence and erosion. The sprue may not run full, so air aspiration can occur; flow at gates is unequal.</td></tr>
+<tr><td>Yield</td><td>High (small runners and gates)</td><td>Lower (large runners and gates)</td></tr>
+<tr><td>Used for</td><td>Cast iron, steel</td><td>Aluminium, magnesium and other drossing or oxidising alloys</td></tr></table></div></div>
+<p><b>Gating ratios for materials (from your notes):</b> aluminium 1:2:1, 1:1.2:2, 1:2:4, 1:3:3, 1:4:4, 1:6:6; aluminium bronze 1:2.88:4.8; brass 1:1:1, 1:2:3; copper 2:8:1, 3:9:1; ductile iron 1.15:1.1:1, 1.25:1.13:1, 1.33:2.67:1.</p>
+<h4>Hydraulic principles in gating</h4>
+<ul><li><b>Reynolds number</b> <code class="f">Re = &rho;uL/&mu; = uL/&nu;</code> (&rho; density, u velocity, L characteristic length, &mu; dynamic viscosity, &nu; kinematic viscosity) predicts the type of flow. Turbulent flow is not advised: it throws sand grains out of the mould and gives contamination, air aspiration and mould erosion.</li>
+<li><b>Bernoulli's equation:</b> total head (potential head h + pressure head p/w + velocity head V<sup>2</sup>/2g) stays constant at any section of the flow path. The gating system must be designed so that the channels are always full of metal, with rounded corners and no sharp changes of direction.</li></ul>
+<div class="box warn"><b>Check your slide</b>Your slide says "Re &gt; 2000 stable, Re &lt; 2000 chaotic". In standard fluid mechanics <b>Re &lt; 2000 is laminar (smooth)</b> and Re &gt; 4000 is turbulent. Write the standard statement in the exam.</div>
+<h4>Aspiration effect and why the sprue is tapered <span class="star">&#9733;</span></h4>
+<p>In a straight (parallel) sprue the metal speeds up as it falls, so for the same flow rate the stream becomes thinner than the sprue. The stream then leaves the wall, and a region of pressure <b>below atmospheric</b> forms along the sprue wall. Air is sucked (aspirated) through the porous sand into the metal, giving porosity and oxide inclusions. This is the <b>aspiration effect</b>.</p>
+<p><b>Deduction:</b> let h<sub>1</sub> and h<sub>2</sub> be the heads of metal above the top and bottom of the sprue (measured from the free surface in the basin). From Bernoulli the velocities are v<sub>1</sub> = &radic;(2g h<sub>1</sub>) and v<sub>2</sub> = &radic;(2g h<sub>2</sub>), so v<sub>2</sub> &gt; v<sub>1</sub>. Continuity: A<sub>1</sub>v<sub>1</sub> = A<sub>2</sub>v<sub>2</sub>, so <code class="f">A<sub>2</sub>/A<sub>1</sub> = v<sub>1</sub>/v<sub>2</sub> = &radic;(h<sub>1</sub>/h<sub>2</sub>)</code>, which is less than 1. A straight sprue (A<sub>2</sub> = A<sub>1</sub>) cannot carry the flow with a full cross-section at the bottom, so air enters. A taper with the above area ratio keeps the sprue full and removes aspiration.</p>
+<h4>Filling time of the mould <span class="tag">Textbook add-on</span> <span class="star">&#9733;</span></h4>
+<p>Let A<sub>g</sub> = ingate (choke) area, A<sub>m</sub> = horizontal cross-section area of the cavity, H = cavity height, h = constant head of metal in the basin above the gate, v = &radic;(2gh) from Bernoulli.</p>
+<ul><li><b>Top gate</b> (head h nearly constant): flow rate Q = A<sub>g</sub>&radic;(2gh); volume = A<sub>m</sub>H; <code class="f">t = A<sub>m</sub>H / (A<sub>g</sub>&radic;(2gh))</code>.</li>
+<li><b>Bottom gate</b> (head falls as the cavity fills): at level y in the cavity the head is (h &minus; y), so A<sub>m</sub>dy = A<sub>g</sub>&radic;(2g(h&minus;y)) dt. Integrating from y = 0 to H: <code class="f">t = 2A<sub>m</sub>[&radic;h &minus; &radic;(h&minus;H)] / (A<sub>g</sub>&radic;(2g))</code>. If the head equals the mould height (h = H), the bottom gating time is <b>twice</b> the top gating time.</li></ul>
+<h4>Design steps (from your notes)</h4>
+<ol><li><b>Pouring time:</b> the time metal takes to fill the cavity. Too long: metal cools and filling is not guaranteed. Too short: turbulence, mould erosion and shrinkage. Depends on casting material, complexity, size and section thickness. Empirical formulas for each metal (statement only): grey iron <code class="f">t = K(1.41 + T/14.59)&radic;W</code> (T mean section thickness in mm, W mass in kg, K fluidity factor), steel <code class="f">t = (2.4335 &minus; 0.3953 log W)&radic;W</code>, ductile iron <code class="f">t = K&radic;W</code>.</li>
+<li><b>Sprue:</b> the ideal shape is a parabola, but a cone is used for easy production; minimum taper about 5 per cent. Sprue well about twice the sprue exit diameter and twice the runner depth.</li>
+<li><b>Choke:</b> the control area in the sprue well, sized so that filling takes the calculated pouring time: <code class="f">A = W / (&rho; t C &radic;(2gH))</code> (W mass including gating and risers, &rho; density of metal, t pouring time, C efficiency factor about 0.8, H effective sprue head). It is the smallest area in the system.</li>
+<li><b>Runner:</b> total area larger than the sprue exit (sprue : runner about 1 : 2) so the metal slows; with several ingates the runner area after each ingate is reduced by the ingate area to keep flow steady.</li>
+<li><b>Ingate:</b> larger than the sprue exit in unpressurized systems; thin enough for easy fettling; volume/cooling-area ratio of the gate less than that of the connected part to avoid a local hot spot; size proportional to the section it feeds.</li>
+<li><b>Riser:</b> placed at the last-to-solidify position (section 7).</li></ol>
+<p><b>Testing a gating design:</b> water in a transparent mould (with oil drops or dye to see velocities), high-speed X-ray radiography, open mould with camera, contact wire sensors (a wire in the mould records the arrival of the metal front).</p>
+
+</section><section class="sec"><h2 id="u1g">7. Riser <span class="star">&#9733;</span></h2>
+<div class="def"><b>Definition</b>A riser (feeder, feed head) is a reservoir of molten metal connected to the casting. It supplies liquid metal to thick and heavy parts as they solidify, to compensate liquid and solidification shrinkage, and promotes directional solidification. It is a part of the gating system.</div>
+<h4>Directional solidification</h4>
+<p>When metal is poured it first freezes against the cold mould wall as a shell; the centre is liquid or <b>mushy</b> (semi-solid). Solidification advancing from the wall inward is progressive solidification. <b>Directional solidification</b> means the casting freezes from the thinnest or farthest part towards the thick section and finally the riser, so that liquid metal is always available to feed shrinkage. Voids, cracks and porosity are avoided. The riser must therefore solidify <b>last</b>.</p>
+<div class="box exam"><b>Methods to produce directional solidification</b><ol><li><b>Riser at the thick section / hot spot</b>, with sections of low V/A ratio placed far from the riser so they freeze first.</li><li><b>Chills</b> (external or internal) at thick sections to freeze them earlier.</li><li><b>Padding</b>: extra tapering metal added to a thin section towards the riser to create a temperature gradient (removed by machining).</li><li><b>Insulating or exothermic sleeves/materials</b> on the riser to keep it hot longer.</li><li>Proper gating so that the hottest metal enters near the riser.</li></ol></div>
+<h4>Requirements of a riser <span class="star">&#9733;</span></h4>
+<ul><li>Maintain a temperature gradient to promote directional solidification.</li><li>Reduce shrinkage, hot spots and voids.</li><li>Feed molten metal to the cavity and keep the mould filled.</li><li>Keep the fluidity of the metal so that it can feed the connected cavity.</li><li>Remove gases produced when metal contacts the mould.</li><li>Feed isolated, remote and thick sections.</li><li>Promote uniform solidification; be designed for the <b>highest casting modulus</b>.</li></ul>
+<h4>Riser size, shape, location</h4>
+<ul><li><b>Size (modulus method):</b> <code class="f">Chvorinov's rule: t = B(V/A)<sup>2</sup></code>, solidification time is proportional to the square of the modulus M = V/A (volume divided by the surface area losing heat). The riser must freeze later, so its volume-to-surface ratio must be larger than the casting's: <code class="f">M<sub>riser</sub> = 1.2 M<sub>casting</sub></code>. The riser volume must also be large enough to supply the shrinkage: <code class="f">V<sub>riser</sub> &ge; &beta; V<sub>casting</sub></code> (&beta; = shrinkage fraction).</li>
+<li><b>Shape:</b> a sphere has the highest volume-to-surface ratio, so it is ideal, but is hard to mould. A <b>cylinder</b> is the closest practical shape, with height : diameter between 1:1 and 1.5:1. The riser bottom is made hemispherical (side riser) to raise the V/A ratio and slow cooling. Height equals diameter for top risers; side risers 1.5 times diameter.</li>
+<li><b>Location:</b> at the heavy section or last-freezing part. Feeding distance: plate castings up to about 4.5 &times; thickness, bar castings 2-2.5 &times; thickness. A riser at the centre feeds better than one at the end. Isolated heavy sections need their own riser. For steel a riser height of about 4.5 times casting thickness is suited.</li>
+<li><b>Neck:</b> the connection between riser and casting, short and thick enough not to freeze first.</li></ul>
+<h4>Types of riser <span class="star">&#9733;</span></h4>
+<div class="tw"><div class="tsc"><table><tr><th></th><th>Top (open) riser</th><th>Blind (internal) riser</th></tr>
+<tr><td>Position</td><td>On top of the casting, open to the atmosphere (cope only)</td><td>Entirely enclosed inside the mould; usually on the side</td></tr>
+<tr><td>Heat loss</td><td>High (radiation and convection), so insulation, exothermic material and padding are needed</td><td>Low; heat of the mould keeps the metal hot</td></tr>
+<tr><td>Advantages</td><td>Easy to mould, most common; slag, dross and gas rise and escape; easy to feed hot spots from above; visible and can be topped up</td><td>Slow cooling; can be smaller (better yield); no padding or chills needed; removes hot spots below the parting line; good for hollow cylindrical and complex castings (valves, couplings); neck does not freeze early</td></tr>
+<tr><td>Disadvantages</td><td>Low yield; neck solidifies first and needs padding; dense foreign matter may fall in; only in the cope</td><td>Not visible; slag and gases cannot escape (needs mould venting); harder to mould; high fettling cost</td></tr></table></div></div>
+<p><b>Other riser terms:</b> <b>live riser</b> (hot metal passes through it on the way to the cavity); <b>dead riser</b> (receives metal after it has passed through the cavity, so it is cooler); <b>cold riser</b> (open riser that cools faster than the casting); <b>end riser</b> (in deep moulds). A top (open) riser is more efficient than a side riser.</p>
+<p><b>Keeping a top riser hot:</b> heat it externally; pour metal into it last; use exothermic material (thermit mixture, charcoal powder, rice hulls, graphite powder, wood dust) that releases heat on contact with hot metal; insulate with riser sleeves (sawdust + fireclay for ferrous metals, plaster of Paris for non-ferrous); use a radiation shield on top. Exothermic material lets the riser be made smaller.</p>
+<p><b>Steps in riser design:</b> divide the casting into sections by thickness and complexity; calculate the modulus of each section; fix type, location, padding, sleeves and feeding distance; consider the rate at which metal is poured, volume shrinks and heat is lost from the riser. Risers cost metal and fettling and lower the casting yield, so chills and padding are used to reduce the number of risers.</p>
+
+</section><section class="sec"><h2 id="u1h">8. Melting furnaces</h2>
+<p>Melting is as important as moulding for casting quality. The choice of furnace depends on the metal, quantity, composition control and cost.</p>
+<div class="tw"><div class="tsc"><table><tr><th>Furnace</th><th>Construction and working</th><th>Use, remarks</th></tr>
+<tr><td>Crucible</td><td>Metal in a clay-graphite crucible; heat is applied <b>indirectly</b> by coke, oil or gas flames around the crucible. Pit or tilting type.</td><td>Small capacity, batch foundries with intermittent demand; non-ferrous alloys.</td></tr>
+<tr><td>Cupola <span class="tag">Textbook add-on</span></td><td>Vertical steel shell lined with refractory. Charge in layers: coke bed, then pig iron, scrap, ferro-alloys, with limestone as flux. Air blast enters through tuyeres from a wind belt. Zones from bottom: well, combustion (oxidising) zone, reducing zone, melting zone, preheating zone. Limestone combines with ash and impurities to form slag, tapped separately from the metal.</td><td>Cast iron. Continuous, cheap, high melting rate. Less control of composition; carbon and sulphur pick-up.</td></tr>
+<tr><td>Reverberatory</td><td>Shallow hearth with a low roof; flames pass over the charge and the roof reflects (reverberates) heat down onto the metal.</td><td>Large melts of non-ferrous metals, malleable iron.</td></tr>
+<tr><td>Induction</td><td>Electromagnetic induction heats the metal (below).</td><td>Steel, iron, copper, zinc, aluminium; alloys.</td></tr>
+<tr><td>Electric arc (EAF) <span class="tag">Q&amp;A</span></td><td>Arcs between large graphite electrodes and the scrap melt it. Lime or fluorspar is added to remove impurities (refining); metal is tapped when the required purity is reached.</td><td>Scrap steel recycling; electricity as energy so cleaner than fossil-fuel furnaces.</td></tr></table></div></div>
+<h4>Induction furnace <span class="star">&#9733;</span></h4>
+<div class="def"><b>Principle</b>Faraday's law of electromagnetic induction. A coil carrying alternating current produces an alternating magnetic field; this induces an e.m.f. and eddy currents in the conducting charge. The current meets the resistance of the metal and dissipates heat (Joule effect). No arc is needed, so heat is easy to regulate and alloying elements are preserved.</div>
+<div class="tw"><div class="tsc"><table><tr><th></th><th>Core (channel) type</th><th>Coreless type</th></tr>
+<tr><td>Working</td><td>Transformer action at mains frequency. The primary coil surrounds an iron core. A loop (channel) of molten metal around the core and primary is the secondary; a large current is induced in it and heats it.</td><td>A water-cooled copper coil (primary) surrounds the crucible or refractory lining holding the charge. It induces current directly in the charge. No secondary or core. 50 Hz to 10 kHz.</td></tr>
+<tr><td>Efficiency</td><td>High, up to about 98 per cent (flux concentrated in the loop)</td><td>Lower, about 75 per cent (no flux-concentrating core)</td></tr>
+<tr><td>Operation</td><td>The metal loop must always be kept molten. Suits high throughput, few alloy changes, continuous casting, a single alloy. Lining lasts years.</td><td>Can be shut down and started cold, so alloy changes are easy. Smaller furnaces use higher frequency and give strong stirring. Frequent heating and cooling shortens lining life, but the lining is cheap and quick to change.</td></tr></table></div></div>
+<p><b>Refractory lining:</b> low thermal conductivity, corrosion and thermal shock resistant, easy to install and maintain. Silica lining for acidic slag, magnesia for basic slag, alumina for neutral slag. Choice also depends on scrap quality, alloying additions, holding time and melting temperature.</p>
+<p><b>Applications:</b> alloy manufacture (stirring gives uniform alloy), aluminium melting, investment casting (air or vacuum furnaces), shrink-fitting, annealing, brazing. <b>Advantages:</b> energy efficient, clean melting with little waste and emissions, accurate temperature control, melts from under 1 kg to 100 tonnes, fast heating.</p>
+<div class="tw"><div class="tsc"><table><tr><th>Electric arc furnace</th><th>Induction furnace</th><th>Open hearth</th></tr>
+<tr><td>Heat from an electric arc, graphite electrodes</td><td>Heat from induced eddy currents in the metal itself</td><td>Heat from burning oil or gas, regenerative waste-heat recovery</td></tr>
+<tr><td>Melts and refines scrap steel (slag refining)</td><td>Melts and alloys; no refining; good stirring, accurate control</td><td>Non-ferrous or steel melting; slow</td></tr>
+<tr><td>Large, steel mills</td><td>Foundries from small to large</td><td>Largely obsolete</td></tr></table></div></div>
+<h4>Degassing <span class="star">&#9733;</span></h4>
+<p><b>Purpose:</b> molten metal dissolves gases, mostly hydrogen, which come out of solution on solidification as bubbles and give porosity that weakens the casting. Degassing removes dissolved gases (and some oxides) to avoid porosity and improve mechanical properties, surface finish and reliability. <b>Techniques listed in your Q&amp;A:</b> heated stirring, vacuum degassing with an aspirator, vacuum degassing with a gas-liquid separation membrane, degassing by helium purging.</p>
+
+</section><section class="sec"><h2 id="u1i">9. Casting defects and remedies <span class="star">&#9733;</span></h2>
+<div class="def"><b>Definition</b>Casting defects are imperfections or irregularities that reduce the quality specifications of a casting. Some can be tolerated, some repaired or machined, and some force rejection of the batch. Grouped into four categories: metallurgical, defects due to heat, mould material defects and casting shape defects.</div>
+<h4>(a) Shrinkage and gas defects <span class="tag">from your notes</span></h4>
+<p><b>Shrinkage defects</b> occur because metal is denser when solid than when liquid and shrinks unevenly. <b>Open shrinkage:</b> visible pipe and caved-in surface. <b>Closed shrinkage (shrinkage porosity):</b> cavities inside, macro (rough, spongy, visible) or micro (seen by microscope). <i>Causes:</i> faulty gating and riser, pouring temperature too high, mould wall movement under metal pressure, wrongly placed chills, sudden section changes. <i>Remedy:</i> proper gating for continuous flow, proper riser (enough volume and at the last freezing place), lower pouring temperature, internal chills, cooling ribs or cooling coil at heavy sections.</p>
+<p><b>Gas porosity:</b> bubbles because gas (nitrogen, oxygen, hydrogen) is soluble in liquid metal but not in solid. Three forms: <b>pinholes</b> (tiny, about 2 mm, near the top surface, visible), <b>blowholes</b> (larger, inside, found by X-ray, ultrasonic or magnetic analysis or during machining), <b>open holes</b> (large cavities on the surface). <i>Causes:</i> high moisture in sand, wet ladles, insufficient vents, over-ramming, rusty or moist chills, under-baked cores, too high metal temperature, turbulence in pouring, hydrogen from moisture on ingots and tools. <i>Remedy:</i> control moisture, use coarser sand for better permeability, avoid over-ramming, more vents (vent rods), dry moulds, cores and tools, clean chills, melt under flux or vacuum, lower pouring temperature, good gating to avoid turbulence, degassing.</p>
+<h4>(b) Defect table</h4>
+<div class="tw"><div class="tsc"><table><tr><th>Defect</th><th>Description</th><th>Causes</th><th>Remedies</th></tr>
+<tr><th colspan="4">Metallurgical</th></tr>
+<tr><td>Sinks</td><td>Depression on the surface above a sub-surface cavity (thick walls)</td><td>Uneven wall thickness, local overheating, low pressure, poor feeding</td><td>Even wall thickness, better venting and feeding</td></tr>
+<tr><td>Slag inclusion</td><td>Dark particles (oxides, sulphides, nitrides, sand) attached to or inside the casting</td><td>Impure charge, poor gating, eroded lining, incomplete deslagging, reoxidation</td><td>Clean melt, flux, skim bob and filters, pour steadily with a basin that has a slag-blocking section</td></tr>
+<tr><td>Dross</td><td>Oxide layer and scum in non-ferrous metals</td><td>High temperature, stirring, thermite reaction</td><td>Lower temperature, less stirring, shorter melting time</td></tr>
+<tr><td>Soldering (die casting)</td><td>Metal sticks to the die surface</td><td>Damaged or rough die, bad ejection, overheating, poor release agent</td><td>Repair die, correct draft, control temperature, good release agent</td></tr>
+<tr><th colspan="4">Due to heat</th></tr>
+<tr><td>Hot tear (hot crack)</td><td>Irregular cracks formed while the metal is still hot and weak</td><td>Thermal contraction restrained, poor collapsibility, over-hard ramming, sharp junctions, bad gate position</td><td>Fillets, uniform thickness, soft ramming, collapsible mould</td></tr>
+<tr><td>Cold shut</td><td>Line or crack with round edges where two streams meet but do not fuse; weak spot</td><td>Low fluidity, low pouring temperature, bad gating, thin sections</td><td>Higher pouring temperature, better gating, more permeable (coarser) sand</td></tr>
+<tr><td>Misrun</td><td>Cavity not completely filled</td><td>Metal freezes before filling (same as cold shut)</td><td>Check gating, mould design, raise pouring temperature</td></tr>
+<tr><td>Hot spot (hard spot)</td><td>Area cooled quicker than neighbours becomes hard</td><td>Improper cooling</td><td>Proper cooling practice, adjust composition</td></tr>
+<tr><td>Thermal fatigue (dies)</td><td>Cracks in the die from repeated heating and cooling</td><td>Constant high temperature, sharp corners</td><td>Radii on corners, cool the die</td></tr>
+<tr><th colspan="4">Mould material</th></tr>
+<tr><td>Cuts and washes</td><td>Metal erodes sand, low bulges tilted to the side of higher pressure</td><td>High velocity, weak mould, poor gating, too little binder</td><td>Better gating, stronger sand, add binder</td></tr>
+<tr><td>Metal penetration</td><td>Metal enters gaps between sand grains: rough surface</td><td>Coarse sand, soft ramming, weak mould, no mould wash</td><td>Fine sand, hard ramming, mould wash</td></tr>
+<tr><td>Fusion</td><td>Sand grains fuse with metal: thin glassy brittle crust</td><td>Low refractoriness of sand, high pouring temperature</td><td>Add silica sand, lower pouring temperature</td></tr>
+<tr><td>Runout</td><td>Metal leaks out of the mould; casting incomplete</td><td>Faulty mould, improper flask</td><td>Precise mould, check before pouring</td></tr>
+<tr><td>Swells</td><td>Casting enlarged beyond required size</td><td>Weak or soft-rammed mould; metal pressure moves the wall</td><td>Hard ramming, stronger mould</td></tr>
+<tr><td>Drops</td><td>Loose sand falls from the cope into the metal</td><td>Low sand strength, soft ramming, no reinforcement of sand projections</td><td>Stronger sand, harder ramming, gaggers or nails in the cope</td></tr>
+<tr><td>Rat tails</td><td>Irregular line marks from sand expansion and mould wall movement</td><td>Poor expansion capability of sand, excess pouring temperature</td><td>Combustible additives in sand, lower pouring temperature</td></tr>
+<tr><th colspan="4">Casting shape</th></tr>
+<tr><td>Mismatch (mould shift, core shift)</td><td>Cope and drag (or core) displaced: step at the parting line</td><td>Loose box pins, wrong dowel pins, wrong closing</td><td>Proper alignment, correct pins</td></tr>
+<tr><td>Flash</td><td>Thin fin of metal at the parting line</td><td>Low clamping force, dirty parting face, high injection speed</td><td>Proper clamping, cleaning, maintenance, trimming</td></tr></table></div></div>
+<div class="box exam"><b>Defects caused by an improper gating system (asked in Q&amp;A)</b><ul><li><b>Misrun and cold shut:</b> metal too slow or cold, cavity incomplete or streams do not fuse.</li><li><b>Gas porosity and oxide films</b> from turbulence and air aspiration.</li><li><b>Slag/dross inclusions</b> if slag is not trapped (no skim bob, runner not full).</li><li><b>Cuts and washes</b> (mould erosion) from high velocity at the ingate.</li><li><b>Shrinkage</b> if there is no feed path or a hot spot at the gate.</li></ul></div>
+
+</section><section class="sec"><h2 id="u1j">10. Special casting processes</h2>
+<h4>10.1 Investment (lost-wax) casting <span class="star">&#9733;</span></h4>
+<div class="def"><b>Principle</b>A wax pattern is coated (invested) with a refractory ceramic. The ceramic hardens, the wax is melted out leaving a cavity of the exact shape (hence <b>lost wax</b>), and molten metal is poured into the ceramic mould. The result is a net or near-net precision metal component.</div>
+<ol><li><b>Engineering (DFM) review:</b> print dimensions, wax injection gate positions, post-cast material requirements, tolerance for fit, form and function, inspection criteria.</li>
+<li><b>Mould design and build:</b> a precision wax injection mould (die), usually metal, which can make millions of wax patterns.</li>
+<li><b>Wax pattern:</b> wax is injected into the die. From one to 100 patterns are glued to a prefabricated wax runner system called a <b>tree</b> (cluster).</li>
+<li><b>Ceramic mould construction:</b> the tree is dipped into ceramic slurry, drained, coated with sand (stucco) and dried. This dip-and-sand cycle is repeated (6-8 times) with drying between coats, building a laminated strong ceramic shell, the "investment". Drying takes 24-36 hours.</li>
+<li><b>De-waxing:</b> the shell is put in an autoclave where high-pressure steam quickly melts and removes the wax, leaving the empty ceramic mould.</li>
+<li><b>Foundry and pouring:</b> the shell is fired at about 1000 &deg;C to cure it and remove residual wax, and molten metal is poured immediately into the hot mould through the pouring cup and gating, filling the cavity.</li>
+<li><b>Shell and casting removal:</b> after cooling, the brittle shell is broken off (water jets, vibration); parts are cut off the tree by saw or liquid nitrogen embrittlement.</li>
+<li><b>Finishing:</b> gate removal by grinding or machining, heat treatment, plating, final inspection.</li></ol>
+<p><b>Advantages:</b> very complex shapes and thin sections, excellent surface finish and accuracy (net shape), almost any alloy including high-melting and hard-to-machine alloys, little or no machining, no parting line. <b>Limitations:</b> costly, long cycle time, small to medium parts only, tooling cost. <b>Applications:</b> turbine blades, dental fixtures, gears, cams, ratchets, jewellery, machinery components, aerospace parts.</p>
+<h4>10.2 Shell moulding</h4>
+<p>Shell mould casting is like sand casting, but the mould is a <b>thin-walled shell</b> made by applying a sand-resin (phenolic) mixture around a heated metal pattern. The resin cures into a hard shell; two shell halves are joined and metal is poured. The pattern is reused for many shells; the mould is disposable.</p>
+<p><b>Benefits:</b> can be automated for mass production; good, consistent surface finish; very few gases (no moisture); complex shapes in a wide size range; low tooling cost and short lead time; many alloys. <b>Limitations:</b> the gating must be part of the pattern, which is expensive; phenolic resin is costly; equipment cost is high; shrinkage and porosity can occur; secondary machining often needed; labour cost if not automated.</p>
+<h4>10.3 Centrifugal casting <span class="star">&#9733;</span></h4>
+<div class="def"><b>Principle</b>Molten metal is poured into a fast-spinning mould; the centrifugal force (kinetic energy of rotation) throws the metal against the mould wall and spreads it evenly along the surface, where it solidifies as a cylindrical product. Gravity or pressure is not used to fill the mould.</div>
+<ul><li><b>Stages:</b> (1) mould preparation (coating, preheating, spinning), (2) pouring of molten metal, (3) directional solidification from the outside wall inwards, (4) removal and finishing.</li>
+<li>Impurities and slag are lighter than the metal and gather at the inner surface, which is later machined away. The outer surface has fine grain; mechanical properties are about 30 per cent better than static casting. No cores, gates or risers are needed for hollow parts.</li>
+<li><b>Types:</b> <b>true centrifugal</b> (hollow cylinders, axis horizontal or vertical, no core), <b>semi-centrifugal</b> (solid or cored symmetrical parts like wheels; the centre is fed by a sprue), <b>centrifuging</b> (several small cavities placed around a central sprue and rotated).</li>
+<li><b>Applications:</b> pipes and tubes, cylinder liners, bushings and bearings, rings, flywheels, wheels, nozzles, pulleys, pressure vessels. Reliable, precise and cost-effective for mass production.</li></ul>
+<h4>10.4 Permanent mould (gravity die) casting <span class="star">&#9733;</span></h4>
+<p>Metal is poured under gravity into a reusable metal mould (steel or cast iron; graphite for iron and steel). <b>Steps:</b> (1) <b>mould preparation</b>: pre-heated to about 150-260 &deg;C for better flow and fewer defects, and a refractory coating applied to ease casting removal and protect the mould; (2) <b>mould assembly</b>: halves clamped, cores inserted; (3) <b>pouring</b> slowly through the sprue and runner; (4) <b>cooling</b> and solidification; (5) <b>mould opening</b> and casting removal; (6) <b>trimming</b> of sprue and runner. <b>Applications:</b> pistons, gear housings, pipe fittings, impellers, wheels in aluminium, magnesium and copper alloys; high volume of small, simple parts.</p>
+<h4>10.5 Pressure die casting and vacuum die casting <span class="star">&#9733;</span></h4>
+<p><b>Pressure die casting:</b> molten metal is forced under high pressure into a steel die (many identical parts per die). <i>Hot chamber:</i> the injection plunger is in a furnace pot, for low-melting alloys (zinc, tin, lead). <i>Cold chamber:</i> metal is ladled into a separate chamber then injected, for aluminium, magnesium, copper. <b>Advantages:</b> excellent finish (better than 125 micro-inch), tight tolerances and thin walls, high speed, little machining. <b>Disadvantages:</b> high die cost, porosity from trapped air, suited only to large volumes, mainly non-ferrous.</p>
+<p><b>Vacuum die casting (gas-free die casting):</b> a vacuum system removes air and gases from the die cavity <b>before</b> metal is injected. Variants: high vacuum (HVDC) and ultra high vacuum (UHVDC). Because very little gas is present, castings have far less porosity and the vacuum helps draw metal into every channel. <b>Advantages:</b> low porosity and consistent properties, thinner walls possible, parts can be welded or heat-treated without gas problems. <b>Limitations:</b> not suited to ferrous or very high-melting metals; extra equipment (pumps, valves) increases cost and complexity of control.</p>
+<div class="tw"><div class="tsc"><table><tr><th>Permanent mould (gravity die)</th><th>Pressure die casting</th></tr>
+<tr><td>Metal enters by gravity from a reservoir; a gate controls flow and turbulence</td><td>Metal is forced in under pressure (like plastic injection moulding)</td></tr>
+<tr><td>Die simpler and cheaper; finish 125-300 micro-inch</td><td>Costlier die; finer finish, thinner walls, tighter tolerance</td></tr>
+<tr><td>Less porosity, higher strength, higher part yield</td><td>More porosity; faster cycle, lower unit cost on long runs</td></tr>
+<tr><td>Sand cores or metal inserts form galleries</td><td>Metal cores and slides</td></tr></table></div></div>
+<h4>10.6 Lost foam (full mould) casting <span class="tag">Guest lecture</span></h4>
+<ol><li><b>Pattern making:</b> expanded polystyrene (EPS) foam pattern by CNC machining, moulding or rapid prototyping.</li><li><b>Cluster assembly:</b> glue foam patterns, runners and gating together.</li><li><b>Refractory coating:</b> dip the cluster in a porous ceramic wash and dry it; it protects the sand and lets gas escape.</li><li><b>Sand compaction:</b> place in a flask, fill with loose, unbonded dry sand and vibrate to pack it around and inside the pattern.</li><li><b>Pouring:</b> metal is poured into the gating; the heat vaporises the foam on contact and the metal fills the exact cavity.</li><li><b>Cooling and shake-out:</b> dump the flask; the dry sand flows out and is recycled with no binder.</li></ol>
+<p>No parting line or cores are needed, and complex shapes are possible. <b>Foundry automation</b> with sensors, data analytics and AI gives accurate, repeatable work, a safer environment and less operator strain.</p>
+
+</section><section class="sec"><h2 id="u1k">11. Non-destructive testing (NDT)</h2>
+<p><b>Why inspection:</b> inspection is the common method of attaining standardisation, uniformity and quality of workmanship. It is a function of quality control and helps to control quality, reduce manufacturing cost, eliminate scrap losses and find assignable causes of defective work. <b>Objectives:</b> collect performance information against standards; sort out poor-quality product; protect the customer and the reputation of the maker; find the source of weakness and failure (check the designer's work).</p>
+<div class="def"><b>NDT</b>The use of non-invasive techniques to determine the integrity of a material, component or structure without damaging it. Destructive testing (tensile, bend) sacrifices the sample; NDT does not.</div>
+<h4>11.1 Liquid (dye) penetrant inspection</h4>
+<p><b>Principle:</b> a penetrating liquid is drawn into surface-breaking defects by <b>capillary action</b>. The indication is much easier to see than the defect itself. It detects small surface cracks that cannot be seen by the naked eye; simple and applicable to all non-porous cast metals (magnetic or not).</p>
+<ol><li><b>Pre-clean:</b> remove grease and dirt and dry the surface completely.</li><li><b>Apply penetrant</b> (oil-based dye, visible red or fluorescent) and leave for the dwell time.</li><li><b>Remove excess penetrant</b> by water wash, solvent or emulsifier.</li><li><b>Apply developer</b> (white wash or talc powder); it draws penetrant out of the crack by blotting and spreads it.</li><li><b>Inspect</b> in white light (colour contrast) or under ultraviolet light (fluorescence).</li></ol>
+<p><b>Selecting a penetrant:</b> size of component, type and sensitivity needed for the defect, surface roughness, environmental and safety standards, cost. <b>Limitation:</b> only surface-breaking defects.</p>
+<h4>11.2 Magnetic particle inspection</h4>
+<p><b>Principle:</b> a ferromagnetic specimen is magnetised. A discontinuity interrupts the magnetic field and produces a <b>leakage field</b>. Finely milled iron particles (coated with dye pigment, dry or suspended in liquid) are attracted to the leakage field and cluster over the defect, giving a visible indication. <b>Magnetising methods:</b> permanent or electromagnet (yoke), prods, coil, central conductor. <b>Magnetic hysteresis:</b> <i>residual flux</i> is the flux density left when the magnetising force is zero; <i>coercive force</i> is the reverse field needed to bring the flux to zero. Parts are demagnetised after testing. <b>Detects:</b> surface and slightly sub-surface cracks, laps, seams in ferromagnetic materials only (iron, steel, nickel, cobalt). The field should be at right angles to the expected defect.</p>
+<h4>11.3 Radiographic inspection</h4>
+<p><b>Principle:</b> differential absorption of penetrating radiation (X-rays or gamma rays) by the part. Differences in thickness, density and composition make different parts absorb different amounts; the unabsorbed radiation is recorded. <b>Elements:</b> radiation source, test piece, sensing material (film, paper, or a screen). <b>Procedure:</b> film is placed behind and in contact with the test piece, perpendicular to the rays. Most defects (blowholes, porosity, cracks) have lower density than the parent metal and so transmit more X-rays; they appear as <b>darker</b> areas on the developed film (the <b>radiograph</b>). <b>Types:</b> film or paper radiography (latent image developed later, permanent record); real-time radiography (radioscopy: image shown instantly on a screen, no latent image). <b>Detects</b> internal defects; radiation is hazardous, equipment is costly and shielding is needed.</p>
+<h4>11.4 Ultrasonic testing</h4>
+<p><b>Principle:</b> beams of high-frequency sound waves introduced into the material travel through it with some loss of energy (attenuation) and are reflected at interfaces (back wall, cracks, voids). The reflected beam is displayed and analysed for presence and location of flaws. Instruments monitor reflection of sound from interfaces, transit time through the part, attenuation (absorption and scattering) and spectral response. A <b>transducer</b> (piezoelectric crystal, chosen for frequency, bandwidth and focusing to give sensitivity or resolution) sends and receives the sound. A <b>couplant</b> (oil, gel, or water in immersion testing) removes the air gap.</p>
+<p><b>Pulse echo method:</b> flaw depth is found from the transit time between the flaw echo and the back-surface echo; flaw size is estimated from the amplitude compared with a reference reflector. <b>Display:</b> <b>A-scan</b> (amplitude vs time at a single point), <b>B-scan</b> (time-of-flight along a line, a cross-section), <b>C-scan</b> (plan view amplitude map over an area). Detects surface and sub-surface flaws and measures thickness.</p>
+<div class="tw"><div class="tsc"><table><tr><th>Method</th><th>Flaws found</th><th>Material</th><th>Main limit</th></tr>
+<tr><td>Dye penetrant</td><td>Surface-breaking</td><td>Any non-porous</td><td>Surface only, needs clean surface</td></tr>
+<tr><td>Magnetic particle</td><td>Surface and near-surface</td><td>Ferromagnetic only</td><td>Non-magnetic metals cannot be tested</td></tr>
+<tr><td>Radiography</td><td>Internal (porosity, cracks, inclusions)</td><td>Most</td><td>Radiation hazard, cost, orientation</td></tr>
+<tr><td>Ultrasonic</td><td>Internal and surface</td><td>Most</td><td>Needs skilled operator and couplant; rough surfaces difficult</td></tr></table></div></div>
+
+</section><section class="sec"><h2 id="u1l">12. Additive manufacturing (3-D printing) and casting <span class="star">&#9733;</span></h2>
+<p><b>Definition:</b> additive manufacturing (AM) creates an object by building it up one layer at a time; it is the opposite of subtractive manufacturing (cutting away material). It first made prototypes (rapid prototyping, 1980s), then rapid tooling and, by the early 2000s, functional parts. A CAD model (or scan) is converted by software into layers and sent to the printer. Materials: polymers, metals, ceramics, foams, biomaterials.</p>
+<p><b>Advantages:</b> greater design freedom (internal channels, assemblies in one piece, organic shapes); no major tooling; digital transfer and printing anywhere; models in hours rather than weeks; little skilled labour; customisation (medical); efficient use of material and recycling of powder; competitive advantage.</p>
+<p><b>Role in casting:</b> AM makes <b>patterns, cores and sand or ceramic moulds</b> directly from CAD at lower cost and higher accuracy than CNC machining, which is limited in complex features such as internal channels and thin walls. Sand moulds can be printed so that <b>pattern making is eliminated</b>. Digital casting prints a ceramic mould and melts metal inside it (reusable ceramic mould, one-day lead time, suits prototypes and low-volume die-cast parts). AM will not replace casting; it complements it and makes casting faster, cheaper and easier.</p>
+
+
+</section><section class="sec"><h2 id="n-tips">What to prepare, and exam tips</h2><p>Counted from 21 past papers (2023-2026), most marks first. Past frequency does not guarantee what will be asked next.</p><div class="tsc"><table><tr><th>Topic</th><th>Papers</th><th>Marks printed</th></tr><tr><td>Gating system</td><td>21 of 21</td><td>238</td></tr><tr><td>Special casting processes</td><td>18 of 21</td><td>220</td></tr><tr><td>Riser, chills and solidification</td><td>19 of 21</td><td>172</td></tr><tr><td>Melting furnaces and degassing</td><td>14 of 21</td><td>117</td></tr><tr><td>Patterns and allowances</td><td>15 of 21</td><td>104</td></tr><tr><td>Moulding sand and moulds</td><td>12 of 21</td><td>97</td></tr><tr><td>Inspection, foundry automation and additive manufacturing</td><td>11 of 21</td><td>82</td></tr><tr><td>Casting defects</td><td>7 of 21</td><td>43</td></tr></table></div><ul><li>Draw the labelled sketch first for any process question.</li><li>Write definition, working, diagram, advantages, limitations and applications under headings.</li><li>Use a table for every difference question.</li></ul>
+</section><section class="sec"><h2 id="u1r">Quick revision</h2>
+<ul><li>Primary = casting, forming, joining. Secondary = machining, surface working. Advanced = PM, 3-D printing, CNC.</li>
+<li>Casting steps: pattern, mould, melt, pour, shake-out, fettle, inspect.</li>
+<li>Allowances: shrinkage (+), machining (+), draft (taper), distortion (opposite camber), rapping (&minus;). Master pattern has double shrinkage.</li>
+<li>Shrinkage stages: liquid, solidification (riser) and solid (pattern allowance).</li>
+<li>Sand: silica + clay + water + additives. Properties: permeability, flowability, collapsibility, adhesiveness, cohesiveness, refractoriness, grain size.</li>
+<li>Gating: basin &rarr; sprue &rarr; sprue well &rarr; runner &rarr; ingate. Choke = smallest area. Pressurized 1:2:1 (gate control); unpressurized 1:2:2 (choke control).</li>
+<li>Sprue tapered to avoid aspiration: A<sub>2</sub>/A<sub>1</sub> = &radic;(h<sub>1</sub>/h<sub>2</sub>). Bottom gating takes 2 &times; the time of top gating when h = H.</li>
+<li>Riser: feeds liquid and solidification shrinkage, freezes last, modulus 1.2 &times; casting, cylinder H:D 1:1 to 1.5:1. Chvorinov t = B(V/A)<sup>2</sup>.</li>
+<li>Top riser = open, easy, loses heat. Blind riser = enclosed, keeps heat, smaller.</li>
+<li>Induction: Faraday and Joule; core type 98% efficient, coreless 75% but flexible. EAF melts and refines scrap. Cupola for cast iron.</li>
+<li>Defects: porosity, shrinkage, slag, cold shut, misrun, hot tear, cuts and washes, fusion, penetration, swell, runout, mismatch, flash.</li>
+<li>Investment: wax tree, ceramic shell, de-wax, ~1000 &deg;C pour. Shell: sand-resin shell. Centrifugal: spin, hollow cylinders. Lost foam: EPS vaporised by metal.</li>
+<li>NDT: dye penetrant (surface, capillary), magnetic particle (ferromagnetic, leakage flux), radiography (internal, absorption), ultrasonic (pulse echo, A/B/C scan).</li></ul>
+</div>
+</section></main><a class="fab" href="#top">Top &uarr;</a></body></html>

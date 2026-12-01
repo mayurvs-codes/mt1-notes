@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Unit 3: Extrusion, Drawing and High Energy Rate Forming - Notes</title><style>
+:root{--u:#3b6fd4;--bg:#f6f6f3;--fg:#1d2125;--mut:#5d646d;--card:#ffffff;--soft:#f3f4f6;--line:#e2e4e8;--box:#f5f8fc;--boxl:#dce5f2;--ok:#eef6f0;--okl:#b9d9c3}
+@media (prefers-color-scheme:dark){:root{--bg:#17191d;--fg:#e3e5e8;--mut:#a2a9b2;--card:#1f2227;--soft:#262a30;--line:#33383f;--box:#1d2330;--boxl:#2f3b50;--ok:#1b2a21;--okl:#2f4a39}}
+*{box-sizing:border-box}
+html{scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+[id]{scroll-margin-top:64px}
+body{margin:0;background:var(--bg);color:var(--fg);font:16.5px/1.7 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--ut:color-mix(in srgb,var(--u) 80%,#000000)}
+@media (prefers-color-scheme:dark){body{--ut:color-mix(in srgb,var(--u) 45%,#ffffff)}}
+main{max-width:880px;margin:0 auto;padding:16px 20px 96px}
+.top{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:3px solid var(--u);display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 12px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.top a,.top .off{white-space:nowrap;color:var(--fg);text-decoration:none;padding:6px 12px;border-radius:7px;font-size:14px;line-height:1.2;border:1px solid var(--line);background:var(--card)}
+.top a:hover{background:var(--soft)}
+.top a.on{background:var(--u);border-color:var(--u);color:#fff;font-weight:600}
+.top .off{color:var(--mut);opacity:.6;cursor:not-allowed}
+.top .sep{width:1px;align-self:stretch;background:var(--line);margin:2px 4px}
+h1{font-size:1.55em;line-height:1.3;margin:.6em 0 .15em;font-weight:700}
+h1+p{color:var(--mut);margin:0 0 10px}
+h2{font-size:1.28em;line-height:1.35;border-bottom:2px solid var(--u);padding-bottom:5px;margin:2.4em 0 .8em;font-weight:700}
+h3{font-size:1.08em;margin:1.8em 0 .55em;font-weight:700;color:var(--fg);padding-left:10px;border-left:4px solid var(--u)}
+a{color:var(--ut)}
+p{margin:.6em 0}
+ul,ol{padding-left:1.5em;margin:.55em 0}
+li{margin:.35em 0}
+strong,b{font-weight:650}
+code{background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:0 4px;font-size:.9em}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 24px;padding:12px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.jump a{border:1px solid var(--line);color:var(--fg);background:var(--soft);border-radius:999px;padding:5px 12px;font-size:14px;line-height:1.3;text-decoration:none}
+.jump a:hover{border-color:var(--u)}
+table{border-collapse:collapse;margin:14px 0;width:100%;font-size:15px;background:var(--card)}
+th,td{border:1px solid var(--line);padding:8px 11px;vertical-align:top;text-align:left;overflow-wrap:break-word}
+th{background:var(--soft);font-weight:650}
+.box{background:var(--box);border:1px solid var(--boxl);border-radius:10px;margin:14px 0 16px;overflow:hidden}
+.frow{display:grid;grid-template-columns:200px minmax(0,1fr);gap:4px 18px;padding:10px 16px;border-top:1px solid var(--boxl);align-items:baseline}
+.frow:first-child{border-top:0}
+.frow.wide{grid-template-columns:minmax(0,1fr)}
+.flab{font-weight:650;font-size:14.5px;color:var(--fg)}
+.fml{min-width:0}
+.fml>p{margin:.2em 0}
+.fml math{font-size:1.12em}
+.fml math[display=block]{width:fit-content;max-width:100%;margin:2px 0}
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:20px 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.qhead{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12.5px;color:var(--mut);margin-bottom:8px;line-height:1.4}
+.qhead .id{background:var(--soft);border:1px solid var(--line);color:var(--fg);border-radius:6px;padding:1px 8px;font-weight:700}
+.qhead .mk{border:1px solid var(--line);color:var(--fg);border-radius:999px;padding:0 8px;font-weight:600}
+.qtext>p:first-child{margin-top:0}
+.opts{list-style:none;padding:0;margin:10px 0 6px;display:grid;gap:6px}
+.opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opts li{margin:0;padding:6px 11px;border:1px solid var(--line);border-radius:8px;background:var(--soft)}
+.opts .ok{color:var(--mut);margin-right:2px}
+details{margin-top:10px}
+details>summary{cursor:pointer;font-weight:650;color:var(--fg);list-style:none;padding:4px 0;display:inline-flex;align-items:center;gap:8px}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"";width:7px;height:7px;border-right:2px solid var(--u);border-bottom:2px solid var(--u);transform:rotate(-45deg)}
+details[open]>summary::before{transform:rotate(45deg)}
+.ans{border-top:1px solid var(--line);margin-top:6px;padding-top:8px}
+.ans li{margin:.45em 0}
+math{font-size:1.07em}
+math:not([display=block]),mstyle[displaystyle=false]{math-style:normal}
+math:not([display=block]) munder,math:not([display=block]) munderover{math-style:compact}
+math[display=block]{overflow-x:auto;overflow-y:hidden;padding:6px 0;margin:4px 0}
+.mw{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}
+.texerr{color:#cf222e}
+.mw,math[display=block]{scrollbar-width:thin}
+menclose[notation~=box]{border:1.5px solid var(--okl);padding:4px 10px;border-radius:6px;background:var(--ok)}
+.home{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:18px}
+.card{border:1px solid var(--line);border-top:4px solid var(--c);border-radius:10px;padding:16px 18px;background:var(--card)}
+.card h2{margin:0 0 2px;font-size:1.2em;border:0;padding:0}
+.card p{color:var(--mut);margin:0 0 12px}
+.card a{display:block;margin:8px 0;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--fg);text-decoration:none;font-weight:600}
+.card a:hover{border-color:var(--c)}
+.fab{position:fixed;right:14px;bottom:14px;z-index:6;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:8px 15px;font-size:14px;font-weight:600;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.dm-w{display:block}.dm-n{display:none}
+.tsc{overflow-x:auto;scrollbar-width:thin;margin:14px 0}.tsc table{margin:0}
+table.t-alt{display:none;width:auto;min-width:60%}
+@media (max-width:1000px){table.t-wide.t10{display:none}table.t-alt.t10{display:table}}
+@media (max-width:700px){table.t-wide{display:none}table.t-alt{display:table}}
+@media (max-width:700px){.dm-w{display:none}.dm-n{display:block}table.stk,table.stk tbody,table.stk tr,table.stk td{display:block;width:100%}table.stk thead{display:none}table.stk tr{border:1px solid var(--line);border-radius:8px;margin:0 0 10px;overflow:hidden;background:var(--card)}table.stk td{border:0;border-top:1px solid var(--line);padding:6px 10px}table.stk td:first-child{border-top:0;background:var(--soft);font-weight:600}table.stk td[data-l]:not(:first-child)::before{content:attr(data-l);display:block;font-size:12px;font-weight:700;color:var(--mut)}}
+@media (max-width:640px){body{font-size:16px}main{padding:10px 12px 88px}.q{padding:12px 13px}h1{font-size:1.32em}h2{font-size:1.16em}.opts.two{grid-template-columns:1fr}table{font-size:14px}th,td{padding:6px 7px}.frow{grid-template-columns:minmax(0,1fr);padding:9px 12px}.flab{font-size:13.5px;color:var(--mut)}.top{gap:5px;padding:6px 8px}.top a,.top .off{padding:5px 9px;font-size:13.5px}.fab{right:10px;bottom:10px;padding:7px 13px;font-size:13px}}
+:root{--navh:52px;--h2h:46px}
+.lg{display:inline}.sh{display:none}
+.sec>h2{position:sticky;top:var(--navh);z-index:3;background:var(--bg);height:var(--h2h);margin:2.2em 0 .6em;padding:12px 0 6px;font-size:1.15em;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-sizing:border-box}
+.sub>h3{position:sticky;top:calc(var(--navh) + var(--h2h));z-index:2;background:var(--bg);margin:1.4em 0 .5em;padding:7px 10px;line-height:1.35;font-size:1em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 6px 6px -6px rgba(0,0,0,.12)}
+[id]{scroll-margin-top:calc(var(--navh) + var(--h2h) + 44px)}
+.sec>h2[id],.sub>h3[id]{scroll-margin-top:var(--navh)}
+.idx{display:none}
+.idx b,.idxp b{display:block;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);margin:4px 8px 8px}
+.idx a,.idxp a{display:flex;justify-content:space-between;gap:8px;text-decoration:none;color:var(--fg);border-radius:6px;padding:5px 8px;font-size:13.5px;line-height:1.35}
+.idx a:hover,.idxp a:hover{background:var(--soft)}
+.idx a.i2,.idxp a.i2{font-weight:700;margin-top:10px;border-top:1px solid var(--line);border-radius:0 0 6px 6px;padding-top:9px}
+.idx a.i3,.idxp a.i3{padding-left:18px;color:var(--fg)}
+.idx .n,.idxp .n{flex:0 0 auto;color:var(--mut);font-size:12px;font-weight:600;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:0 7px;height:fit-content}
+.idxm{position:static;margin-left:auto}
+.idxm>summary{list-style:none;cursor:pointer;white-space:nowrap;padding:6px 12px;border-radius:7px;font-size:14px;line-height:1.2;border:1px solid var(--u);background:var(--u);color:#fff;font-weight:600}
+.idxm>summary::-webkit-details-marker{display:none}
+.idxm>summary::before{content:"\2630  Index"}
+.idxm[open]>summary::before{content:"\2715  Close"}
+.top .idxp a{border:0;background:none;white-space:normal;color:var(--fg);font-size:14px;padding:7px 8px}
+.top .idxp a:hover{background:var(--soft)}
+.top .idxp a.i2{border-top:1px solid var(--line);border-radius:0}
+.idxm[open]>summary{background:var(--card);color:var(--fg)}
+details.idxm>summary::before,details.idxm[open]>summary::before{width:auto;height:auto;border:0;transform:none;display:inline}
+.idxp{position:absolute;left:8px;right:8px;top:100%;margin-top:6px;max-height:62vh;overflow-y:auto;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px;box-shadow:0 8px 24px rgba(0,0,0,.18);z-index:9}
+@media (min-width:1180px){
+ body.has-idx{padding-left:290px}
+ body.has-idx .idx{display:block;position:fixed;left:0;top:var(--navh);bottom:0;width:280px;overflow-y:auto;padding:12px 10px 40px;border-right:1px solid var(--line);background:var(--card);z-index:4}
+ body.has-idx .idxm{display:none}
+}
+@media (min-width:701px) and (max-width:1179px){:root{--navh:60px}}
+@media (max-width:700px){:root{--navh:86px;--h2h:42px}.lg{display:none}.sh{display:inline}.top{height:var(--navh);align-content:flex-start}.sec>h2{font-size:1.02em;padding:11px 0 6px}.sub>h3{font-size:.95em}}
+@media print{.idx,.idxm{display:none}body.has-idx{padding-left:0}.sec>h2,.sub>h3{position:static}}
+.top{display:block;padding:0}
+.top .row1,.top .row2{display:flex;align-items:center;gap:6px;padding:7px 12px;overflow-x:auto;scrollbar-width:none}
+.top .row2{border-top:1px solid var(--line);background:var(--soft)}
+.top .row1{overflow:visible}
+.top .row2 a,.top .row2 .off{flex:0 0 auto}
+.idxm .idxp{left:8px;right:8px}
+.idx details.iu>summary,.idxp details.iu>summary{cursor:pointer;font-weight:700;font-size:13.5px;padding:7px 8px;border-top:1px solid var(--line)}
+.idx a.on,.idxp a.on,.top .idxp a.on{background:var(--u);color:#fff}
+.idx b{margin-top:14px}
+.mrow .mlink{display:flex;justify-content:space-between;gap:10px}
+:root{--navh:98px}
+@media (min-width:701px){:root{--navh:98px}}
+@media (min-width:780px){
+ body.has-idx{padding-left:226px}
+ body.has-idx .idx{display:block;position:fixed;left:0;top:0;bottom:0;width:216px;overflow-y:auto;padding:4px 8px 40px;border-right:1px solid var(--line);background:var(--card);z-index:4}
+ body.has-idx .idxm{display:none}
+}
+@media (max-width:700px){:root{--navh:92px}.top{height:var(--navh)}.top .row1,.top .row2{padding:6px 8px;gap:4px}.top .row1 a,.top .row1 .off{padding:6px 8px}.top .idxm>summary{padding:6px 9px;font-size:13px}}
+@media print{body.has-idx{padding-left:0}.idx{display:none!important}}
+@media print{.top,.jump,.fab{display:none}body{font-size:12pt;background:#fff;color:#000}.q,.box{break-inside:avoid;box-shadow:none}details>summary{display:none}}
+.sbars{margin:10px 0 16px}
+.sbar{display:grid;grid-template-columns:minmax(0,17em) minmax(60px,1fr) 3.6em;gap:10px;align-items:center;margin:6px 0}
+.sbar .sl{line-height:1.3}.sbar .st{height:12px}
+.sbar .st i{display:block;height:100%;background:#3b6fd4;border-radius:0 4px 4px 0}
+.sbar .sv{text-align:right;font-variant-numeric:tabular-nums}
+@media (max-width:560px){.sbar{grid-template-columns:1fr 3.6em;gap:3px 8px}.sbar .sl{grid-column:1/-1}}
+@media print{.sbar .st i{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+/* reading layout shared with the other subjects: compact lines, one idea per line */
+body{font-size:16px;line-height:1.5}
+main{max-width:760px}
+p{margin:5px 0}
+ul,ol{margin:4px 0 8px;padding-left:1.6em}
+li{margin:2px 0;line-height:1.5}
+li>p{margin:2px 0}
+li>ul,li>ol{margin:2px 0}
+.ans{padding-top:8px}
+.ans>p,.qtext>p{margin:5px 0}
+.ans>p>strong:first-child{display:block;margin-bottom:2px}
+math{line-height:1.4;font-size:1.1em}
+math[display=block]{margin:8px 0;padding:2px 0;white-space:nowrap}
+.q{padding:14px 18px;margin:20px 0}
+.qhead{margin-bottom:8px}
+.box{margin:14px 0}
+table{margin:10px 0;line-height:1.45}
+th,td{padding:6px 10px}
+h2{margin:1.8em 0 .6em}
+h3{margin:1.2em 0 .4em}
+/* detailed index: question links under each heading */
+.qn{display:flex;flex-wrap:wrap;gap:4px;padding:3px 8px 8px 12px}
+.idx .qn a,.top .idxp .qn a,.toc .qn a{display:inline-block;font-size:11.5px;line-height:1.2;padding:3px 6px;border:1px solid var(--line);border-radius:5px;background:var(--soft);color:var(--fg);text-decoration:none;white-space:nowrap}
+.idx .qn a:hover,.top .idxp .qn a:hover,.toc .qn a:hover{border-color:var(--u)}
+/* detailed home page */
+.units{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.units a{border:1px solid var(--line);border-left:4px solid var(--c);border-radius:8px;padding:6px 10px;text-decoration:none;color:var(--fg);font-size:14px;background:var(--card)}
+.home.detail{display:block}
+.home.detail .card{margin:16px 0;scroll-margin-top:calc(var(--navh) + 8px)}
+.home.detail .card a.open{display:block;margin:10px 0 0;font-weight:650}
+.toc{margin:6px 0 4px}
+.toc>a{display:flex;justify-content:space-between;gap:8px;margin:0;padding:4px 8px;border:0;background:none;border-radius:6px;font-size:14px;line-height:1.35;text-decoration:none;color:var(--fg)}
+.toc>a.t2{font-weight:650;border-top:1px solid var(--line);border-radius:0;margin-top:4px;padding-top:7px}
+.toc>a.t3{padding-left:20px}
+.toc .n,.idx .n,.idxp .n{color:var(--mut);font-size:12px}
+@media (max-width:640px){body{font-size:16px}.q{padding:12px 12px}}
+.home.detail h3.bm{border:0;padding:0;margin:14px 0 4px;font-size:1em}
+.mrow{border:1px solid var(--line);border-radius:8px;margin:6px 0;padding:2px 8px 4px}
+.home.detail .card .mrow a.mlink{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0;padding:8px 2px 4px;border:0;background:none;text-decoration:none;color:var(--fg)}
+.mrow .toc{margin:0}
+.mrow .toc>summary{font-weight:500;font-size:13.5px;color:var(--mut)}
+.jump.marks a.on{background:var(--u);border-color:var(--u);color:#fff}
+/* headings wrap in full and scroll with the page; only the header stays pinned */
+.sec>h2,.sub>h3{position:static;height:auto;white-space:normal;overflow:visible;text-overflow:clip;box-shadow:none}
+.sub>h3{padding:0 0 0 10px}
+[id],.sec>h2[id],.sub>h3[id]{scroll-margin-top:calc(var(--navh) + 12px)}
+.top .row2 .sh,.top .row1 .sh{display:none}
+.idx b{margin-top:10px}
+.mw .katex,.ans .katex,.qtext .katex{max-width:100%}
+@media (max-width:900px){.top .row2 a,.top .row2 .off{padding:6px 8px;font-size:13px}}
+@media (max-width:700px){.top .row1 .lg,.top .row2 .lg{display:none}.top .row1 .sh,.top .row2 .sh{display:inline}
+ .top .row2 a,.top .row2 .off{flex:1 1 auto;text-align:center;padding:6px 3px;font-size:12.5px}.top .row2{gap:3px}
+ math[display=block]{font-size:.94em}.dm-n math[display=block]{font-size:.86em}.q{padding:12px 10px}
+ main .katex{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;scrollbar-width:thin}
+ .dm-w .katex,.dm-n .katex,main .katex:has(math[display=block]){display:block}}
+@media (min-width:780px){body.has-idx .jump:not(.marks),body.has-idx .units{display:none}}
+@media (max-width:700px){.top:not(:has(.row2)){height:auto}:root:not(:has(.row2)){--navh:52px}}
+.fig{margin:14px 0;padding:10px 10px 6px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.fig svg{display:block;width:100%;height:auto;max-width:560px;margin:0 auto;font-family:system-ui,"Segoe UI",sans-serif}
+.fig figcaption{font-size:13.5px;color:var(--mut);text-align:center;margin-top:4px}
+@media (min-width:780px) and (max-width:900px){.dm-w{display:none}.dm-n{display:block}table.t-wide{display:none}table.t-alt{display:table}}
+table.t-wide.t10 th,table.t-wide.t10 td{padding:5px 4px;font-size:13px}
+table.t-wide.t10 math{font-size:1em}
+/* figures */
+.mrow .mlink{gap:10px}.mrow .mlink .n{white-space:nowrap}
+@media (max-width:420px){li>.katex,p>.katex,li>.mw>.katex,p>.mw>.katex{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}}
+.fig{margin:14px auto;text-align:center}.fig svg{max-width:100%;height:auto}.fig figcaption{font-size:14px;color:var(--mut)}
+.fig svg text{fill:var(--fg)}
+.fig{margin:24px auto}
+.mt,figure{--ink:var(--fg);--mute:var(--mut);--acc:var(--u);--accbg:color-mix(in srgb,var(--u) 14%,var(--card));--def:color-mix(in srgb,#2e8b57 12%,var(--card));--defb:#2e8b57;--frm:color-mix(in srgb,#c58b00 12%,var(--card));--frmb:#c58b00;--exam:color-mix(in srgb,#4a52c9 12%,var(--card));--examb:#6a72e0;--warn:color-mix(in srgb,#c0392b 12%,var(--card));--warnb:#c0392b;--code:var(--soft)}
+.mt{--s:#efe4c8;--w:#d8bd8a;--wt:#dcecf8;--hz:#f7d6b8;--cu:#e0a96d;--tg:#555c63;--nug:#f4c542;--gs:#2d8fd5}
+@media (prefers-color-scheme:dark){.mt{--s:#3a3324;--w:#6b5530;--wt:#173047;--hz:#4a3322;--cu:#8a5a2b;--tg:#aab3ba;--nug:#c99a1c;--gs:#5fb3f0}}
+.mt .box,.mt .def,.mt .frm,.mt .exam,.mt .warn{border-left:5px solid;border-radius:6px;padding:8px 12px;margin:10px 0}
+.mt .box>b:first-child,.mt .def>b:first-child,.mt .frm>b:first-child,.mt .exam>b:first-child,.mt .warn>b:first-child{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+.mt .def{background:var(--def);border-color:var(--defb)}
+.mt .def>b:first-child{color:var(--defb)}
+.mt .frm{background:var(--frm);border-color:var(--frmb)}
+.mt .frm>b:first-child{color:var(--frmb)}
+.mt .exam{background:var(--exam);border-color:var(--examb)}
+.mt .exam>b:first-child{color:var(--examb)}
+.mt .warn{background:var(--warn);border-color:var(--warnb)}
+.mt .warn>b:first-child{color:var(--warnb)}
+.mt .frm code,.mt .f{font:15px/1.5 ui-monospace,Consolas,monospace;background:var(--code);padding:1px 6px;border-radius:4px}
+.mt .tw{overflow-x:auto}
+.mt .flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}
+.mt .flow span{background:var(--accbg);border:1px solid var(--acc);border-radius:8px;padding:4px 10px;font-size:14px}
+.mt .flow i{font-style:normal;color:var(--mute)}
+.mt figure{margin:12px 0;text-align:center}
+.mt figure svg{max-width:100%;height:auto;background:var(--card);border:1px solid var(--line);border-radius:8px}
+.mt figcaption{font-size:13px;color:var(--mute)}
+.mt svg text{fill:var(--ink);font:12px system-ui,sans-serif}
+.mt svg .l{stroke:var(--ink);fill:none;stroke-width:1.6}
+.mt svg .m{fill:var(--accbg);stroke:var(--ink);stroke-width:1.4}
+.mt svg .h{fill:#f0a58a;stroke:var(--ink)}
+.mt svg .a{stroke:var(--acc);fill:none;stroke-width:1.6}
+.mt .star{color:#d98a00;font-weight:700}
+.mt .ans h5{margin:12px 0 2px;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--acc);border-bottom:1px solid var(--line)}
+.mt .def,.mt .frm,.mt .exam,.mt .warn,.mt .box{padding:10px 14px;margin:14px 0}
+.mt .tw{margin:12px 0;border-radius:8px}
+.mt figure{margin:18px 0}
+.mt figure svg{display:block;width:100%;max-width:640px;height:auto;margin:0 auto;padding:8px}
+.mt figcaption{margin-top:6px;font-size:13.5px}
+.mt svg text{font:13px system-ui,-apple-system,"Segoe UI",sans-serif;fill:var(--ink)}
+.mt svg text.sm{font-size:12px}
+.mt svg text.tt{font-size:13.5px;font-weight:700}
+.mt svg .m{fill:var(--accbg);stroke:var(--ink);stroke-width:1.3}
+.mt svg .h{fill:#f0a58a;stroke:var(--ink);stroke-width:1.3}
+.mt svg .h2{fill:#e8957a;stroke:var(--ink);stroke-width:1.3}
+.mt svg .s{fill:var(--s);stroke:var(--ink);stroke-width:1.3}
+.mt svg .w{fill:var(--w);stroke:var(--ink);stroke-width:1.3}
+.mt svg .wt{fill:var(--wt);stroke:var(--ink);stroke-width:1.2;stroke-dasharray:6 4}
+.mt svg .hz{fill:var(--hz);stroke:var(--ink);stroke-width:1.1;stroke-dasharray:5 3}
+.mt svg .cu{fill:var(--cu);stroke:var(--ink);stroke-width:1.3}
+.mt svg .tg{fill:var(--tg);stroke:var(--ink);stroke-width:1}
+.mt svg .wr{fill:#c47b2b;stroke:var(--ink);stroke-width:1}
+.mt svg .nug{fill:var(--nug);stroke:var(--ink);stroke-width:1.2}
+.mt svg .pool{fill:#e8603c;stroke:var(--ink);stroke-width:1}
+.mt svg .arc{fill:#ffd23f;stroke:#c99a00;stroke-width:1}
+.mt svg .fo{fill:#cfe6fb;stroke:#2d8fd5;stroke-width:1.3}
+.mt svg .ff{fill:#fff2c4;stroke:#d9a400;stroke-width:1.2;stroke-dasharray:4 3}
+.mt svg .fi{fill:#fff;stroke:#1d4f91;stroke-width:1.3}
+.mt svg .gs{stroke:var(--gs);stroke-width:2;stroke-dasharray:5 4;fill:none}
+.mt svg .rod{stroke:#8a8f94;stroke-width:5;stroke-linecap:round}
+.mt svg .pl{stroke:var(--ink);stroke-width:1.2;stroke-dasharray:6 4;fill:none;opacity:.75}
+.mt svg .lw{stroke:var(--ink);stroke-width:3;fill:none}
+.mt svg .a{stroke:var(--acc);stroke-width:1.8;fill:none}
+.mt svg .ah{fill:var(--acc)}
+.mt svg .ld{stroke:var(--mute);stroke-width:1}
+.mt .ans h5{font-size:12.5px;margin:16px 0 4px;padding-bottom:3px}
+.mt .ans h5{color:var(--acc)}
+.mt .sketch{border:1px dashed var(--acc);border-radius:8px;padding:8px 12px;margin:8px 0;background:var(--card)}
+.mt .sketch>b:first-child{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--acc);margin-bottom:2px}
+.mt .final{margin:10px 0;padding:10px 14px;border:2px solid var(--acc);border-radius:8px;background:var(--accbg);text-align:center}
+.mt .final code.f{background:none;font-size:16px;font-weight:700}
+.mt svg text.c{text-anchor:middle}
+.mt svg .bx{fill:var(--card);stroke:var(--acc);stroke-width:1.4}
+.mt svg .cav{fill:var(--card);stroke:var(--ink);stroke-width:1.2}
+.mt svg .core{fill:#cbb27e;stroke:var(--ink);stroke-width:1.2}
+.mt svg .coke{fill:#4a4a4a;stroke:var(--ink)}
+.mt svg .dm{fill:#b9c2c9;stroke:var(--ink);stroke-width:1.3}
+.mt svg .w2{fill:#ead5ae;stroke:var(--ink);stroke-width:1.2;stroke-dasharray:4 3}
+.mt svg .fc{fill:#d8c79c;stroke:var(--ink);stroke-width:1;stroke-dasharray:3 3}
+.mt svg .ps{fill:#fffdf3;stroke:none}
+.mt svg .clay{fill:#9c7b4f;stroke:none;opacity:.85}
+.mt svg .refr{fill:#c9b9a6;stroke:var(--ink);stroke-width:1.2}
+.mt svg .foam{fill:#fffbe6;stroke:var(--ink);stroke-width:1.2;stroke-dasharray:3 3}
+.mt svg .gz{fill:#d9d9d9;stroke:none;opacity:.9}
+.mt svg .cr{stroke:#d0312d;stroke-width:2.2;fill:none}
+.mt svg .crf{fill:#d0312d;stroke:none}
+.mt svg .hs{fill:none;stroke:#d0312d;stroke-width:1.6;stroke-dasharray:3 2}
+.mt svg .l{stroke:var(--ink);stroke-width:1.5;fill:none}
+.mt svg .fx{fill:#e3d48f;stroke:var(--ink);stroke-width:1}
+.mt svg .sg{fill:#8c7a5a;stroke:var(--ink);stroke-width:1}
+.mt svg .c2{stroke:#d9822b;stroke-width:2;fill:none}
+.mt svg .crb{fill:#e8705a;stroke:var(--ink);stroke-width:1.2}
+.mt svg .pld{fill:none;stroke:var(--ink);stroke-width:1.2;stroke-dasharray:5 4}
+.mt svg .flw{stroke:#5b3a1e;stroke-width:1.2;fill:none}
+.mt svg .bxs{fill:#fff3b0;stroke:var(--acc);stroke-width:2}
+.mt svg .oxy{fill:#3a3f44;stroke:var(--ink)}
+.mt svg .ace{fill:#7a2230;stroke:var(--ink)}
+.mt svg .hoseO{stroke:#2a7a2a;stroke-width:3;fill:none}
+.mt svg .hoseA{stroke:#c0392b;stroke-width:3;fill:none}
+.mt svg .brz{fill:#c88a3a;stroke:var(--ink);stroke-width:1.2}
+.mt svg .arm{stroke:#6b7780;stroke-width:12;stroke-linecap:round}
+.mt svg .arm2{stroke:#6b7780;stroke-width:6;stroke-linecap:round}
+.mt svg .beam{fill:#3d8fe0;stroke:none}
+.mt svg .beamL{stroke:#e0312d;stroke-width:3}
+.mt svg .beamF{fill:#e0312d;opacity:.35;stroke:none}
+.mt svg .gl{fill:none;stroke:var(--gs);stroke-width:1.4;stroke-dasharray:4 3}
+.mt figure svg{display:block;width:100%;max-width:640px;height:auto;margin:0 auto;padding:8px}
+.mt svg .bx,.mt svg .cav{fill:var(--card)}
+.mt .box{overflow:visible}
+.mt figure{overflow-x:auto}
+.mt .tw{overflow-x:auto}
+.mcqq{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:14px 0}
+@media (max-width:720px){.mt figure svg{min-width:480px;padding:4px}}
+:root{--u:#2f855a}:root{--u:#2f855a}</style></head><body id="top" class="has-idx"><nav class="top"><div class="row1"><a href="index.html">Home</a><a href="Unit-1_Notes.html"><span class="lg">Unit </span><span class="sh">U</span>1</a><a href="Unit-2_Notes.html"><span class="lg">Unit </span><span class="sh">U</span>2</a><a href="Unit-3_Notes.html" class="on"><span class="lg">Unit </span><span class="sh">U</span>3</a><a href="Unit-4_Notes.html"><span class="lg">Unit </span><span class="sh">U</span>4</a><a href="PYQ_Home.html">PYQ</a><details class="idxm"><summary></summary><div class="idxp"><b>On this page</b><a class="i2" href="#n-map">0. The unit in one view</a><a class="i2" href="#u3a">1. Extrusion: definition and working principle</a><a class="i2" href="#u3b">2. Types of extrusion ★</a><a class="i2" href="#u3c">3. Variables in extrusion</a><a class="i2" href="#u3d">4. Patterns of metal flow in extrusion</a><a class="i2" href="#u3e">5. Extruding tubes and tooling for cold extrusion</a><a class="i2" href="#u3f">6. Extrusion defects ★</a><a class="i2" href="#u3g">7. Wire drawing and rod drawing ★</a><a class="i2" href="#u3h">8. Drawing dies ★</a><a class="i2" href="#u3i">9. Swaging ★</a><a class="i2" href="#u3j">10. High energy rate forming (HERF) ★</a><a class="i2" href="#u3k">11. Other topics asked in this unit</a><a class="i2" href="#n-tips">What to prepare, and exam tips</a><a class="i2" href="#u3r">Quick revision</a></div></details></div><div class="row2"><a href="Unit-3_Notes.html" class="on">Notes</a><span class="off"><span class="lg">Formula Sheet</span><span class="sh">Formulas</span></span><a href="Unit-3_Question-Bank-Solved.html"><span class="lg">Question Bank</span><span class="sh">QB</span></a><a href="PYQ_Unit-3.html">PYQs</a><span class="off">Derivations</span><span class="off"><span class="lg">Marks-wise</span><span class="sh">Marks</span></span></div></nav><aside class="idx"><b>On this page</b><a class="i2" href="#n-map">0. The unit in one view</a><a class="i2" href="#u3a">1. Extrusion: definition and working principle</a><a class="i2" href="#u3b">2. Types of extrusion ★</a><a class="i2" href="#u3c">3. Variables in extrusion</a><a class="i2" href="#u3d">4. Patterns of metal flow in extrusion</a><a class="i2" href="#u3e">5. Extruding tubes and tooling for cold extrusion</a><a class="i2" href="#u3f">6. Extrusion defects ★</a><a class="i2" href="#u3g">7. Wire drawing and rod drawing ★</a><a class="i2" href="#u3h">8. Drawing dies ★</a><a class="i2" href="#u3i">9. Swaging ★</a><a class="i2" href="#u3j">10. High energy rate forming (HERF) ★</a><a class="i2" href="#u3k">11. Other topics asked in this unit</a><a class="i2" href="#n-tips">What to prepare, and exam tips</a><a class="i2" href="#u3r">Quick revision</a></aside><main><h1>Unit 3: Extrusion, Drawing and High Energy Rate Forming - Notes</h1><p>Manufacturing Technology 1 (UE25ME252A)</p><div class="jump"><a href="#n-map">0. The unit in one view</a><a href="#u3a">1. Extrusion: definition and working principle</a><a href="#u3b">2. Types of extrusion &#9733;</a><a href="#u3c">3. Variables in extrusion</a><a href="#u3d">4. Patterns of metal flow in extrusion</a><a href="#u3e">5. Extruding tubes and tooling for cold extrusion</a><a href="#u3f">6. Extrusion defects &#9733;</a><a href="#u3g">7. Wire drawing and rod drawing &#9733;</a><a href="#u3h">8. Drawing dies &#9733;</a><a href="#u3i">9. Swaging &#9733;</a><a href="#u3j">10. High energy rate forming (HERF) &#9733;</a><a href="#u3k">11. Other topics asked in this unit</a><a href="#n-tips">What to prepare, and exam tips</a><a href="#u3r">Quick revision</a></div><div class="mt"><section class="sec"><h2 id="n-map">0. The unit in one view</h2><p>Unit 3 asks how metal is pushed or pulled through a die, and how very high energy rates form it.</p><div class="tsc"><table><tr><th>Topics</th></tr><tr><td><a href="#u3a">1. Extrusion: definition and working principle</a></td></tr><tr><td><a href="#u3b">2. Types of extrusion</a></td></tr><tr><td><a href="#u3c">3. Variables in extrusion</a></td></tr><tr><td><a href="#u3d">4. Patterns of metal flow in extrusion</a></td></tr><tr><td><a href="#u3e">5. Extruding tubes and tooling for cold extrusion</a></td></tr><tr><td><a href="#u3f">6. Extrusion defects</a></td></tr><tr><td><a href="#u3g">7. Wire drawing and rod drawing</a></td></tr><tr><td><a href="#u3h">8. Drawing dies</a></td></tr><tr><td><a href="#u3i">9. Swaging</a></td></tr><tr><td><a href="#u3j">10. High energy rate forming (HERF)</a></td></tr><tr><td><a href="#u3k">11. Other topics asked in this unit</a></td></tr></table></div><p>Then use the <a href="Unit-3_Question-Bank-Solved.html">question bank</a>, <a href="PYQ_Unit-3.html">previous year questions</a>.</p>
+</section><section class="sec"><h2 id="u3a">1. Extrusion: definition and working principle</h2>
+<div class="def"><b>Definition</b>Extrusion is a simple compressive metal-forming process that shapes raw material into a desired cross-sectional profile by forcing it through a die. The material emerges on the other side of the die in the shape required, with a cross-section equal to the die opening.</div>
+<p>Think of squeezing toothpaste from a tube: the container is the press, the plunger is the ram, and the nozzle is the die.</p>
+<h4>Working principle and steps</h4>
+<ol><li>A <b>billet</b> (or ingot, a metal workpiece of standard size) is produced.</li>
+<li>The billet is <b>heated</b> (hot extrusion) or left at room temperature (cold extrusion) and placed in the <b>container</b> of the extrusion press. The press is like a piston-cylinder device; the cylinder holds the metal and one end carries the die.</li>
+<li>A <b>ram (plunger)</b> applies a compressive force that pushes the billet towards the die.</li>
+<li>The die is a small opening of the required cross-section. The high compressive force makes the metal flow through it and take the shape of the opening.</li>
+<li>The extruded part is removed, cut, and heat treated for better mechanical properties.</li></ol>
+<p><b>Applications / products:</b> tubes and hollow pipes; aluminium structural sections used in frames, doors and windows in industry and automotive; rods, bars, gear blanks; cans and toothpaste tubes (cold extrusion); plastic objects.</p>
+
+</section><section class="sec"><h2 id="u3b">2. Types of extrusion <span class="star">&#9733;</span></h2>
+<p>According to the <b>direction of metal flow</b>: direct, indirect, hydrostatic. According to the <b>working temperature</b>: hot, cold. Other forms from your notes: <b>impact extrusion</b> (a punch strikes a metal slug in a die and the metal flows round the punch), <b>friction extrusion</b> (a rotating tool inside a stationary workpiece generates frictional heat and the material flows plastically; useful for joining dissimilar materials and recycling scrap), <b>lateral extrusion</b> (container vertical, material flows sideways to give profiles and bars).</p>
+<figure><svg viewBox="0 0 560 224" role="img" aria-label="Direct, indirect and hydrostatic extrusion"><text x="20" y="20" class="tt">Direct (forward)</text><rect class="m" x="40" y="40" width="180" height="10"/><rect class="m" x="40" y="100" width="180" height="10"/><rect class="m" x="20" y="50" width="40" height="50"/><text x="26" y="80" class="sm">Ram</text><rect class="h" x="60" y="50" width="160" height="50"/><text x="118" y="80">Billet</text><rect class="m" x="220" y="40" width="12" height="24"/><rect class="m" x="220" y="86" width="12" height="24"/><rect class="h" x="232" y="64" width="34" height="22"/><text x="236" y="104" class="sm">Product</text><text x="212" y="126" class="sm">Die</text><line class="a" x1="24" y1="122" x2="56.0" y2="122.0"/><polygon class="ah" points="64,122 56.0,118.0 56.0,126.0"/><text x="70" y="126" class="sm">ram</text><text x="20" y="152" class="sm">Ram and metal move the same way.</text><text x="20" y="168" class="sm">Billet slides on wall: high friction.</text><text x="300" y="20" class="tt">Indirect (backward)</text><text x="470" y="34" class="sm">Closed end</text><rect class="m" x="330" y="40" width="182" height="10"/><rect class="m" x="330" y="100" width="182" height="10"/><rect class="m" x="500" y="50" width="12" height="50"/><rect class="h" x="342" y="50" width="158" height="50"/><text x="400" y="80">Billet</text><rect class="m" x="330" y="50" width="12" height="16"/><rect class="m" x="330" y="84" width="12" height="16"/><rect class="m" x="300" y="54" width="30" height="12"/><rect class="m" x="300" y="84" width="30" height="12"/><rect class="h" x="296" y="66" width="46" height="18"/><text x="296" y="126" class="sm">Die on hollow ram</text><text x="300" y="152" class="sm">Metal flows opposite to the ram.</text><text x="300" y="168" class="sm">No billet-wall sliding: low friction.</text><text x="20" y="198" class="sm">Hydrostatic: a fluid between ram and billet transmits the pressure;</text><text x="20" y="214" class="sm">the billet touches neither wall nor ram, so friction is almost zero.</text></svg><figcaption>Direct, indirect and hydrostatic extrusion (schematic).</figcaption></figure>
+<div class="tw"><div class="tsc"><table><tr><th></th><th>Direct (forward)</th><th>Indirect (backward)</th></tr>
+<tr><td>Metal flow</td><td>Metal flows in the direction of the ram (punch) feed</td><td>Metal flows opposite to the ram movement; the die is fitted at the opposite side to the punch (on the end of a hollow ram); metal flows through the annular space or die</td></tr>
+<tr><td>Friction</td><td>High: the billet slides over the container wall</td><td>No relative motion between billet and wall, so low friction</td></tr>
+<tr><td>Force</td><td>Higher. Flow starts at the maximum pressure, the <b>breakthrough pressure</b>; the pressure then falls steadily as the billet shortens (less friction)</td><td>Lower; the pressure is almost constant with ram travel; it represents only the stress required to deform the metal through the die</td></tr>
+<tr><td>Disadvantages</td><td>Higher force; non-uniform flow; larger discard</td><td>The need for a hollow ram limits the size of the extrusion and the pressure; less support of the long ram. At the end of the stroke, rapid pressure build-up leaves a small <b>discard</b> in the container.</td></tr>
+<tr><td>Advantages</td><td>Can extrude longer workpieces; simple; operational flexibility; low cost per component; continuous operation; high volume; many raw materials; good surface finish; modifications after hot extrusion are easy. <b>Most hot extrusion is done by the direct method.</b></td><td>Lower force and power; more uniform flow; longer tool life; higher extrusion speed possible</td></tr></table></div></div>
+<h4>Hydrostatic extrusion <span class="star">&#9733;</span></h4>
+<p>A billet is forced through a die by <b>hydraulic pressure</b>: the billet is surrounded by a fluid (e.g. castor oil) inside the container. The plunger pressurises the fluid, which pushes the billet through the die. The billet is neither in contact with the cylinder wall nor with the plunger, so <b>friction is eliminated</b>, the deformation is precise and uniform, the force is low, large reductions are possible and brittle materials can be extruded. It can be done warm, cold or hot. Drawbacks: sealing at very high pressure, complex equipment.</p>
+<h4>Hot and cold extrusion</h4>
+<div class="tw"><div class="tsc"><table><tr><th>Hot extrusion (above recrystallisation temperature)</th><th>Cold extrusion (room temperature or below recrystallisation)</th></tr>
+<tr><td><b>Advantages:</b> low force compared to cold working; easy to work hot; product free from strain hardening.</td><td><b>Advantages:</b> high mechanical properties; high surface finish; no oxidation of the surface.</td></tr>
+<tr><td><b>Disadvantages:</b> lower surface finish because scale forms; die wear increases; high maintenance.</td><td><b>Disadvantages:</b> high force required; product is strain hardened.</td></tr>
+<tr><td>Steel billets 1100-1200 &deg;C, tools pre-heated to about 350 &deg;C, glass as lubricant. Aluminium needs little lubrication.</td><td>Aluminium, copper, steel parts such as cans, tubes, fasteners.</td></tr></table></div></div>
+
+</section><section class="sec"><h2 id="u3c">3. Variables in extrusion</h2>
+<div class="frm"><b>Formulas (statement only)</b><code>Extrusion ratio R = A<sub>0</sub> / A<sub>f</sub></code> (initial billet cross-section area / final cross-section area). Limit: about 40:1 for hot extrusion of steel, up to 400:1 for aluminium. <code>Extrusion pressure (force) P = K A<sub>0</sub> ln(A<sub>0</sub>/A<sub>f</sub>)</code> where K is the extrusion constant, which accounts for flow stress, friction and inhomogeneous deformation. <code>Velocity of extruded product = ram velocity &times; R</code>.</div>
+<ol><li><b>Type of extrusion (direct/indirect):</b> as in section 2. Hot extrusion is mostly done by direct extrusion because indirect extrusion is limited by the hollow ram.</li>
+<li><b>Extrusion ratio R:</b> a small change in the fractional reduction gives a large increase in extrusion ratio. Because the product velocity is ram velocity &times; R, very high sliding velocities exist along the die land.</li>
+<li><b>Temperature:</b> hot extrusion lowers the flow stress but increases oxidation of the billet and tools, and softens the dies and tools; lubrication is difficult. So the <b>minimum temperature that gives the required plasticity</b> is used. The upper limit is the temperature at which <b>hot shortness</b> (cracking at grain boundaries) occurs. Large deformation heats the metal internally, so the maximum working temperature must be safely below the melting point. Typical values: steel billets 1100-1200 &deg;C; tooling pre-heated to 350 &deg;C.</li>
+<li><b>Extrusion pressures:</b> 800 MPa to 1200 MPa.</li>
+<li><b>Lubrication:</b> glass at high temperature and pressure for steel; low-strength alloys like aluminium need little lubrication. Metal deformation is non-uniform, so heat-treatment response varies widely.</li>
+<li><b>Speed and temperature interdependence:</b> for a given pressure and temperature, there is a maximum amount of deformation possible. As the pre-heat temperature increases, flow stress falls and more deformation is possible. As the strain rate increases, more heat is retained in the work, so the start temperature must be lowered so that the final temperature stays below the hot shortness temperature.</li>
+<li><b>Ram speed:</b> a higher ram speed raises the extrusion pressure and the temperature rise from deformation. A very low speed lets the billet cool, raising the flow stress; the hotter the billet, the greater the effect of slow speed on cooling. High-strength alloys that need high temperatures need high speeds. The best speed and temperature are found by trial for each alloy and billet size. For a given pressure, the extrusion ratio obtainable increases with temperature; for a given temperature, a larger ratio needs higher pressure. The temperature rise is decided by speed and extrusion ratio.</li></ol>
+
+</section><section class="sec"><h2 id="u3d">4. Patterns of metal flow in extrusion</h2>
+<p>The pressure required and the defects both depend on how the metal flows in the container and die. The flow is mainly determined by the conditions of lubrication. Three patterns are seen (shown by a grid pattern scribed on a split billet):</p>
+<ol><li><b>Homogeneous deformation (low friction):</b> the grid lines stay almost uniform until close to the die entrance where flow is restricted. Favourable conditions: low container friction, a well-lubricated billet, hydrostatic extrusion, indirect extrusion.</li>
+<li><b>Deformation with more friction between billet and container wall:</b> severe distortion of the grid at the die corners shows a <b>dead zone</b>: stagnant metal that does not deform. The centre of the billet undergoes pure elongation into the rod; elements near the sides undergo <b>shear deformation</b>, which needs extra energy called <b>redundant work</b>.</li>
+<li><b>Deformation with very high friction (sticking):</b> flow concentrates towards the centre; an <b>internal shear plane</b> develops. This also happens when the billet skin is chilled by a cold container, because the flow stress at the cooler sides is higher than at the centre. The metal separates internally along a shear zone, the clean new metal goes into the product and the outer skin stays in the container. If extrusion continues to the end, the skin and its oxide are drawn into the centre, producing the <b>pipe (extrusion) defect</b>.</li></ol>
+
+</section><section class="sec"><h2 id="u3e">5. Extruding tubes and tooling for cold extrusion</h2>
+<ul><li><b>Extruding tubes:</b> a billet is heated and forced through a shaped die over a mandrel to form a hollow product from a single billet; the tube is coiled, and coatings can be added. For hollow shapes the billet is pierced and a mandrel (fixed to the ram or floating) forms the bore, leaving an annular gap with the die.</li>
+<li><b>Downstream cold forming</b> gives closer wall thickness and diameter tolerances, better surface finish and specific properties, and extends the product mix to smaller outside diameters and thinner walls.</li>
+<li><b>Plug drawing:</b> a plug fixed to a mandrel bar, or a floating plug, forms an annular gap with the die; the tube is drawn through it, reducing outside and inside diameter and wall thickness within close tolerances and smoothing both surfaces.</li>
+<li><b>Cold pilgering:</b> the hollow blank is forged and elongated over a stationary tapered mandrel by two rolls with ring dies that move back and forth over the stock. Rack and pinion makes the pinions turn the rolls as the rolling stand moves to and fro, driven by a crank. The roll pass is a circular recess tapering along part of the circumference to give a smooth transition to the finished tube diameter.</li></ul>
+<h4>Seamless tube by the cold-drawn process <span class="star">&#9733;</span></h4>
+<ol><li><b>Billet selection and heating:</b> solid cylindrical steel billet (carbon, alloy or stainless steel) heated to make it malleable.</li>
+<li><b>Piercing:</b> a rotary piercer makes a hole in the centre; the billet becomes a hollow shell.</li>
+<li><b>Elongation:</b> the shell is pushed through rollers or dies that reduce its diameter and increase length to a rough tube.</li>
+<li><b>Cold drawing:</b> the rough tube is pulled through a series of dies at room temperature, several times, to the final diameter, wall thickness and tight tolerance; yield strength and finish improve.</li>
+<li><b>Heat treatment:</b> normalising, annealing or stress relieving removes internal stress and improves hardness and ductility.</li>
+<li><b>Surface finishing:</b> polishing, pickling, coating.</li>
+<li><b>Testing and inspection</b> before dispatch.</li></ol>
+<h4>Tooling for cold extrusion</h4>
+<p>Tool design is critical for the success of the process and for the safety of the operator. Part dimensions are the main factor, but alignment, excess volume, friction (load, heating, wear), lubricant availability, balanced and uniform metal flow velocity, ease of assembly, stress concentration, load distribution and elastic deflection must also be considered. <b>Perishable tooling</b> (in direct contact with the flowing metal and highly stressed): punches, forming dies, guide sleeves, mandrels. <b>Non-perishable tooling</b> (supports the perishable tools, not directly exposed to forging pressure): shrink rings, backup plates, spacers, retainer rings.</p>
+
+</section><section class="sec"><h2 id="u3f">6. Extrusion defects <span class="star">&#9733;</span></h2>
+<h4>(a) Defects in metal extrusion <span class="tag">Textbook add-on</span></h4>
+<div class="tw"><div class="tsc"><table><tr><th>Defect</th><th>Cause</th><th>Remedy</th></tr>
+<tr><td><b>Pipe (tail pipe, extrusion defect)</b></td><td>Surface oxide and impurities of the billet skin are drawn into the centre at the end of the stroke (high friction)</td><td>Leave a discard (butt), machine the billet skin, use a dummy block, reduce friction</td></tr>
+<tr><td><b>Centre-burst (chevron) cracking</b></td><td>Internal tensile stress at the centre; large die angle, small extrusion ratio, high friction</td><td>Smaller die angle, higher reduction, less friction</td></tr>
+<tr><td><b>Surface cracking (fir-tree)</b></td><td>Too high a temperature or speed, which makes the surface of the extrusion hot-short</td><td>Reduce speed and temperature</td></tr>
+<tr><td><b>Dead-zone problems</b></td><td>Stagnant metal at the die corners with friction</td><td>Lubrication, a streamlined die</td></tr></table></div></div>
+<h4>(b) Defects and troubleshooting from your notes (extrusion of plastics through a screw extruder)</h4>
+<div class="tw"><div class="tsc"><table><tr><th>Defect</th><th>Cause</th><th>Remedy</th></tr>
+<tr><td><b>Melt fracture</b>: rough, wavy, cracked or severely distorted surface</td><td>Large shear forces inside the melt disturb the flow pattern; melt temperature or screw speed too high; poor die design; melt not thick enough</td><td>Improve die design, lower the screw speed and melt temperature, use slide agents or lubricants</td></tr>
+<tr><td><b>Voids and air traps</b>: internal bubbles weakening the product</td><td>Insufficient venting, poor mixing, too much moisture in the resin</td><td>Dry the material (desiccant dryers), proper vents</td></tr>
+<tr><td><b>Dimensional inaccuracy</b></td><td>Wrong die design, wrong screw speed, poor temperature control, material variations</td><td>Correct the die and temperature, calibrate the line, adjust the screw speed, use consistent raw material</td></tr>
+<tr><td><b>Poor surface finish</b></td><td>Poor die design, inadequate cooling, contamination, dirty die</td><td>Improve die design, polish and clean the die, release agents, air or water cooling</td></tr>
+<tr><td><b>Warping and bowing</b></td><td>Uneven cooling, high internal stress</td><td>Regulated uniform cooling (water bath, air), annealing, balanced die</td></tr>
+<tr><td>Interrupted melt output, surging, no output, rough surface from unmelted particles, burned and discoloured extrudate, die lines, shark skin, fish eyes, bubbles, orange peel</td><td>Unbalanced barrel temperatures, contamination, blocked die or hopper, wrong temperatures or screw speed</td><td>Balance zone temperatures, clean screen and screw, clear blockage, adjust screw rpm and die temperature</td></tr></table></div></div>
+
+</section><section class="sec"><h2 id="u3g">7. Wire drawing and rod drawing <span class="star">&#9733;</span></h2>
+<div class="def"><b>Definition</b>Drawing is a metal-working process that forms a steel (or other metal) workpiece by reducing its cross-section: the workpiece is pulled through a die of smaller cross-sectional area than the workpiece, by a <b>tensile force applied at the exit side</b> of the die. It is done at room temperature (cold working). Volume remains the same, so diameter decreases and length increases (waste-free processing). The plastic deformation strengthens the metal: strength increases and ductility decreases.</div>
+<p><b>Wire drawing vs rod/bar drawing:</b> wire drawing is essentially the same but works on smaller diameter material that can be coiled; it is generally continuous on a draw bench or continuous machine. <b>Objectives:</b> (1) bars or wires of very precise cross-section; (2) improved surface and scale removal, smooth bright surface; (3) improved tensile strength and specific properties; (4) a more consistent round shape.</p>
+<figure><svg viewBox="0 0 560 200" role="img" aria-label="Wire drawing die"><path class="h" d="M30 78 H238 L290 92 H500 V108 H290 L238 122 H30 Z"/><path class="m" d="M170 30 H390 V80 L330 92 H290 L230 76 Q205 66 170 44 Z"/><path class="m" d="M170 170 H390 V120 L330 108 H290 L230 124 Q205 134 170 156 Z"/><line class="pl" x1="20" y1="100" x2="550" y2="100"/><text x="156" y="20" class="sm">Bell</text><line class="ld" x1="170" y1="24" x2="182" y2="50"/><text x="198" y="20" class="sm">Entry</text><line class="ld" x1="214" y1="24" x2="214" y2="70"/><text x="242" y="20" class="sm">Approach</text><line class="ld" x1="266" y1="24" x2="262" y2="84"/><text x="306" y="20" class="sm">Bearing</text><line class="ld" x1="318" y1="24" x2="312" y2="90"/><text x="362" y="20" class="sm">Back relief</text><line class="ld" x1="378" y1="24" x2="362" y2="84"/><text x="30" y="70" class="sm">Wire in (D0)</text><text x="400" y="86" class="sm">Drawn wire (Df)</text><line class="a" x1="505" y1="100" x2="540.0" y2="100.0"/><polygon class="ah" points="548,100 540.0,96.0 540.0,104.0"/><text x="508" y="124" class="sm">Pull</text><text x="258" y="156" class="sm">Die (nib)</text></svg><figcaption>Wire drawing die (schematic). Zones: bell radius, entry angle, approach (reduction) angle, bearing, back relief.</figcaption></figure>
+<h4>Process: three stages</h4>
+<ol><li><b>Preliminary operations:</b> (a) <b>Cleaning of scale</b> left by earlier rolling or heat treatment: by shot blasting (steel abrasives hit the surface; environmentally friendly) or acid pickling, rinsing and drying (the acid must be neutralised in a lime bath, so it is less preferred); (b) <b>pointing</b>: the head end diameter is reduced (by machining, push broaching, rolling) so it can be inserted into the die and gripped by the pulling-in dog of the draw bench; (c) <b>straightening</b> of bar and rod; sometimes annealing to raise ductility. Often the surface is coated with lubricant.</li>
+<li><b>Drawing:</b> bar to bar, bar to rod, wire rod to bar, or wire rod to wire in a coil. The pointed end is gripped and pulled through the die. More than one pull through successively smaller dies is usually needed. <b>Area reduction</b> per pass is generally 15-25% for small wires and 20-45% for larger wires. If the total reduction in area is more than 50% an <b>intermediate anneal</b> is needed before redrawing. Very fine wires are drawn in bundles separated by a metal that can be dissolved afterwards. A final anneal maximises ductility and electrical conductivity.</li>
+<li><b>Finishing operations:</b> cutting and cropping, straightening, chamfering of ends, inspection (including NDT), corrosion protection, packing and dispatch.</li></ol>
+<h4>Drawing machines</h4>
+<ul><li><b>Single-block machine:</b> a die held in a bracket and a vertical rotating drum (block) that pulls the wire through; the block must turn evenly and at constant velocity, or "snatching" weakens or breaks the wire.</li>
+<li><b>Continuous (multiple-die) machine:</b> a series of 3 to 12 dies with a drum (capstan) between each; because the wire lengthens and speeds up after each die, each block rotates at a different speed. Threading the wire through all dies is called <b>stringing-up</b>. Lubricant is pumped over the dies. The capstan gives the pull and keeps modest tension on the wire to the next die.</li>
+<li>Other types: draw benches, drawing frames, bull blocks, multiple drawing machines, fine wire machines, Turk's head machines. Auxiliary equipment: pay-off reels, safety stops, pointers, straighteners and cutters.</li></ul>
+<h4>Lubrication in drawing</h4>
+<p>Needed to improve die life, reduce drawing force and temperature, and improve surface finish. Methods: <b>wet drawing</b> (dies and wire fully immersed in lubricant), <b>dry drawing</b> (wire passes through a box of lubricant powder such as soap), <b>metal coating</b> (a soft metal such as copper acts as a solid lubricant; copper film can be deposited from copper sulphate solution, and left on the wire for rust prevention or easy soldering), <b>ultrasonic vibration</b> of dies or mandrels (reduces forces and allows larger reductions).</p>
+<p><b>Temperature control:</b> deformation and sliding friction raise the temperature at the die; for mild steel at high speed and large reduction it can exceed 200 &deg;C, so dies must be water cooled. <b>Factors affecting drawing:</b> composition, strength of the material, temperature, die approach angle, lubrication, drawing speed, friction coefficient, die life and wear, area reduction.</p>
+<p><b>Formula (statement)</b> <span class="tag">Textbook add-on</span>: ideal drawing stress <code class="f">&sigma;<sub>d</sub> = Y<sub>f</sub> ln(A<sub>0</sub>/A<sub>f</sub>)</code>; reduction <code class="f">r = (A<sub>0</sub> &minus; A<sub>f</sub>)/A<sub>0</sub></code>.</p>
+<p><b>Advantages of drawing:</b> close dimensional control, good surface finish, improved mechanical properties (strength, hardness), economical batch and mass production. <b>Applications:</b> electrical wire and cables, fence wire, rod stock for nails, screws, rivets and springs, paper clips, staples, wheel spokes, wire brushes, reinforcing bars.</p>
+<div class="tw"><div class="tsc"><table><tr><th>Extrusion</th><th>Drawing</th></tr>
+<tr><td>Metal is <b>pushed</b> through the die: compressive force</td><td>Metal is <b>pulled</b> through the die: tensile force at the exit</td></tr>
+<tr><td>Large reduction in one pass; hot or cold</td><td>Small reduction per pass; mostly cold; many passes</td></tr>
+<tr><td>Solid and hollow sections of complex shape, tubes</td><td>Mostly round wire, rod, bar and thin tube</td></tr>
+<tr><td>Billet in a container with ram; discard left</td><td>Coil or bar pulled continuously through dies; no discard (except the pointed end)</td></tr>
+<tr><td>Brittle metals possible with hydrostatic extrusion</td><td>Metal must be ductile, since it is in tension</td></tr></table></div></div>
+
+</section><section class="sec"><h2 id="u3h">8. Drawing dies <span class="star">&#9733;</span></h2>
+<p>Drawing dies are the basic tools that reduce the cross-section of the material and give a specific shape. They are mounted in die holders (electro-welded steel or cast iron) that hold the lubricant (liquid or solid) and a water cooling system. The die is the most important consumable in wire drawing, because it may account for more than half of the drawing cost.</p>
+<h4>Parts (zones) of a die</h4>
+<p>From entry to exit: <b>bell (bell radius)</b> to guide the wire and carry lubricant in; <b>entry angle</b>; <b>approach (reduction) angle</b> where the actual reduction takes place (die angles are usually 6-15 degrees; every die has at least two angles, the entering angle and the approach angle); <b>bearing (land)</b>, a short cylindrical part that sets the final size; <b>back relief</b> at the exit. The core is tightly set in a steel case.</p>
+<h4>Materials of drawing dies <span class="star">&#9733;</span></h4>
+<div class="tw"><div class="tsc"><table><tr><th>Die material</th><th>Properties and use</th></tr>
+<tr><td><b>Alloy (tool) steel</b></td><td>Early material; poor hardness and wear resistance, short life; almost no longer used (used for soft metals such as gold and silver).</td></tr>
+<tr><td><b>Cemented (sintered) carbide</b> (tungsten carbide + cobalt binder, e.g. WIDIA, TITANIT, Carboloy)</td><td>Tungsten carbide is the hard wear-resistant skeleton; cobalt is the binder giving toughness. Grain size 3 to 1 micron. High wear resistance, good polish, low friction, low adhesion and corrosion resistance. Most commonly used; drawing steel wire (mild, hard, alloy steel) and wire as fine as 0.20-0.25 mm.</td></tr>
+<tr><td><b>Natural diamond</b></td><td>Very hard, long life, near-zero friction, low thermal expansion, high thermal conductivity; for very fine wire, below about 0.7 mm (up to about 1.2 mm). Brittle, expensive, scarce; anisotropic so wears unevenly. Made by drilling or by electro-discharge machining (EDM).</td></tr>
+<tr><td><b>Polycrystalline diamond (PCD)</b></td><td>Man-made diamond grains sintered under high pressure and temperature with a binder. Isotropic, so it wears uniformly and the hole stays round; harder than carbide but lower tensile strength (about 70% of carbide); much cheaper than natural diamond; widely used.</td></tr>
+<tr><td><b>CVD diamond</b></td><td>A diamond film coated on a carbide die by chemical vapour deposition; has the smoothness of single crystal diamond and the wear resistance of PCD at lower cost.</td></tr>
+<tr><td><b>Ceramic</b></td><td>Hard, wear resistant dies for some applications.</td></tr></table></div></div>
+<p>Drawing dies for steel wire use tungsten carbide; for very fine wire a single crystal diamond; for non-ferrous wire such as copper and aluminium dies like steel-wire dies are used, with different hole shapes.</p>
+<h4>Die wear in wire drawing <span class="star">&#9733;</span></h4>
+<ol><li><b>Abrasive wear:</b> sliding friction between the (softer) wire and the (harder) die; gradual erosion, seen as scratches and grooves in the feed direction.</li>
+<li><b>Adhesive wear:</b> micro-welds form between wire and die surface under pressure and high temperature, and tear particles from the die.</li>
+<li><b>Erosive wear:</b> interaction between the wire material and the die; proper lubrication limits but does not remove it.</li></ol>
+<p>Wear is not uniform: it concentrates in the entrance cone (maximum wear is called the <b>wear ring</b>), the exit zone and the bearing zone, where stresses are highest.</p>
+
+</section><section class="sec"><h2 id="u3i">9. Swaging <span class="star">&#9733;</span></h2>
+<div class="def"><b>Swaging</b>A metal-forming technique in which the metal of one part is deformed to fit around another part by pressing or hammering, or by forcing the material through a die. It differs from forging because the swaged metal is cold worked and the output is usually the finished shape.</div>
+<ul><li><b>Category 1: tube swaging</b>: the work is forced through a confining die to reduce its diameter, similar to wire drawing.</li>
+<li><b>Category 2: rotary swaging (radial forging)</b>: two or more dies hammer a round workpiece into a smaller diameter. Used to reduce the diameter, produce a taper, add a point to a rod or tube, and to impart internal shapes in hollow work using a mandrel (constant cross-section). Used to point tubes for drawing on a draw bench. Preferred for precious metals since there is no loss of material.</li>
+<li><b>Machine:</b> two or four split dies open and close up to 2,000 times a minute; the dies are mounted in a spindle rotating inside a cage of rollers. The rollers are larger than the cage, so centrifugal force throws the dies out to ride on the cage, and as they pass over the rollers the dies are pushed together. A <b>creeping spindle</b> machine (spindle and cage turn in opposite directions) avoids fins at the die gap. Types: standard (tagging) machine and butt swaging machine.</li>
+<li>Also roller swaging: flaring a bearing into a housing groove with rolls.</li></ul>
+
+</section><section class="sec"><h2 id="u3j">10. High energy rate forming (HERF) <span class="star">&#9733;</span></h2>
+<p>Forming processes depend on the strain rate: as strain rate increases the flow stress increases, the work heats up (adiabatic heating), lubrication improves if a film is kept, and difficult-to-form materials like titanium and tungsten alloys can be deformed.</p>
+<div class="def"><b>HERF (high velocity forming, HVF)</b>Forming processes in which a large amount of energy is applied for a very short time, so the energy is delivered at a much higher rate than in conventional forming and the work moves at very high velocity.</div>
+<h4>Principle and important features <span class="star">&#9733;</span></h4>
+<ul><li>Energy of deformation is delivered much faster than in conventional practice; large energy for a very short interval.</li><li>High particle velocities; very large velocity of deformation (hence "high velocity forming").</li><li>Many metals deform more readily under an extra-fast application of force; large parts can be formed.</li><li>For many metals the elongation to fracture increases with strain rate beyond the usual range until a critical strain rate, where ductility drops sharply.</li><li>The strain-rate dependence of strength increases with temperature; yield and flow stress at small plastic strains are more strain-rate dependent than the tensile strength.</li><li>High strain rates make the yield point appear in low carbon steel that shows none under ordinary rates.</li></ul>
+<p><b>Advantages:</b> higher production rates; lower die cost; tolerances easily maintained; versatile (most metals, including difficult-to-form); no or minimum springback; no power hammer or press, so lower cost; complex shapes easier; final shape in one stroke (no intermediate steps or pre-forming dies); suitable for small numbers, batches or mass production. <b>Limitations:</b> highly skilled personnel; high transient stresses on the work; not suitable for highly brittle materials; energy source (explosive or electrical) must be handled carefully; government safety regulations; dies must be bigger to withstand energy and shock; control of energy is critical, since it can crack the die or work; behaviour of the work metal must be known beforehand. <b>Applications:</b> shipbuilding (large plates up to about 25 mm), bending thick tubes and pipes up to 25 mm, crimping metal strips, radar dishes, elliptical domes for space applications, cladding of two large plates of dissimilar metals.</p>
+<p><b>Factors for selecting a HERF process:</b> size of workpiece, geometry of deformation, behaviour of the work material at high strain rate, energy requirement and source, cost of tooling and die, cycle time, capital investment, safety.</p>
+<h4>(a) Explosive forming</h4>
+<p>The punch of conventional forming is replaced by an <b>explosive charge</b>: high-energy chemicals (TNT, RDX, dynamite), gaseous mixtures or propellants.</p>
+<figure><svg viewBox="0 0 560 224" role="img" aria-label="Explosive forming"><rect class="wt" x="30" y="30" width="240" height="110"/><text x="40" y="48" class="sm">Water</text><line class="pl" x1="150" y1="78" x2="150" y2="140"/><circle class="h" cx="150" cy="70" r="8"/><text x="164" y="74" class="sm">Explosive charge</text><text x="156" y="116" class="sm">Stand-off</text><rect class="h" x="40" y="140" width="220" height="8"/><path class="m" d="M40 148 H80 Q150 196 220 148 H260 V200 H40 Z"/><text x="60" y="216" class="sm">Blank on die (cavity evacuated)</text><text x="300" y="40" class="tt">Unconfined (stand-off)</text><text x="300" y="60" class="sm">Charge under water, away from work.</text><text x="300" y="76" class="sm">Shock wave + gas bubble push the</text><text x="300" y="92" class="sm">blank into the die (about 120 m/s).</text><text x="300" y="124" class="tt">Confined (contact)</text><text x="300" y="144" class="sm">Charge touches the work, no water;</text><text x="300" y="160" class="sm">used for bulging and flaring tubes.</text></svg><figcaption>Unconfined (stand-off) explosive forming (schematic).</figcaption></figure>
+<ul><li><b>Unconfined (stand-off) technique:</b> the work is firmly supported on the die and the die cavity is <b>evacuated</b>. A definite quantity of explosive is placed in a water medium at a definite stand-off distance from the work. On detonation a pressure pulse (shock wave) of very high intensity and a gas bubble (which expands spherically and collapses) are formed. When the pulse strikes the plate, the metal is deformed into the die with a velocity of around 120 m/s (430 km/h). The <b>vacuum</b> prevents adiabatic heating of the work (and oxidation or melting) from compressed air.
+<br><b>Role of water:</b> energy transfer medium; ensures uniform transmission of energy; muffles the sound of the explosion; cushions the work so energy is applied smoothly without direct contact.
+<br><b>Process variables:</b> type and amount of explosive; stand-off distance (an optimum must be kept); the transmitting medium (water most widely); work size; work material properties; vacuum in the die.</li>
+<li><b>Confined (contact) technique:</b> the shock wave is in direct contact with the work (usually tubular), without water; the tube collapses into the die cavity. Used for bulging and flaring of tubes. <b>Advantages:</b> the entire shock wave front is used (no loss in water); more efficient than unconfined. <b>Disadvantages:</b> more risk of die failure; vacuum needed; air in the tube is compressed and heated; not suitable for large and thick plates.</li></ul>
+<h4>(b) Electro-hydraulic forming (EHF)</h4>
+<p><b>Principle:</b> a sudden electrical discharge (spark) between electrodes in a water medium produces a shock wave that deforms the work plate and collapses it into the die. The characteristics are like explosive forming, but the chemical explosive is replaced by a <b>capacitor bank</b> storing electrical energy. The capacitor is charged through a charging circuit; when the switch closes, a spark is produced between the electrodes and a pressure pulse is created. The energy released is much less than in explosive forming.</p>
+<p><b>Characteristics:</b> optimum stand-off distance; energy depends on capacitor size; transfer medium usually water; die cavity evacuated to prevent adiabatic heating from sudden compression of air; material behaviour at high strain rate. <b>Advantages:</b> better control of the pressure pulse (electrical energy is easy to control); safer than explosives; suitable for small to medium work; thin plates formed with small energy; independent of the electrical properties of the work. <b>Limitations:</b> suitable for small work only; vacuum makes the equipment complicated; proper stand-off is needed.</p>
+<h4>(c) Electromagnetic forming (EMF)</h4>
+<p><b>Principle:</b> electrical energy stored in a capacitor bank produces opposing magnetic fields around a tubular workpiece surrounded by a current-carrying coil. The coil is firmly held, so the work collapses into the die cavity because of the magnetic repelling force.</p>
+<ol><li>Electrical energy is stored in a capacitor bank.</li><li>The tubular work is mounted on a mandrel that has the die cavity to form the shape.</li><li>A primary coil is placed around the tube and mandrel.</li><li>When the switch is closed the energy is discharged through the coil.</li><li>The coil produces a rapidly varying magnetic field around it.</li><li>A secondary current is induced in the tube (eddy current) which creates its own magnetic field in the opposite direction.</li><li>The two fields oppose each other, so the rigidly held coil repels the work into the die cavity.</li><li>The tube collapses into the die and takes its shape.</li></ol>
+<p><b>Parameters:</b> work size; electrical conductivity of the work; capacitor bank size; current strength (decides the field and force); insulation and rigidity of the coil. <b>Advantages:</b> suits small tubes; collapsing, bending and crimping easy; precisely controlled; safer than explosive forming; wide applications. <b>Limitations:</b> only for electrically conducting materials; not for large workpieces; rigid clamping of the primary coil is critical; short coil life due to large forces.</p>
+<div class="tw"><div class="tsc"><table><tr><th>Process</th><th>Energy source</th><th>Medium</th><th>Suited for</th></tr>
+<tr><td>Explosive forming</td><td>Chemical explosive</td><td>Water (unconfined); none (confined)</td><td>Large, thick plates and tubes</td></tr>
+<tr><td>Electro-hydraulic forming</td><td>Spark discharge from a capacitor bank</td><td>Water</td><td>Small to medium sheet</td></tr>
+<tr><td>Electromagnetic forming</td><td>Magnetic field from a capacitor bank and coil</td><td>None (non-contact)</td><td>Small conducting tubes</td></tr></table></div></div>
+
+</section><section class="sec"><h2 id="u3k">11. Other topics asked in this unit</h2>
+<ul><li><b>Upsetting a bar (QB 17):</b> a bar end is heated and compressed along its axis between a die and a flat anvil (or in a horizontal upsetter). Steps: (1) heat the end of the bar to the forging temperature; (2) hold the bar in a die or clamp leaving the end projecting (not more than about 3 times its diameter to avoid buckling); (3) the punch or hammer compresses the end so that length decreases and the cross-section increases (head formed); (4) the head is finished in a heading die, and the stock released.</li>
+</ul>
+
+
+</section><section class="sec"><h2 id="n-tips">What to prepare, and exam tips</h2><p>Counted from 21 past papers (2023-2026), most marks first. Past frequency does not guarantee what will be asked next.</p><p>Only one of these papers (Dec 2025, UE24ME252A) asks forging, rolling or extrusion, so these counts say little: prepare the whole unit.</p><div class="tsc"><table><tr><th>Topic</th><th>Papers</th><th>Marks printed</th></tr><tr><td>Extrusion, drawing and HERF</td><td>1 of 21</td><td>25</td></tr></table></div><ul><li>Draw the labelled sketch first for any process question.</li><li>Write definition, working, diagram, advantages, limitations and applications under headings.</li><li>Use a table for every difference question.</li></ul>
+</section><section class="sec"><h2 id="u3r">Quick revision</h2>
+<ul><li>Extrusion = push through a die; drawing = pull through a die. Both keep volume constant.</li>
+<li>Direct: ram and metal same direction, high friction, breakthrough pressure. Indirect: opposite directions, low friction, hollow ram. Hydrostatic: fluid, no friction.</li>
+<li>R = A<sub>0</sub>/A<sub>f</sub> (40:1 steel hot, 400:1 aluminium); P = K A<sub>0</sub> ln R; product velocity = ram velocity &times; R. Pressure 800-1200 MPa. Steel billet 1100-1200 &deg;C. Glass lubricant.</li>
+<li>Flow patterns: homogeneous; dead zone and redundant work; sticking with internal shear and pipe defect.</li>
+<li>Cold pilgering: reciprocating grooved rolls over a tapered mandrel. Plug drawing for tubes. Seamless tube: billet, pierce, elongate, cold draw, heat treat, finish.</li>
+<li>Wire drawing: pointing, drawing, finishing; area reduction 15-25% (small wires), 20-45% (large); anneal if over 50%; continuous machine 3-12 dies with capstans.</li>
+<li>Die zones: bell, entry angle, approach angle, bearing, back relief. Materials: tool steel, carbide (WIDIA), natural and polycrystalline diamond, CVD. Wear: abrasive, adhesive, erosive.</li>
+<li>Swaging: cold radial hammering, finished shape. HERF: explosive (stand-off with water; confined), electro-hydraulic (spark under water), electromagnetic (coil, conductive tube). Vacuum in die avoids adiabatic heating.</li></ul>
+</div>
+</section></main><a class="fab" href="#top">Top &uarr;</a></body></html>

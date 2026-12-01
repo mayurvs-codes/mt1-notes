@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Unit 4: Welding Processes - Notes</title><style>
+:root{--u:#3b6fd4;--bg:#f6f6f3;--fg:#1d2125;--mut:#5d646d;--card:#ffffff;--soft:#f3f4f6;--line:#e2e4e8;--box:#f5f8fc;--boxl:#dce5f2;--ok:#eef6f0;--okl:#b9d9c3}
+@media (prefers-color-scheme:dark){:root{--bg:#17191d;--fg:#e3e5e8;--mut:#a2a9b2;--card:#1f2227;--soft:#262a30;--line:#33383f;--box:#1d2330;--boxl:#2f3b50;--ok:#1b2a21;--okl:#2f4a39}}
+*{box-sizing:border-box}
+html{scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+[id]{scroll-margin-top:64px}
+body{margin:0;background:var(--bg);color:var(--fg);font:16.5px/1.7 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--ut:color-mix(in srgb,var(--u) 80%,#000000)}
+@media (prefers-color-scheme:dark){body{--ut:color-mix(in srgb,var(--u) 45%,#ffffff)}}
+main{max-width:880px;margin:0 auto;padding:16px 20px 96px}
+.top{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:3px solid var(--u);display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 12px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.top a,.top .off{white-space:nowrap;color:var(--fg);text-decoration:none;padding:6px 12px;border-radius:7px;font-size:14px;line-height:1.2;border:1px solid var(--line);background:var(--card)}
+.top a:hover{background:var(--soft)}
+.top a.on{background:var(--u);border-color:var(--u);color:#fff;font-weight:600}
+.top .off{color:var(--mut);opacity:.6;cursor:not-allowed}
+.top .sep{width:1px;align-self:stretch;background:var(--line);margin:2px 4px}
+h1{font-size:1.55em;line-height:1.3;margin:.6em 0 .15em;font-weight:700}
+h1+p{color:var(--mut);margin:0 0 10px}
+h2{font-size:1.28em;line-height:1.35;border-bottom:2px solid var(--u);padding-bottom:5px;margin:2.4em 0 .8em;font-weight:700}
+h3{font-size:1.08em;margin:1.8em 0 .55em;font-weight:700;color:var(--fg);padding-left:10px;border-left:4px solid var(--u)}
+a{color:var(--ut)}
+p{margin:.6em 0}
+ul,ol{padding-left:1.5em;margin:.55em 0}
+li{margin:.35em 0}
+strong,b{font-weight:650}
+code{background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:0 4px;font-size:.9em}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 24px;padding:12px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.jump a{border:1px solid var(--line);color:var(--fg);background:var(--soft);border-radius:999px;padding:5px 12px;font-size:14px;line-height:1.3;text-decoration:none}
+.jump a:hover{border-color:var(--u)}
+table{border-collapse:collapse;margin:14px 0;width:100%;font-size:15px;background:var(--card)}
+th,td{border:1px solid var(--line);padding:8px 11px;vertical-align:top;text-align:left;overflow-wrap:break-word}
+th{background:var(--soft);font-weight:650}
+.box{background:var(--box);border:1px solid var(--boxl);border-radius:10px;margin:14px 0 16px;overflow:hidden}
+.frow{display:grid;grid-template-columns:200px minmax(0,1fr);gap:4px 18px;padding:10px 16px;border-top:1px solid var(--boxl);align-items:baseline}
+.frow:first-child{border-top:0}
+.frow.wide{grid-template-columns:minmax(0,1fr)}
+.flab{font-weight:650;font-size:14.5px;color:var(--fg)}
+.fml{min-width:0}
+.fml>p{margin:.2em 0}
+.fml math{font-size:1.12em}
+.fml math[display=block]{width:fit-content;max-width:100%;margin:2px 0}
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:20px 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.qhead{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12.5px;color:var(--mut);margin-bottom:8px;line-height:1.4}
+.qhead .id{background:var(--soft);border:1px solid var(--line);color:var(--fg);border-radius:6px;padding:1px 8px;font-weight:700}
+.qhead .mk{border:1px solid var(--line);color:var(--fg);border-radius:999px;padding:0 8px;font-weight:600}
+.qtext>p:first-child{margin-top:0}
+.opts{list-style:none;padding:0;margin:10px 0 6px;display:grid;gap:6px}
+.opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opts li{margin:0;padding:6px 11px;border:1px solid var(--line);border-radius:8px;background:var(--soft)}
+.opts .ok{color:var(--mut);margin-right:2px}
+details{margin-top:10px}
+details>summary{cursor:pointer;font-weight:650;color:var(--fg);list-style:none;padding:4px 0;display:inline-flex;align-items:center;gap:8px}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"";width:7px;height:7px;border-right:2px solid var(--u);border-bottom:2px solid var(--u);transform:rotate(-45deg)}
+details[open]>summary::before{transform:rotate(45deg)}
+.ans{border-top:1px solid var(--line);margin-top:6px;padding-top:8px}
+.ans li{margin:.45em 0}
+math{font-size:1.07em}
+math:not([display=block]),mstyle[displaystyle=false]{math-style:normal}
+math:not([display=block]) munder,math:not([display=block]) munderover{math-style:compact}
+math[display=block]{overflow-x:auto;overflow-y:hidden;padding:6px 0;margin:4px 0}
+.mw{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}
+.texerr{color:#cf222e}
+.mw,math[display=block]{scrollbar-width:thin}
+menclose[notation~=box]{border:1.5px solid var(--okl);padding:4px 10px;border-radius:6px;background:var(--ok)}
+.home{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:18px}
+.card{border:1px solid var(--line);border-top:4px solid var(--c);border-radius:10px;padding:16px 18px;background:var(--card)}
+.card h2{margin:0 0 2px;font-size:1.2em;border:0;padding:0}
+.card p{color:var(--mut);margin:0 0 12px}
+.card a{display:block;margin:8px 0;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--fg);text-decoration:none;font-weight:600}
+.card a:hover{border-color:var(--c)}
+.fab{position:fixed;right:14px;bottom:14px;z-index:6;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:8px 15px;font-size:14px;font-weight:600;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.dm-w{display:block}.dm-n{display:none}
+.tsc{overflow-x:auto;scrollbar-width:thin;margin:14px 0}.tsc table{margin:0}
+table.t-alt{display:none;width:auto;min-width:60%}
+@media (max-width:1000px){table.t-wide.t10{display:none}table.t-alt.t10{display:table}}
+@media (max-width:700px){table.t-wide{display:none}table.t-alt{display:table}}
+@media (max-width:700px){.dm-w{display:none}.dm-n{display:block}table.stk,table.stk tbody,table.stk tr,table.stk td{display:block;width:100%}table.stk thead{display:none}table.stk tr{border:1px solid var(--line);border-radius:8px;margin:0 0 10px;overflow:hidden;background:var(--card)}table.stk td{border:0;border-top:1px solid var(--line);padding:6px 10px}table.stk td:first-child{border-top:0;background:var(--soft);font-weight:600}table.stk td[data-l]:not(:first-child)::before{content:attr(data-l);display:block;font-size:12px;font-weight:700;color:var(--mut)}}
+@media (max-width:640px){body{font-size:16px}main{padding:10px 12px 88px}.q{padding:12px 13px}h1{font-size:1.32em}h2{font-size:1.16em}.opts.two{grid-template-columns:1fr}table{font-size:14px}th,td{padding:6px 7px}.frow{grid-template-columns:minmax(0,1fr);padding:9px 12px}.flab{font-size:13.5px;color:var(--mut)}.top{gap:5px;padding:6px 8px}.top a,.top .off{padding:5px 9px;font-size:13.5px}.fab{right:10px;bottom:10px;padding:7px 13px;font-size:13px}}
+:root{--navh:52px;--h2h:46px}
+.lg{display:inline}.sh{display:none}
+.sec>h2{position:sticky;top:var(--navh);z-index:3;background:var(--bg);height:var(--h2h);margin:2.2em 0 .6em;padding:12px 0 6px;font-size:1.15em;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-sizing:border-box}
+.sub>h3{position:sticky;top:calc(var(--navh) + var(--h2h));z-index:2;background:var(--bg);margin:1.4em 0 .5em;padding:7px 10px;line-height:1.35;font-size:1em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 6px 6px -6px rgba(0,0,0,.12)}
+[id]{scroll-margin-top:calc(var(--navh) + var(--h2h) + 44px)}
+.sec>h2[id],.sub>h3[id]{scroll-margin-top:var(--navh)}
+.idx{display:none}
+.idx b,.idxp b{display:block;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);margin:4px 8px 8px}
+.idx a,.idxp a{display:flex;justify-content:space-between;gap:8px;text-decoration:none;color:var(--fg);border-radius:6px;padding:5px 8px;font-size:13.5px;line-height:1.35}
+.idx a:hover,.idxp a:hover{background:var(--soft)}
+.idx a.i2,.idxp a.i2{font-weight:700;margin-top:10px;border-top:1px solid var(--line);border-radius:0 0 6px 6px;padding-top:9px}
+.idx a.i3,.idxp a.i3{padding-left:18px;color:var(--fg)}
+.idx .n,.idxp .n{flex:0 0 auto;color:var(--mut);font-size:12px;font-weight:600;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:0 7px;height:fit-content}
+.idxm{position:static;margin-left:auto}
+.idxm>summary{list-style:none;cursor:pointer;white-space:nowrap;padding:6px 12px;border-radius:7px;font-size:14px;line-height:1.2;border:1px solid var(--u);background:var(--u);color:#fff;font-weight:600}
+.idxm>summary::-webkit-details-marker{display:none}
+.idxm>summary::before{content:"\2630  Index"}
+.idxm[open]>summary::before{content:"\2715  Close"}
+.top .idxp a{border:0;background:none;white-space:normal;color:var(--fg);font-size:14px;padding:7px 8px}
+.top .idxp a:hover{background:var(--soft)}
+.top .idxp a.i2{border-top:1px solid var(--line);border-radius:0}
+.idxm[open]>summary{background:var(--card);color:var(--fg)}
+details.idxm>summary::before,details.idxm[open]>summary::before{width:auto;height:auto;border:0;transform:none;display:inline}
+.idxp{position:absolute;left:8px;right:8px;top:100%;margin-top:6px;max-height:62vh;overflow-y:auto;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px;box-shadow:0 8px 24px rgba(0,0,0,.18);z-index:9}
+@media (min-width:1180px){
+ body.has-idx{padding-left:290px}
+ body.has-idx .idx{display:block;position:fixed;left:0;top:var(--navh);bottom:0;width:280px;overflow-y:auto;padding:12px 10px 40px;border-right:1px solid var(--line);background:var(--card);z-index:4}
+ body.has-idx .idxm{display:none}
+}
+@media (min-width:701px) and (max-width:1179px){:root{--navh:60px}}
+@media (max-width:700px){:root{--navh:86px;--h2h:42px}.lg{display:none}.sh{display:inline}.top{height:var(--navh);align-content:flex-start}.sec>h2{font-size:1.02em;padding:11px 0 6px}.sub>h3{font-size:.95em}}
+@media print{.idx,.idxm{display:none}body.has-idx{padding-left:0}.sec>h2,.sub>h3{position:static}}
+.top{display:block;padding:0}
+.top .row1,.top .row2{display:flex;align-items:center;gap:6px;padding:7px 12px;overflow-x:auto;scrollbar-width:none}
+.top .row2{border-top:1px solid var(--line);background:var(--soft)}
+.top .row1{overflow:visible}
+.top .row2 a,.top .row2 .off{flex:0 0 auto}
+.idxm .idxp{left:8px;right:8px}
+.idx details.iu>summary,.idxp details.iu>summary{cursor:pointer;font-weight:700;font-size:13.5px;padding:7px 8px;border-top:1px solid var(--line)}
+.idx a.on,.idxp a.on,.top .idxp a.on{background:var(--u);color:#fff}
+.idx b{margin-top:14px}
+.mrow .mlink{display:flex;justify-content:space-between;gap:10px}
+:root{--navh:98px}
+@media (min-width:701px){:root{--navh:98px}}
+@media (min-width:780px){
+ body.has-idx{padding-left:226px}
+ body.has-idx .idx{display:block;position:fixed;left:0;top:0;bottom:0;width:216px;overflow-y:auto;padding:4px 8px 40px;border-right:1px solid var(--line);background:var(--card);z-index:4}
+ body.has-idx .idxm{display:none}
+}
+@media (max-width:700px){:root{--navh:92px}.top{height:var(--navh)}.top .row1,.top .row2{padding:6px 8px;gap:4px}.top .row1 a,.top .row1 .off{padding:6px 8px}.top .idxm>summary{padding:6px 9px;font-size:13px}}
+@media print{body.has-idx{padding-left:0}.idx{display:none!important}}
+@media print{.top,.jump,.fab{display:none}body{font-size:12pt;background:#fff;color:#000}.q,.box{break-inside:avoid;box-shadow:none}details>summary{display:none}}
+.sbars{margin:10px 0 16px}
+.sbar{display:grid;grid-template-columns:minmax(0,17em) minmax(60px,1fr) 3.6em;gap:10px;align-items:center;margin:6px 0}
+.sbar .sl{line-height:1.3}.sbar .st{height:12px}
+.sbar .st i{display:block;height:100%;background:#3b6fd4;border-radius:0 4px 4px 0}
+.sbar .sv{text-align:right;font-variant-numeric:tabular-nums}
+@media (max-width:560px){.sbar{grid-template-columns:1fr 3.6em;gap:3px 8px}.sbar .sl{grid-column:1/-1}}
+@media print{.sbar .st i{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+/* reading layout shared with the other subjects: compact lines, one idea per line */
+body{font-size:16px;line-height:1.5}
+main{max-width:760px}
+p{margin:5px 0}
+ul,ol{margin:4px 0 8px;padding-left:1.6em}
+li{margin:2px 0;line-height:1.5}
+li>p{margin:2px 0}
+li>ul,li>ol{margin:2px 0}
+.ans{padding-top:8px}
+.ans>p,.qtext>p{margin:5px 0}
+.ans>p>strong:first-child{display:block;margin-bottom:2px}
+math{line-height:1.4;font-size:1.1em}
+math[display=block]{margin:8px 0;padding:2px 0;white-space:nowrap}
+.q{padding:14px 18px;margin:20px 0}
+.qhead{margin-bottom:8px}
+.box{margin:14px 0}
+table{margin:10px 0;line-height:1.45}
+th,td{padding:6px 10px}
+h2{margin:1.8em 0 .6em}
+h3{margin:1.2em 0 .4em}
+/* detailed index: question links under each heading */
+.qn{display:flex;flex-wrap:wrap;gap:4px;padding:3px 8px 8px 12px}
+.idx .qn a,.top .idxp .qn a,.toc .qn a{display:inline-block;font-size:11.5px;line-height:1.2;padding:3px 6px;border:1px solid var(--line);border-radius:5px;background:var(--soft);color:var(--fg);text-decoration:none;white-space:nowrap}
+.idx .qn a:hover,.top .idxp .qn a:hover,.toc .qn a:hover{border-color:var(--u)}
+/* detailed home page */
+.units{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.units a{border:1px solid var(--line);border-left:4px solid var(--c);border-radius:8px;padding:6px 10px;text-decoration:none;color:var(--fg);font-size:14px;background:var(--card)}
+.home.detail{display:block}
+.home.detail .card{margin:16px 0;scroll-margin-top:calc(var(--navh) + 8px)}
+.home.detail .card a.open{display:block;margin:10px 0 0;font-weight:650}
+.toc{margin:6px 0 4px}
+.toc>a{display:flex;justify-content:space-between;gap:8px;margin:0;padding:4px 8px;border:0;background:none;border-radius:6px;font-size:14px;line-height:1.35;text-decoration:none;color:var(--fg)}
+.toc>a.t2{font-weight:650;border-top:1px solid var(--line);border-radius:0;margin-top:4px;padding-top:7px}
+.toc>a.t3{padding-left:20px}
+.toc .n,.idx .n,.idxp .n{color:var(--mut);font-size:12px}
+@media (max-width:640px){body{font-size:16px}.q{padding:12px 12px}}
+.home.detail h3.bm{border:0;padding:0;margin:14px 0 4px;font-size:1em}
+.mrow{border:1px solid var(--line);border-radius:8px;margin:6px 0;padding:2px 8px 4px}
+.home.detail .card .mrow a.mlink{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0;padding:8px 2px 4px;border:0;background:none;text-decoration:none;color:var(--fg)}
+.mrow .toc{margin:0}
+.mrow .toc>summary{font-weight:500;font-size:13.5px;color:var(--mut)}
+.jump.marks a.on{background:var(--u);border-color:var(--u);color:#fff}
+/* headings wrap in full and scroll with the page; only the header stays pinned */
+.sec>h2,.sub>h3{position:static;height:auto;white-space:normal;overflow:visible;text-overflow:clip;box-shadow:none}
+.sub>h3{padding:0 0 0 10px}
+[id],.sec>h2[id],.sub>h3[id]{scroll-margin-top:calc(var(--navh) + 12px)}
+.top .row2 .sh,.top .row1 .sh{display:none}
+.idx b{margin-top:10px}
+.mw .katex,.ans .katex,.qtext .katex{max-width:100%}
+@media (max-width:900px){.top .row2 a,.top .row2 .off{padding:6px 8px;font-size:13px}}
+@media (max-width:700px){.top .row1 .lg,.top .row2 .lg{display:none}.top .row1 .sh,.top .row2 .sh{display:inline}
+ .top .row2 a,.top .row2 .off{flex:1 1 auto;text-align:center;padding:6px 3px;font-size:12.5px}.top .row2{gap:3px}
+ math[display=block]{font-size:.94em}.dm-n math[display=block]{font-size:.86em}.q{padding:12px 10px}
+ main .katex{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;scrollbar-width:thin}
+ .dm-w .katex,.dm-n .katex,main .katex:has(math[display=block]){display:block}}
+@media (min-width:780px){body.has-idx .jump:not(.marks),body.has-idx .units{display:none}}
+@media (max-width:700px){.top:not(:has(.row2)){height:auto}:root:not(:has(.row2)){--navh:52px}}
+.fig{margin:14px 0;padding:10px 10px 6px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.fig svg{display:block;width:100%;height:auto;max-width:560px;margin:0 auto;font-family:system-ui,"Segoe UI",sans-serif}
+.fig figcaption{font-size:13.5px;color:var(--mut);text-align:center;margin-top:4px}
+@media (min-width:780px) and (max-width:900px){.dm-w{display:none}.dm-n{display:block}table.t-wide{display:none}table.t-alt{display:table}}
+table.t-wide.t10 th,table.t-wide.t10 td{padding:5px 4px;font-size:13px}
+table.t-wide.t10 math{font-size:1em}
+/* figures */
+.mrow .mlink{gap:10px}.mrow .mlink .n{white-space:nowrap}
+@media (max-width:420px){li>.katex,p>.katex,li>.mw>.katex,p>.mw>.katex{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}}
+.fig{margin:14px auto;text-align:center}.fig svg{max-width:100%;height:auto}.fig figcaption{font-size:14px;color:var(--mut)}
+.fig svg text{fill:var(--fg)}
+.fig{margin:24px auto}
+.mt,figure{--ink:var(--fg);--mute:var(--mut);--acc:var(--u);--accbg:color-mix(in srgb,var(--u) 14%,var(--card));--def:color-mix(in srgb,#2e8b57 12%,var(--card));--defb:#2e8b57;--frm:color-mix(in srgb,#c58b00 12%,var(--card));--frmb:#c58b00;--exam:color-mix(in srgb,#4a52c9 12%,var(--card));--examb:#6a72e0;--warn:color-mix(in srgb,#c0392b 12%,var(--card));--warnb:#c0392b;--code:var(--soft)}
+.mt{--s:#efe4c8;--w:#d8bd8a;--wt:#dcecf8;--hz:#f7d6b8;--cu:#e0a96d;--tg:#555c63;--nug:#f4c542;--gs:#2d8fd5}
+@media (prefers-color-scheme:dark){.mt{--s:#3a3324;--w:#6b5530;--wt:#173047;--hz:#4a3322;--cu:#8a5a2b;--tg:#aab3ba;--nug:#c99a1c;--gs:#5fb3f0}}
+.mt .box,.mt .def,.mt .frm,.mt .exam,.mt .warn{border-left:5px solid;border-radius:6px;padding:8px 12px;margin:10px 0}
+.mt .box>b:first-child,.mt .def>b:first-child,.mt .frm>b:first-child,.mt .exam>b:first-child,.mt .warn>b:first-child{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+.mt .def{background:var(--def);border-color:var(--defb)}
+.mt .def>b:first-child{color:var(--defb)}
+.mt .frm{background:var(--frm);border-color:var(--frmb)}
+.mt .frm>b:first-child{color:var(--frmb)}
+.mt .exam{background:var(--exam);border-color:var(--examb)}
+.mt .exam>b:first-child{color:var(--examb)}
+.mt .warn{background:var(--warn);border-color:var(--warnb)}
+.mt .warn>b:first-child{color:var(--warnb)}
+.mt .frm code,.mt .f{font:15px/1.5 ui-monospace,Consolas,monospace;background:var(--code);padding:1px 6px;border-radius:4px}
+.mt .tw{overflow-x:auto}
+.mt .flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}
+.mt .flow span{background:var(--accbg);border:1px solid var(--acc);border-radius:8px;padding:4px 10px;font-size:14px}
+.mt .flow i{font-style:normal;color:var(--mute)}
+.mt figure{margin:12px 0;text-align:center}
+.mt figure svg{max-width:100%;height:auto;background:var(--card);border:1px solid var(--line);border-radius:8px}
+.mt figcaption{font-size:13px;color:var(--mute)}
+.mt svg text{fill:var(--ink);font:12px system-ui,sans-serif}
+.mt svg .l{stroke:var(--ink);fill:none;stroke-width:1.6}
+.mt svg .m{fill:var(--accbg);stroke:var(--ink);stroke-width:1.4}
+.mt svg .h{fill:#f0a58a;stroke:var(--ink)}
+.mt svg .a{stroke:var(--acc);fill:none;stroke-width:1.6}
+.mt .star{color:#d98a00;font-weight:700}
+.mt .ans h5{margin:12px 0 2px;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--acc);border-bottom:1px solid var(--line)}
+.mt .def,.mt .frm,.mt .exam,.mt .warn,.mt .box{padding:10px 14px;margin:14px 0}
+.mt .tw{margin:12px 0;border-radius:8px}
+.mt figure{margin:18px 0}
+.mt figure svg{display:block;width:100%;max-width:640px;height:auto;margin:0 auto;padding:8px}
+.mt figcaption{margin-top:6px;font-size:13.5px}
+.mt svg text{font:13px system-ui,-apple-system,"Segoe UI",sans-serif;fill:var(--ink)}
+.mt svg text.sm{font-size:12px}
+.mt svg text.tt{font-size:13.5px;font-weight:700}
+.mt svg .m{fill:var(--accbg);stroke:var(--ink);stroke-width:1.3}
+.mt svg .h{fill:#f0a58a;stroke:var(--ink);stroke-width:1.3}
+.mt svg .h2{fill:#e8957a;stroke:var(--ink);stroke-width:1.3}
+.mt svg .s{fill:var(--s);stroke:var(--ink);stroke-width:1.3}
+.mt svg .w{fill:var(--w);stroke:var(--ink);stroke-width:1.3}
+.mt svg .wt{fill:var(--wt);stroke:var(--ink);stroke-width:1.2;stroke-dasharray:6 4}
+.mt svg .hz{fill:var(--hz);stroke:var(--ink);stroke-width:1.1;stroke-dasharray:5 3}
+.mt svg .cu{fill:var(--cu);stroke:var(--ink);stroke-width:1.3}
+.mt svg .tg{fill:var(--tg);stroke:var(--ink);stroke-width:1}
+.mt svg .wr{fill:#c47b2b;stroke:var(--ink);stroke-width:1}
+.mt svg .nug{fill:var(--nug);stroke:var(--ink);stroke-width:1.2}
+.mt svg .pool{fill:#e8603c;stroke:var(--ink);stroke-width:1}
+.mt svg .arc{fill:#ffd23f;stroke:#c99a00;stroke-width:1}
+.mt svg .fo{fill:#cfe6fb;stroke:#2d8fd5;stroke-width:1.3}
+.mt svg .ff{fill:#fff2c4;stroke:#d9a400;stroke-width:1.2;stroke-dasharray:4 3}
+.mt svg .fi{fill:#fff;stroke:#1d4f91;stroke-width:1.3}
+.mt svg .gs{stroke:var(--gs);stroke-width:2;stroke-dasharray:5 4;fill:none}
+.mt svg .rod{stroke:#8a8f94;stroke-width:5;stroke-linecap:round}
+.mt svg .pl{stroke:var(--ink);stroke-width:1.2;stroke-dasharray:6 4;fill:none;opacity:.75}
+.mt svg .lw{stroke:var(--ink);stroke-width:3;fill:none}
+.mt svg .a{stroke:var(--acc);stroke-width:1.8;fill:none}
+.mt svg .ah{fill:var(--acc)}
+.mt svg .ld{stroke:var(--mute);stroke-width:1}
+.mt .ans h5{font-size:12.5px;margin:16px 0 4px;padding-bottom:3px}
+.mt .ans h5{color:var(--acc)}
+.mt .sketch{border:1px dashed var(--acc);border-radius:8px;padding:8px 12px;margin:8px 0;background:var(--card)}
+.mt .sketch>b:first-child{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--acc);margin-bottom:2px}
+.mt .final{margin:10px 0;padding:10px 14px;border:2px solid var(--acc);border-radius:8px;background:var(--accbg);text-align:center}
+.mt .final code.f{background:none;font-size:16px;font-weight:700}
+.mt svg text.c{text-anchor:middle}
+.mt svg .bx{fill:var(--card);stroke:var(--acc);stroke-width:1.4}
+.mt svg .cav{fill:var(--card);stroke:var(--ink);stroke-width:1.2}
+.mt svg .core{fill:#cbb27e;stroke:var(--ink);stroke-width:1.2}
+.mt svg .coke{fill:#4a4a4a;stroke:var(--ink)}
+.mt svg .dm{fill:#b9c2c9;stroke:var(--ink);stroke-width:1.3}
+.mt svg .w2{fill:#ead5ae;stroke:var(--ink);stroke-width:1.2;stroke-dasharray:4 3}
+.mt svg .fc{fill:#d8c79c;stroke:var(--ink);stroke-width:1;stroke-dasharray:3 3}
+.mt svg .ps{fill:#fffdf3;stroke:none}
+.mt svg .clay{fill:#9c7b4f;stroke:none;opacity:.85}
+.mt svg .refr{fill:#c9b9a6;stroke:var(--ink);stroke-width:1.2}
+.mt svg .foam{fill:#fffbe6;stroke:var(--ink);stroke-width:1.2;stroke-dasharray:3 3}
+.mt svg .gz{fill:#d9d9d9;stroke:none;opacity:.9}
+.mt svg .cr{stroke:#d0312d;stroke-width:2.2;fill:none}
+.mt svg .crf{fill:#d0312d;stroke:none}
+.mt svg .hs{fill:none;stroke:#d0312d;stroke-width:1.6;stroke-dasharray:3 2}
+.mt svg .l{stroke:var(--ink);stroke-width:1.5;fill:none}
+.mt svg .fx{fill:#e3d48f;stroke:var(--ink);stroke-width:1}
+.mt svg .sg{fill:#8c7a5a;stroke:var(--ink);stroke-width:1}
+.mt svg .c2{stroke:#d9822b;stroke-width:2;fill:none}
+.mt svg .crb{fill:#e8705a;stroke:var(--ink);stroke-width:1.2}
+.mt svg .pld{fill:none;stroke:var(--ink);stroke-width:1.2;stroke-dasharray:5 4}
+.mt svg .flw{stroke:#5b3a1e;stroke-width:1.2;fill:none}
+.mt svg .bxs{fill:#fff3b0;stroke:var(--acc);stroke-width:2}
+.mt svg .oxy{fill:#3a3f44;stroke:var(--ink)}
+.mt svg .ace{fill:#7a2230;stroke:var(--ink)}
+.mt svg .hoseO{stroke:#2a7a2a;stroke-width:3;fill:none}
+.mt svg .hoseA{stroke:#c0392b;stroke-width:3;fill:none}
+.mt svg .brz{fill:#c88a3a;stroke:var(--ink);stroke-width:1.2}
+.mt svg .arm{stroke:#6b7780;stroke-width:12;stroke-linecap:round}
+.mt svg .arm2{stroke:#6b7780;stroke-width:6;stroke-linecap:round}
+.mt svg .beam{fill:#3d8fe0;stroke:none}
+.mt svg .beamL{stroke:#e0312d;stroke-width:3}
+.mt svg .beamF{fill:#e0312d;opacity:.35;stroke:none}
+.mt svg .gl{fill:none;stroke:var(--gs);stroke-width:1.4;stroke-dasharray:4 3}
+.mt figure svg{display:block;width:100%;max-width:640px;height:auto;margin:0 auto;padding:8px}
+.mt svg .bx,.mt svg .cav{fill:var(--card)}
+.mt .box{overflow:visible}
+.mt figure{overflow-x:auto}
+.mt .tw{overflow-x:auto}
+.mcqq{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:14px 0}
+@media (max-width:720px){.mt figure svg{min-width:480px;padding:4px}}
+:root{--u:#7a5bc7}:root{--u:#7a5bc7}</style></head><body id="top" class="has-idx"><nav class="top"><div class="row1"><a href="index.html">Home</a><a href="Unit-1_Notes.html"><span class="lg">Unit </span><span class="sh">U</span>1</a><a href="Unit-2_Notes.html"><span class="lg">Unit </span><span class="sh">U</span>2</a><a href="Unit-3_Notes.html"><span class="lg">Unit </span><span class="sh">U</span>3</a><a href="Unit-4_Notes.html" class="on"><span class="lg">Unit </span><span class="sh">U</span>4</a><a href="PYQ_Home.html">PYQ</a><details class="idxm"><summary></summary><div class="idxp"><b>On this page</b><a class="i2" href="#n-map">0. The unit in one view</a><a class="i2" href="#u4a">1. Welding basics and zones of a weld</a><a class="i2" href="#u4b">2. Classification of welding processes ★</a><a class="i2" href="#u4c">3. Gas (oxy-acetylene) welding and gas cutting ★</a><a class="i2" href="#u4d">4. Electric arc welding: principle and theory of the arc</a><a class="i2" href="#u4e">5. Polarity and arc energy</a><a class="i2" href="#u4f">6. Flux and electrodes ★</a><a class="i2" href="#u4g">7. SMAW, MIG/MAG, TIG and submerged arc welding</a><a class="i2" href="#u4h">8. Plasma arc, electroslag, electrogas, flux-cored, stud, carbon arc and laser welding</a><a class="i2" href="#u4i">9. Thermit welding ★</a><a class="i2" href="#u4j">10. Resistance welding ★</a><a class="i2" href="#u4k">11. Friction welding and ultrasonic welding</a><a class="i2" href="#u4l">12. Electron beam welding and robotic welding</a><a class="i2" href="#u4n">13. Soldering, brazing and braze welding ★</a><a class="i2" href="#u4o">14. Welding defects ★</a><a class="i2" href="#u4p">15. Selection of a welding process, and the guest lecture</a><a class="i2" href="#n-tips">What to prepare, and exam tips</a><a class="i2" href="#u4r">Quick revision</a></div></details></div><div class="row2"><a href="Unit-4_Notes.html" class="on">Notes</a><span class="off"><span class="lg">Formula Sheet</span><span class="sh">Formulas</span></span><a href="Unit-4_Question-Bank-Solved.html"><span class="lg">Question Bank</span><span class="sh">QB</span></a><a href="PYQ_Unit-4.html">PYQs</a><span class="off">Derivations</span><span class="off"><span class="lg">Marks-wise</span><span class="sh">Marks</span></span></div></nav><aside class="idx"><b>On this page</b><a class="i2" href="#n-map">0. The unit in one view</a><a class="i2" href="#u4a">1. Welding basics and zones of a weld</a><a class="i2" href="#u4b">2. Classification of welding processes ★</a><a class="i2" href="#u4c">3. Gas (oxy-acetylene) welding and gas cutting ★</a><a class="i2" href="#u4d">4. Electric arc welding: principle and theory of the arc</a><a class="i2" href="#u4e">5. Polarity and arc energy</a><a class="i2" href="#u4f">6. Flux and electrodes ★</a><a class="i2" href="#u4g">7. SMAW, MIG/MAG, TIG and submerged arc welding</a><a class="i2" href="#u4h">8. Plasma arc, electroslag, electrogas, flux-cored, stud, carbon arc and laser welding</a><a class="i2" href="#u4i">9. Thermit welding ★</a><a class="i2" href="#u4j">10. Resistance welding ★</a><a class="i2" href="#u4k">11. Friction welding and ultrasonic welding</a><a class="i2" href="#u4l">12. Electron beam welding and robotic welding</a><a class="i2" href="#u4n">13. Soldering, brazing and braze welding ★</a><a class="i2" href="#u4o">14. Welding defects ★</a><a class="i2" href="#u4p">15. Selection of a welding process, and the guest lecture</a><a class="i2" href="#n-tips">What to prepare, and exam tips</a><a class="i2" href="#u4r">Quick revision</a></aside><main><h1>Unit 4: Welding Processes - Notes</h1><p>Manufacturing Technology 1 (UE25ME252A)</p><div class="jump"><a href="#n-map">0. The unit in one view</a><a href="#u4a">1. Welding basics and zones of a weld</a><a href="#u4b">2. Classification of welding processes &#9733;</a><a href="#u4c">3. Gas (oxy-acetylene) welding and gas cutting &#9733;</a><a href="#u4d">4. Electric arc welding: principle and theory of the arc</a><a href="#u4e">5. Polarity and arc energy</a><a href="#u4f">6. Flux and electrodes &#9733;</a><a href="#u4g">7. SMAW, MIG/MAG, TIG and submerged arc welding</a><a href="#u4h">8. Plasma arc, electroslag, electrogas, flux-cored, stud, carbon arc and laser welding</a><a href="#u4i">9. Thermit welding &#9733;</a><a href="#u4j">10. Resistance welding &#9733;</a><a href="#u4k">11. Friction welding and ultrasonic welding</a><a href="#u4l">12. Electron beam welding and robotic welding</a><a href="#u4n">13. Soldering, brazing and braze welding &#9733;</a><a href="#u4o">14. Welding defects &#9733;</a><a href="#u4p">15. Selection of a welding process, and the guest lecture</a><a href="#n-tips">What to prepare, and exam tips</a><a href="#u4r">Quick revision</a></div><div class="mt"><section class="sec"><h2 id="n-map">0. The unit in one view</h2><p>Unit 4 asks how parts are joined: the welding processes, their heat sources, the joint and its defects.</p><div class="tsc"><table><tr><th>Topics</th></tr><tr><td><a href="#u4a">1. Welding basics and zones of a weld</a></td></tr><tr><td><a href="#u4b">2. Classification of welding processes</a></td></tr><tr><td><a href="#u4c">3. Gas (oxy-acetylene) welding and gas cutting</a></td></tr><tr><td><a href="#u4d">4. Electric arc welding: principle and theory of the arc</a></td></tr><tr><td><a href="#u4e">5. Polarity and arc energy</a></td></tr><tr><td><a href="#u4f">6. Flux and electrodes</a></td></tr><tr><td><a href="#u4g">7. SMAW, MIG/MAG, TIG and submerged arc welding</a></td></tr><tr><td><a href="#u4h">8. Plasma arc, electroslag, electrogas, flux-cored, stud, carbon arc and laser welding</a></td></tr><tr><td><a href="#u4i">9. Thermit welding</a></td></tr><tr><td><a href="#u4j">10. Resistance welding</a></td></tr><tr><td><a href="#u4k">11. Friction welding and ultrasonic welding</a></td></tr><tr><td><a href="#u4l">12. Electron beam welding and robotic welding</a></td></tr><tr><td><a href="#u4n">13. Soldering, brazing and braze welding</a></td></tr><tr><td><a href="#u4o">14. Welding defects</a></td></tr><tr><td><a href="#u4p">15. Selection of a welding process, and the guest lecture</a></td></tr></table></div><p>Then use the <a href="Unit-4_Question-Bank-Solved.html">question bank</a>, <a href="PYQ_Unit-4.html">previous year questions</a>.</p>
+</section><section class="sec"><h2 id="u4a">1. Welding basics and zones of a weld</h2>
+<div class="def"><b>Definition</b>Welding is a process of permanently joining two parts by the application of heat and/or pressure. Filler metal may be added depending on the process and joint. In its simplest form, welding uses four components: the <b>metals</b> (base metals), a <b>heat source</b>, a <b>filler metal</b>, and some kind of <b>shield from the air</b>. The metals are heated to melting while shielded from the air, and filler is added to make a single piece. It can be done with or without filler metal and with or without pressure.</div>
+<p><b>Types of joints:</b> butt, lap, corner, tee, edge; <b>types of welds:</b> groove, fillet, plug (slot), spot, seam.</p>
+<h4>Zones in a welded junction <span class="star">&#9733;</span></h4>
+<figure><svg viewBox="0 0 560 160" role="img" aria-label="Weld zones"><rect class="m" x="20" y="40" width="520" height="80"/><path class="hz" d="M180 40 Q280 150 380 40 Z"/><path class="h" d="M220 40 Q280 104 340 40 Z"/><path class="h" d="M220 40 Q280 22 340 40 Z"/><text x="232" y="16" class="sm">Fusion zone (melted)</text><line class="ld" x1="280" y1="20" x2="280" y2="52"/><text x="360" y="146" class="sm">Heat affected zone (HAZ)</text><line class="ld" x1="372" y1="134" x2="340" y2="78"/><text x="50" y="86" class="sm">Unaffected base metal</text><text x="400" y="86" class="sm">Base metal</text></svg><figcaption>Zones of a weld (schematic cross-section).</figcaption></figure>
+<ul><li><b>Fusion zone (weld metal):</b> metal that was melted and solidified, made of filler and melted base metal.</li><li><b>Weld interface:</b> the boundary between the fusion zone and the HAZ.</li><li><b>Heat affected zone (HAZ):</b> the area of metal that has <b>not been melted</b> but has undergone changes in properties (grain growth, hardening, softening, stress) from exposure to relatively high temperature during welding or high-heat cutting. It lies between the weld and the unaffected base metal. Its size and severity depend on the material properties, the concentration and intensity of heat and the process.</li><li><b>Unaffected base (parent) metal.</b></li></ul>
+
+</section><section class="sec"><h2 id="u4b">2. Classification of welding processes <span class="star">&#9733;</span></h2>
+<p>Welding processes are divided into two broad groups:</p>
+<div class="tw"><div class="tsc"><table><tr><th>Fusion welding</th><th>Pressure (solid-state) welding</th></tr>
+<tr><td><b>How:</b> joining is done by <b>melting</b> the base metals in the area of contact. <b>No external pressure</b> is needed and filler metal is very often used.</td><td><b>How:</b> joining is done by applying <b>external pressure or force</b> at the contact area, which causes more or less plastic deformation of both faces. The faces are heated to some extent to help bonding, but the heat is much <b>less than the melting point</b> of the base metal. Generally no filler is needed.</td></tr>
+<tr><td><b>Arc welding:</b> SMAW (stick), GMAW (MIG/MAG), GTAW (TIG), SAW, FCAW, PAW, carbon arc, stud welding<br><b>Oxy-fuel gas welding</b><br><b>Electron beam welding</b><br><b>Laser beam welding</b><br><b>Thermit welding</b><br><b>Electroslag welding</b></td><td><b>Resistance welding:</b> spot, seam, projection, flash, upset, percussion<br><b>Diffusion welding (DFW)</b><br><b>Friction welding (FRW)</b><br><b>Ultrasonic welding (USW)</b><br><b>Cold pressure welding</b><br><b>Forge welding</b><br><b>Explosion welding (EXW)</b></td></tr></table></div></div>
+
+</section><section class="sec"><h2 id="u4c">3. Gas (oxy-acetylene) welding and gas cutting <span class="star">&#9733;</span></h2>
+<div class="def"><b>Principle</b>The heat source is the combustion of acetylene gas in oxygen. The oxy-acetylene flame burns at a temperature above 3250 &deg;C, enough to melt most metals and alloys. A filler rod may be fed into the molten pool. <b>Purpose:</b> to fuse ferrous or non-ferrous items together; chosen because it is cheap and the equipment is portable.</div>
+<ul><li><b>High-pressure system:</b> oxygen and acetylene both from cylinders in which the gases are stored at high pressure. <b>Low-pressure system:</b> oxygen from a cylinder, acetylene generated at the site at low pressure.</li>
+<li><b>Types of gas welding by fuel gas:</b> oxy-acetylene, butane or propane (with oxygen), hydrogen, MAPP gas, oxy-gasoline.</li>
+<li><b>Equipment:</b> oxygen and acetylene cylinders, regulators, hoses, torch (blowpipe) with mixing chamber and nozzle, filler rod, goggles, spark lighter.</li></ul>
+<h4>Chemistry and the three flames</h4>
+<p>Complete combustion: <code class="f">2C<sub>2</sub>H<sub>2</sub> + 5O<sub>2</sub> &rarr; 4CO<sub>2</sub> + 2H<sub>2</sub>O</code>. One volume of acetylene needs 2.5 volumes of oxygen: 1 volume comes from the cylinder (through the torch) and 1.5 volumes from the atmosphere as the flame burns. When oxygen is supplied in this proportion the flame is <b>neutral</b>. Less oxygen gives a <b>reducing (carburising)</b> flame with unburnt carbon; excess oxygen gives an <b>oxidising</b> flame.</p>
+<figure><svg viewBox="0 0 560 176" role="img" aria-label="Oxyacetylene flames"><g transform="translate(10,0)"><text x="10" y="22" class="tt">Neutral</text><rect class="m" x="6" y="58" width="30" height="28"/><path class="fo" d="M36 58 Q110 62 160 72 Q110 82 36 86 Z"/><path class="fi" d="M36 64 Q60 68 78 72 Q60 76 36 80 Z"/><text x="6" y="116" class="sm">O2 : C2H2 about 1 : 1</text><text x="6" y="132" class="sm">Inner cone ~3100 °C</text><text x="6" y="148" class="sm">Outer envelope ~1275 °C</text></g><g transform="translate(195,0)"><text x="10" y="22" class="tt">Carburising (reducing)</text><rect class="m" x="6" y="58" width="30" height="28"/><path class="fo" d="M36 58 Q110 62 165 72 Q110 82 36 86 Z"/><path class="ff" d="M36 61 Q85 66 118 72 Q85 78 36 83 Z"/><path class="fi" d="M36 65 Q52 68 64 72 Q52 76 36 79 Z"/><text x="6" y="116" class="sm">Excess acetylene</text><text x="6" y="132" class="sm">3 zones: cone, feather,</text><text x="6" y="148" class="sm">envelope; cone ~2900 °C</text></g><g transform="translate(380,0)"><text x="10" y="22" class="tt">Oxidising</text><rect class="m" x="6" y="58" width="30" height="28"/><path class="fo" d="M36 60 Q90 64 130 72 Q90 80 36 84 Z"/><path class="fi" d="M36 66 L58 72 L36 78 Z"/><text x="6" y="116" class="sm">Excess oxygen</text><text x="6" y="132" class="sm">Short, sharp, roaring</text><text x="6" y="148" class="sm">Inner cone ~3300 °C</text></g></svg><figcaption>Three oxy-acetylene flames (schematic).</figcaption></figure>
+<div class="tw"><div class="tsc"><table><tr><th>Flame</th><th>Oxygen : acetylene</th><th>Characteristics</th><th>Used for</th></tr>
+<tr><td><b>Neutral</b></td><td>About 1 : 1 supplied by the torch (equal volumes)</td><td>Burns the fuel completely; no chemical effect on the molten metal; little smoke; a defined cone at the base of a long "feather" flame; gentle hiss with the right nozzle. Two zones: inner zone white, about 3100 &deg;C; outer zone blue, about 1275 &deg;C.</td><td>Most common flame: mild steel, stainless steel, cast iron; welding, brazing, silver soldering; also gas cutting.</td></tr>
+<tr><td><b>Carburising (reducing)</b></td><td>Excess acetylene</td><td>Smoky, "quiet"; a secondary feather flame from excess acetylene; reacts chemically with the metal and forms metal carbide; three zones: white inner, red intermediate, blue outer; inner cone about 2900 &deg;C.</td><td>Medium and high carbon steel, nickel, lead, surface hardening and hard facing.</td></tr>
+<tr><td><b>Oxidising</b></td><td>Excess oxygen</td><td>Hotter than neutral; two clearly defined zones; a small, sharp, pointed inner cone, shorter feather; a distinct roar; inner cone very bright white, about 3300 &deg;C, outer blue. Forms an oxide layer that protects the base metal in some alloys.</td><td>Brass, bronze, copper and zinc-based metals, manganese steels (oxygen-free copper alloys).</td></tr></table></div></div>
+<p><b>Gas cutting:</b> the steel is heated to red heat by the preheat flames; a jet of pure oxygen then oxidises (burns) the metal, and the oxide is blown away as slag, making the cut (the iron oxide melts at a lower temperature than the steel). Works for steel and low-alloy steels.</p>
+<p><b>Advantages:</b> portable, cheap, simple, control of heat input and filler. <b>Limitations:</b> slow, large HAZ and distortion, not suitable for reactive metals like titanium.</p>
+
+</section><section class="sec"><h2 id="u4d">4. Electric arc welding: principle and theory of the arc</h2>
+<div class="def"><b>Principle</b>In arc welding the heat is produced by an electric arc struck between the electrode and the workpiece: a glowing electrical discharge between two electrodes through ionised gas. The arc temperature is high (about 5500-7000 &deg;C), enough to melt the edges of the workpiece. The welding circuit consists of the power supply, workpiece, electrode, and cables connecting the electrode and workpiece to the supply.</div>
+<h4>How a weld is made</h4>
+<ul><li>The arc is moved along the joint line. The weld pool at the <b>leading edge</b> melts the surfaces, while the pool at the <b>trailing edge</b> solidifies to form the joint.</li>
+<li>Where more metal is needed a <b>filler wire</b> is fed to the arc, melts and fills the pool; its composition is related to that of the workpiece.</li>
+<li>Molten metal is chemically active and reacts with the nearby atmosphere, so the weld may be contaminated by oxide and nitride inclusions that weaken it. The pool is protected by <b>shielding gases</b> (argon, helium) or <b>flux</b>, supplied as a coating on the electrode or in other forms.</li>
+<li>The process may be manual, semi-automatic or fully automatic; the current may be AC or DC; electrodes may be consumable or non-consumable.</li></ul>
+<h4>Mechanics of the arc</h4>
+<ul><li><b>Striking the arc:</b> the electrode is momentarily touched on the base metal (down, across and up) and withdrawn quickly to about 3-4 mm. At touching, current flows; on withdrawal the current continues as a spark across the small gap, <b>ionising the air gap</b> so that current flows across even a wide gap as an arc. The greater the volts drop across the arc, the greater the energy liberated as heat for a given current.</li>
+<li><b>Arc length:</b> distance from the tip of the electrode to the base metal where the melted globules are deposited. It is proportional to the arc voltage. If the arc length is increased beyond a limit the arc goes out; a higher current can maintain a longer arc.</li>
+<li><b>Penetration:</b> the depth from the surface of the work to the bottom of the molten metal.</li>
+<li><b>Arc column:</b> the portion between the anode and cathode drop regions: a radiating mixture of electrons and highly excited neutral atoms and molecules, round in cross-section.</li>
+<li><b>Electron theory:</b> electrons flow from the cathode to the anode (the base metal in DC straight polarity); having very small mass they travel at very high velocity and the kinetic energy on striking the metal is converted to heat. Positive ions moving from anode to cathode shield the electrons. About 50 per cent of the electrical energy put into the arc comes out as heat; about <b>two-thirds</b> of the energy in the arc column is at the anode (positive pole) in DC systems. With AC the heat is roughly equal at both ends.</li>
+<li><b>Arc crater:</b> the pool of molten metal at the end of the rod, formed by the pressure of the expanding gases from the electrode tip; the molten metal flows back into the weld bead.</li>
+<li><b>Arc stability:</b> a stable arc is uniform and steady and gives a good weld bead. It depends on: matching of the arc and the power source characteristics; continuous emission of electrons and thermal ionisation in the arc column; arc length and current; electrode geometry; arc-stabilising materials in the coating; operator skill.</li>
+<li><b>Arc blow:</b> deflection of the arc from its normal path by magnetic forces; occurs with currents above about 200 A or below 40 A; less trouble with AC because the field keeps reversing.</li>
+<li><b>Metal transfer:</b> metal passes from the electrode tip to the pool as drops (globules) of size depending on current and electrode coating. The forces causing transfer are: weight, electromagnetic forces, gas entrainment, magneto-dynamic forces and surface tension. The globule is necked off by the <b>magnetic pinch effect</b>. In MIG, the modes are short-circuit, globular and spray.</li></ul>
+<p><b>Equipment:</b> AC or DC machine (transformer or rectifier/generator), electrode and holder, cables and connectors, earth clamp, chipping hammer, wire brush, helmet, hand gloves, goggles, sleeves, apron.</p>
+<p><b>Advantages:</b> high welding speed and efficiency; simple, portable and cheap equipment; strong welded bond; reliable quality; can use ordinary domestic current; quick and consistent. <b>Disadvantages:</b> needs a skilled operator; deposition rate is limited because the electrode coating burns; electrode (about 35 mm stub) must be changed; not clean for reactive metals such as titanium and aluminium without shielding. <b>Applications:</b> sheet metal, pressure vessels, piping, automotive, shipbuilding, aircraft and aerospace, auto body repair, railways, construction.</p>
+<p><b>Types of arc welding:</b> SMAW (stick), GMAW (MIG/MAG), GTAW (TIG), SAW, FCAW, PAW, carbon arc, electroslag, arc stud welding, atomic hydrogen welding.</p>
+
+</section><section class="sec"><h2 id="u4e">5. Polarity and arc energy</h2>
+<div class="frm"><b>Arc energy (heat input)</b> in kJ/mm of weld length: <code>Arc energy (kJ/mm) = (arc voltage &times; welding current) / (1000 &times; welding speed in mm/s)</code>. It tells how much heat enters the joint: more heat input gives wider HAZ and more distortion.</div>
+<p><b>Polarity (applies to DC only):</b> in DC welding about 60-75 per cent of the heat is collected at the <b>positive</b> pole and the rest at the negative pole. So thick jobs are welded with straight polarity (work is the positive pole, gets more heat), and thin jobs and sheets with reverse polarity.</p>
+<div class="tw"><div class="tsc"><table><tr><th></th><th>DCSP (straight polarity)</th><th>DCRP (reverse polarity)</th><th>AC</th></tr>
+<tr><td>Connections</td><td>Electrode negative, work positive; electrons flow from electrode to work</td><td>Electrode positive, work negative; electrons flow from work to electrode</td><td>Polarity changes each half cycle; half is DCSP and half DCRP</td></tr>
+<tr><td>Features (your notes)</td><td>Wide, relatively shallow weld; used with mild steel, bare or light coated electrodes</td><td>Narrow, deep weld; needs a larger diameter electrode; used for non-ferrous metals such as aluminium, bronze, monel and nickel</td><td>Heat is shared equally; less arc blow</td></tr></table></div></div>
+<div class="box warn"><b>Note</b>the result column follows your class notes. The heat split (60-75% at the positive pole) is the same in every textbook. Some textbooks link DCSP with deeper penetration (especially in TIG), so in the exam write the class-notes version and also state the heat distribution.</div>
+
+</section><section class="sec"><h2 id="u4f">6. Flux and electrodes <span class="star">&#9733;</span></h2>
+<div class="def"><b>Flux</b>Fluxes are welding agents: a mixture of organic and inorganic materials such as minerals, alloying materials and chemicals. They are also called flowing, cleaning or purifying agents. In SMAW the flux is the <b>coating</b> on the electrode; in SAW it is the granular powder.</div>
+<h4>Functions of flux coating on a welding rod <span class="star">&#9733;</span></h4>
+<ol><li><b>Shielding:</b> the coating burns to give a gas shield that keeps oxygen, nitrogen and other air pollutants away from the molten weld metal; this reduces contamination, oxide and nitride inclusions and porosity.</li>
+<li><b>Reducing (deoxidising) agent:</b> removes oxidation, impurities and deposits from the surface and from the pool (e.g. ferromanganese and ferrosilicon deoxidise and add Mn and Si to the weld metal).</li>
+<li><b>Prevents re-oxidation:</b> the slag floats on the weld and prevents subsequent access of oxygen.</li>
+<li><b>Slag formation:</b> slag covers the hot weld, shapes the bead, protects it, and <b>slows cooling</b> to prevent hardening, brittle welds and cracks.</li>
+<li><b>Arc stability and ionisation:</b> arc-stabilising substances (potassium and sodium compounds, titanium dioxide) ionise the arc gap, making starting easier and the arc smoother.</li>
+<li><b>Reduces spatter</b> and flushes out particles.</li>
+<li><b>Controls the mechanical properties</b> of the weld: toughness (absorbs impact), hardness (wear), tensile strength (loads), ductility (prevents cracking), brittleness (avoids sudden failure); adds alloying elements and iron powder to raise deposition rate.</li></ol>
+<h4>Ingredients of electrode coatings (Q&amp;A) <span class="star">&#9733;</span></h4>
+<div class="tw"><div class="tsc"><table><tr><th>Ingredient</th><th>Purpose</th></tr>
+<tr><td>Cellulose</td><td>Breaks down to a gas shield that surrounds and protects the arc</td></tr>
+<tr><td>Metal carbonates (calcium, magnesium)</td><td>Reducing atmosphere; adjusts basicity of slag</td></tr>
+<tr><td>Titanium dioxide (rutile)</td><td>Highly fluid, quick-freezing slag; ionisation of the arc</td></tr>
+<tr><td>Ferromanganese and ferrosilicon</td><td>Deoxidise the molten metal; add Mn and Si to the weld</td></tr>
+<tr><td>Gums and clays</td><td>Elasticity (for extruding the coating) and strength of the coating</td></tr>
+<tr><td>Mineral silicate</td><td>Slag formation and strength of the covering</td></tr>
+<tr><td>Calcium fluoride</td><td>Shielding gas; fluidity; adjusts basicity of slag and solubility of metal oxides</td></tr>
+<tr><td>Nickel, chromium, molybdenum</td><td>Alloying elements added to the deposit</td></tr>
+<tr><td>Manganese or iron oxide</td><td>Stabilise the arc; adjust slag fluidity and properties</td></tr>
+<tr><td>Iron powder</td><td>Increases productivity; extra metal to the weld</td></tr></table></div></div>
+<div class="tw"><div class="tsc"><table><tr><th>Flux type (stick welding)</th><th>Composition</th><th>Advantages</th><th>Applications</th></tr>
+<tr><td>Basic</td><td>Calcium carbonate, magnesium carbonate, calcium fluoride</td><td>High toughness, strong shielding</td><td>Heavy-duty steel, structural welding</td></tr>
+<tr><td>Cellulosic</td><td>Cellulose and organic compounds</td><td>Deep penetration, good for vertical/overhead</td><td>Pipeline repair, field welding</td></tr>
+<tr><td>Rutile</td><td>Titanium oxide</td><td>Smooth arc, easy slag removal</td><td>General construction, mild steel</td></tr>
+<tr><td>Iron oxide</td><td>Metallic oxides of iron, silica, manganese</td><td>High deposition rate, stable arc</td><td>Thick steel, industrial fabrication</td></tr></table></div></div>
+<p>For stainless steel the flux must preserve corrosion resistance and avoid heat tint, distortion and intergranular corrosion (E308L, E316L electrodes).</p>
+<h4>Welding electrode: function and classification <span class="star">&#9733;</span></h4>
+<p>A welding rod (electrode) is a metal filler used to join two base metals. It serves as a <b>current conductor</b> and, in most cases, <b>melts to become the weld joint</b>. It decides the characteristics of the joint: strength, corrosion resistance, colour and ease of handling.</p>
+<ul><li><b>Consumable electrodes</b> melt and become part of the weld: coated <b>stick electrodes</b> (SMAW, e.g. 6010, 6013, 7018) and continuous <b>MIG wire</b> (GMAW) from a reel (solid or flux-cored).</li>
+<li><b>Non-consumable electrodes</b> do not melt, they only maintain the arc: <b>tungsten</b> or tungsten-alloy electrodes in TIG (filler rod added by hand if needed); carbon electrodes in carbon arc welding.</li></ul>
+
+</section><section class="sec"><h2 id="u4g">7. SMAW, MIG/MAG, TIG and submerged arc welding</h2>
+<h4>SMAW (shielded metal arc welding, stick welding)</h4>
+<p>Also called manual metal arc welding. An arc is struck between a flux-coated consumable rod and the workpiece, so the surfaces of both melt to form a weld pool. The flux coating melts and forms slag and gas that protect the pool. It is flexible and suitable for ferrous and non-ferrous metals and thicknesses in all positions. After welding the slag is removed with a chipping hammer and wire brush.</p>
+<h4>Gas metal arc welding (GMAW): MIG and MAG <span class="star">&#9733;</span></h4>
+<p>An arc is struck between the end of a <b>continuous solid (or cored) wire electrode</b> and the workpiece, melting both to form a weld pool. The wire is both the <b>heat source</b> (arc at the tip) and the <b>filler</b>. The wire is fed from a reel by a motor drive through a copper <b>contact tube (contact tip)</b> that carries the current into the wire. A <b>shielding gas</b> is fed through a nozzle surrounding the wire to protect the pool from the atmosphere. The welder moves the torch along the joint.</p>
+<ul><li><b>MIG</b> (metal inert gas): inert gas (argon, helium) for high-alloy steel, aluminium, magnesium, nickel alloys and titanium. <b>MAG</b> (metal active gas): active gas such as carbon dioxide (or mixtures) for unalloyed and low-alloy steels.</li>
+<li>Thin sheets from 0.8 mm up to more than 10 mm thick; hand-held, or with portals and robots.</li>
+<li><b>Process characteristics:</b> versatile in material, mechanisation and position; semi-automatic (the machine controls wire feed and arc length; the operator controls travel speed and position); <b>constant-voltage power source</b>, which gives a self-correcting arc length; the operator optimises voltage, gas flow rate and wire feed rate; wire can be solid or cored; consumables are relatively cheap; high productivity because the wire is fed continuously. Gas choice changes penetration profile and spatter.</li>
+<li><b>Whiskers:</b> a MIG defect where bits of wire stick out through the root.</li></ul>
+<h4>TIG welding (GTAW) <span class="star">&#9733;</span></h4>
+<p>A fusion process in which an arc is struck between a <b>non-consumable tungsten electrode</b> and the work; the electrode and weld pool are enclosed in an <b>inert gas</b> (argon, helium) shield. The workpiece edges are heated until they melt and blend; where needed a <b>filler rod</b> is added by hand. Suitable for nearly all materials, ideal for root passes and for welding in constrained positions. <b>Used for</b> thin sheets, stainless steel, aluminium and magnesium (with AC), titanium, aerospace and space vehicles, small-diameter thin-wall tubing (bicycle industry), repair of dies and tools, nonferrous metals needing corrosion and crack resistance. <b>Advantages:</b> clean, high-quality welds, no flux, no spatter, good control. <b>Limitations:</b> slow, needs a skilled welder, costly.</p>
+<figure><svg viewBox="0 0 560 184" role="img" aria-label="TIG and MIG torches"><g transform="translate(0,0)"><text x="10" y="20" class="tt">TIG (GTAW)</text><path class="m" d="M70 34 H150 L135 96 H85 Z"/><line class="gs" x1="85" y1="96" x2="68" y2="138"/><line class="gs" x1="135" y1="96" x2="152" y2="138"/><rect class="tg" x="106" y="30" width="8" height="88"/><path class="arc" d="M110 118 L100 140 H120 Z"/><rect class="h" x="30" y="140" width="210" height="16"/><ellipse class="pool" cx="110" cy="141" rx="20" ry="5"/><text x="10" y="60" class="sm">Nozzle</text><text x="160" y="49" class="sm">Tungsten electrode</text><text x="160" y="66" class="sm">(non-consumable)</text><line class="ld" x1="158" y1="56" x2="116" y2="66"/><text x="160" y="128" class="sm">Inert gas shield</text><text x="30" y="174" class="sm">Work</text><line class="rod" x1="22" y1="104" x2="90" y2="136"/><text x="8" y="96" class="sm">Filler rod</text></g><g transform="translate(285,0)"><text x="10" y="20" class="tt">MIG / MAG (GMAW)</text><path class="m" d="M70 34 H150 L135 96 H85 Z"/><line class="gs" x1="85" y1="96" x2="68" y2="138"/><line class="gs" x1="135" y1="96" x2="152" y2="138"/><rect class="wr" x="106" y="30" width="8" height="88"/><path class="arc" d="M110 118 L100 140 H120 Z"/><rect class="h" x="30" y="140" width="210" height="16"/><ellipse class="pool" cx="110" cy="141" rx="20" ry="5"/><text x="10" y="60" class="sm">Nozzle</text><text x="160" y="49" class="sm">Consumable wire</text><text x="160" y="66" class="sm">(fed from a reel)</text><line class="ld" x1="158" y1="56" x2="116" y2="66"/><text x="160" y="128" class="sm">Shielding gas</text><text x="30" y="174" class="sm">Work</text></g></svg><figcaption>TIG (non-consumable tungsten + separate filler) and MIG (consumable wire) torches (schematic).</figcaption></figure>
+<div class="tw"><div class="tsc"><table><tr><th></th><th>TIG (GTAW)</th><th>MIG/MAG (GMAW)</th></tr>
+<tr><td>Operating principle</td><td>Arc between non-consumable tungsten electrode and work</td><td>Arc between a continuously fed consumable wire and work</td></tr>
+<tr><td>Filler</td><td>Separate rod added by hand (autogenous possible)</td><td>The wire is the filler</td></tr>
+<tr><td>Shielding gas</td><td>Inert: argon, helium</td><td>Inert (MIG) or active CO<sub>2</sub> / mixtures (MAG)</td></tr>
+<tr><td>Equipment</td><td>Constant-current power source, HF start, tungsten torch, gas supply, foot pedal</td><td>Constant-voltage power source, wire feeder, reel, contact tip, gas supply</td></tr>
+<tr><td>Speed and skill</td><td>Slow, high skill, manual</td><td>Fast, semi-automatic or automatic, easier</td></tr>
+<tr><td>Quality</td><td>Very clean, precise welds</td><td>Good; spatter possible</td></tr>
+<tr><td>Applications</td><td>Thin sheets, stainless, Al, Mg, Ti, aerospace, tubes, root passes</td><td>Automotive bodies, structures, shipbuilding, medium to thick plates, robotic welding</td></tr></table></div></div>
+<h4>Submerged arc welding (SAW) <span class="star">&#9733;</span></h4>
+<p><b>Principle:</b> the arc burns invisibly between a <b>continuous bare wire electrode</b> and the work, with the arc and the weld pool <b>covered by a blanket of granular flux</b> poured ahead of the electrode. The flux is conductive when molten. Part of the flux melts to a slag that protects the weld from the atmosphere and from ultraviolet radiation; unmelted flux is recovered and reused. The high thermal efficiency from the flux cover gives a very <b>high deposition rate</b> (it is called a high-performance process).</p>
+<p><b>Advantages over other arc welding processes:</b> high deposition rate and welding speed; deep penetration (thick plates in a single pass); good quality, smooth welds; no arc flash, little spatter and fume; efficient flux use; easy to automate (mechanised with carriages, portals, columns and booms); longer duty cycle so long seams can be welded without interruption and welding cost is low. <b>Limitations:</b> only flat or horizontal positions, because the flux must stay in place; mostly steels (unalloyed, alloyed and chromium-nickel steels); economical for thickness from about 6 mm; flux handling and removal of slag; weld not visible. <b>Applications:</b> ship and bridge building, steel construction, pressure vessels, containers, pipes; also surfacing for wear and corrosion protection layers.</p>
+
+</section><section class="sec"><h2 id="u4h">8. Plasma arc, electroslag, electrogas, flux-cored, stud, carbon arc and laser welding</h2>
+<ul><li><b>Plasma arc welding (PAW)</b> <span class="star">&#9733;</span>: like TIG, the arc is between a tungsten electrode and the work, but the electrode is located within the torch behind a <b>water-cooled copper constricting nozzle</b>. The gas (argon) is heated to as much as about 30,000 &deg;F (16,000 &deg;C) and ionised into <b>plasma</b>, forced through the small orifice as a narrow, high-velocity, very hot jet. The arc may be <b>transferred</b> (between the electrode and the work) or <b>non-transferred</b> (between the electrode and the nozzle). A <b>keyhole</b> technique gives deep, narrow welds in one pass; micro-plasma welds thin foils. Advantages: concentrated heat, narrow HAZ, high speed, good arc stability. Limitations: costly equipment, higher skill.</li>
+<li><b>Electroslag welding (ESW)</b> <span class="star">&#9733;</span>: a fast process (developed in the 1950s) for joining thick steel plates in the <b>vertical position</b>. The welding flux fills the gap between the two plates; an arc starts the process and melts the flux to form <b>molten slag</b>, which has low electrical conductivity but conducts the current and is kept liquid by the heat produced by the current (the arc is extinguished). The slag, at about 3500 &deg;F (1930 &deg;C), melts the edges and the consumable electrode; metal droplets fall into the weld pool. <b>Water-cooled copper shoes (dams)</b> keep the slag and metal from running out and solidify the weld. Mainly for steel plates of 50 mm and above.</li>
+<li><b>Electrogas welding (EGW):</b> like ESW (vertical position, water-cooled copper shoes) but an <b>arc continues</b> to burn, with a shielding gas (CO<sub>2</sub>) and flux-cored or solid wire; it is used for thinner plates (about 12-75 mm). So ESW is heated by the resistance of the slag, EGW by an arc under gas shielding.</li>
+<li><b>Flux-cored arc welding (FCAW):</b> an alternative to SMAW; a tubular wire filled with flux is fed with a constant-voltage supply; protection comes from the flux (self-shielded) or from an additional shielding gas.</li>
+<li><b>Arc stud welding:</b> metal fasteners (studs) are welded to a plate using a DC supply, ferrules and a stud welding gun; strong one-sided welds on metal as thin as about 1.2 mm. Methods: <b>drawn arc</b> (flux in the stud tip cleans the surface and a ferrule shields the arc), <b>short arc</b> (no flux or ferrule, shortest weld time), <b>gas arc</b> (shielding gas, no ferrule or flux, easy to automate).</li>
+<li><b>Carbon arc welding:</b> the oldest arc process; arc between carbon rod(s) and the work (or twin carbon electrodes); high current and low voltage; now obsolete. <b>Atomic hydrogen welding:</b> arc between two tungsten electrodes in a hydrogen atmosphere; hydrogen dissociates and recombines at the work, giving intense heat; used for tungsten and tool steels, now replaced.</li>
+<li><b>Laser beam welding</b> <span class="star">&#9733;</span>: a high-power focused laser beam melts and fuses the materials (conduction mode or deep fusion <b>keyhole</b> mode, where the beam makes metal vapour). Gives precise control of weld depth and width, narrow weld, small HAZ, high speed, automatic. Used for stainless steel, plastics, ceramics and dissimilar materials. <b>Parameters that regulate heat input:</b> focal length of the laser source (concentration of energy), focus position (energy delivered at the right location), plate thickness (heat dissipation, penetration), spot size (power density), melt depth (controlled via the welding speed), laser power and pulse.</li></ul>
+
+</section><section class="sec"><h2 id="u4i">9. Thermit welding <span class="star">&#9733;</span></h2>
+<div class="def"><b>Principle</b>Thermit welding is a chemical welding process in which an <b>exothermic chemical reaction</b> supplies the heat. The reaction takes place in a mixture called <b>thermit</b> of fine aluminium powder and iron oxide in a ratio of about 1 : 3 by weight. <code class="f">Fe<sub>2</sub>O<sub>3</sub> + 2Al &rarr; 2Fe + Al<sub>2</sub>O<sub>3</sub> + heat</code>. Aluminium has a greater affinity for oxygen, so it reduces the iron oxide to liquid iron (steel). The temperature reaches up to about 2400-3000 &deg;C. The aluminium oxide slag is lighter, so it floats on the pure iron. No external power is required.</div>
+<p>The mixture needs a high temperature to start (about 1300 &deg;C), so an igniter (barium peroxide or magnesium ribbon) is used. The process is essentially a <b>casting and foundry process</b>: the molten metal from the reaction is poured into a refractory cavity (mould) built around the joint.</p>
+<h4>Steps</h4>
+<ol><li>Clean the two pieces and prepare their edges (leave a gap).</li><li>Pour or fit a <b>wax pattern</b> in the joint to form the weld shape.</li><li>Place a moulding box round the joint and pack refractory sand around the wax pattern, with a pouring basin, sprue, riser and gating.</li><li>Provide a bottom opening; the wax is melted out through it, and the same opening is used to <b>pre-heat the joint</b>.</li><li>Thermit is mixed in a <b>refractory crucible</b> that withstands the heat and pressure.</li><li>The igniter is placed on top and lit with a red-hot rod or magnesium ribbon.</li><li>The reaction takes about 30 seconds; the superheated molten iron is tapped from the bottom of the crucible into the mould cavity.</li><li>The superheated metal fuses with the parent metal and solidifies into a strong homogeneous weld.</li><li>The joint cools slowly; the riser and gate are removed.</li></ol>
+<p><b>Advantages:</b> no external power source, so useful at remote sites; high-strength, permanent weld as durable as the parent metal; portable and simple. <b>Disadvantages:</b> only for ferrous metals; not cost-effective for small jobs; the mixture is hazardous and cannot be stored long; a new mould is needed for each joint. <b>Applications:</b> joining railway rails, repairing steel castings and forgings, joining large thick steel sections and pipes, repair of heavy gears and large cast parts, welding large sections of ships and locomotives.</p>
+
+</section><section class="sec"><h2 id="u4j">10. Resistance welding <span class="star">&#9733;</span></h2>
+<div class="def"><b>Principle</b>Resistance welding joins metals by applying <b>pressure</b> and passing a strong <b>electric current</b> through the metal combination. The current meets the resistance of the parts and the contact interface and generates heat by <b>Joule heating</b>: <code class="f">Q = I<sup>2</sup>Rt</code> (I current, R resistance of the base metals and contact interfaces, t duration of the current). The metal at the interface melts and forms a <b>weld nugget</b> which solidifies. Force is applied before, during and after the current to confine the contact area and forge the weld.</div>
+<p><b>Working:</b> current is delivered through electrodes (copper alloy, water-cooled) that also apply the force. The force is converted to heat at the point of resistance between the sheets; the electrodes extract heat from the weld area, so the nugget solidifies under pressure.</p>
+<figure><svg viewBox="0 0 560 230" role="img" aria-label="Spot welding"><path class="cu" d="M240 30 H300 V80 L285 96 H255 L240 80 Z"/><path class="cu" d="M255 120 H285 L300 136 V190 H240 V136 Z"/><rect class="h" x="120" y="96" width="300" height="12"/><rect class="h" x="120" y="108" width="300" height="12"/><ellipse class="nug" cx="270" cy="108" rx="20" ry="6"/><line class="a" x1="270" y1="4" x2="270.0" y2="20.0"/><polygon class="ah" points="270,28 274.0,20.0 266.0,20.0"/><line class="a" x1="270" y1="216" x2="270.0" y2="200.0"/><polygon class="ah" points="270,192 266.0,200.0 274.0,200.0"/><text x="282" y="18" class="sm">Force F + current I</text><text x="282" y="212" class="sm">F</text><text x="310" y="62" class="sm">Upper electrode (Cu alloy)</text><text x="310" y="168" class="sm">Lower electrode</text><text x="130" y="90" class="sm">Sheets</text><text x="428" y="112" class="sm">Weld nugget</text><line class="ld" x1="424" y1="108" x2="290" y2="108"/></svg><figcaption>Resistance spot welding (schematic).</figcaption></figure>
+<div class="flow"><span>Squeeze (apply force)</span><i>&rarr;</i><span>Weld (current flows, nugget forms)</span><i>&rarr;</i><span>Hold (cool under force)</span><i>&rarr;</i><span>Release</span></div>
+<h4>Types</h4>
+<ul><li><b>Spot welding</b> <span class="star">&#9733;</span>: sheets are joined by opposing forces from electrodes with pointed tips; the electrode tip contact area defines the <b>weld nugget</b> size. No filler. The predominant joining process for automobile bodies and large components; also furniture and domestic equipment. One-sided and series spot welding are variants.</li>
+<li><b>Seam welding:</b> sheets are joined in <b>continuous, often leak-tight seams</b> by rotating wheel electrodes; a series of overlapping nuggets is produced; used in containers, tanks, radiators, heat exchangers.</li>
+<li><b>Projection welding:</b> projections (embossed points) on one part localise current and heat; for studs, nuts and other threaded fasteners, wires and crossed bars (cross-wire welding).</li>
+<li><b>Butt welding (upset and flash):</b> thick plates or bars are joined end-to-end by clamping electrodes and applying a forging force after heating; often no melting occurs, so it is a solid-state weld; for wheel rims, wire joints and railway track joints.</li>
+<li>Others: parallel gap welding, nut welding, battery tab welding, percussion welding.</li></ul>
+<div class="tw"><div class="tsc"><table><tr><th>Spot welding</th><th>Seam welding</th></tr>
+<tr><td>Pointed (cylindrical) electrodes; isolated welds</td><td>Rotary wheel electrodes; continuous overlapping nuggets</td></tr>
+<tr><td>Nugget size defined by electrode tip</td><td>Weld width defined by wheel edge shape</td></tr>
+<tr><td>Not leak tight</td><td>Leak-tight seam</td></tr>
+<tr><td>Auto bodies, furniture</td><td>Tanks, radiators, containers</td></tr></table></div></div>
+<p><b>Parameters:</b> welding current, welding time, welding force, contact resistance, material properties, surface coatings, geometry and dimensions, machine characteristics. <b>Common problems:</b> electrode wear and contamination, a gap between sheets, electrode misalignment, <b>shunt effect</b> (current through an earlier weld when welds are close), liquid metal embrittlement, residual stress and cracking, thermal expansion and contraction, adhesive between sheets. <b>Advantages:</b> fast, no filler or flux, automated easily, low distortion. <b>Limitations:</b> lap joints only, thin sheets, high equipment cost.</p>
+
+</section><section class="sec"><h2 id="u4k">11. Friction welding and ultrasonic welding</h2>
+<div class="def"><b>Friction welding</b>A solid-state joining technique that welds a joint through mechanical friction heat. A seemingly smooth surface has many microscopic projections (<b>asperities</b>). When one surface moves relative to another the asperities interact and, by elastic and plastic yielding, generate heat. The heat makes the materials soften and become viscous; the mechanical motion mixes them and creates a bond. The material stays in the solid state (no melting).</div>
+<p><b>Four processes:</b> rotary friction welding (RFW), linear friction welding (LFW), friction stir welding (FSW), friction stir spot welding (FSSW); also low-force friction welding.</p>
+<h4>Rotary friction welding (RFW)</h4>
+<ol><li>One workpiece (usually round) is rotated relative to the other under a compressive axial force.</li><li>Friction heats the interface and the material plasticises.</li><li>The force displaces the plasticised material outward, expelling the original oxide layer and contaminants; a <b>flash collar</b> forms and the workpieces shorten in the direction of force.</li><li>When the required shortening (<b>burn-off distance</b>) is reached, rotation stops and a forging force is held or increased to consolidate the weld.</li></ol>
+<p>Energy is supplied by <b>direct drive</b> (spindle motor drives continuously) or by <b>inertia</b> (a flywheel is disconnected from the motor at the desired speed and its stored energy goes into the interface while the speed falls to zero), or a hybrid. <b>Linear friction welding:</b> one part is oscillated linearly against a stationary part under compressive force; used in the aerospace industry for complex components. <b>Advantages:</b> solid state, so no defects of melting and solidification (pores, solidification cracks); lower peak temperature, so less intermetallic formation, joins dissimilar materials and gives less distortion; no filler, flux or shielding gas; easily automated and repeatable, very low defect rate; strength equal to or better than parent; no special edge preparation; permits joining of smaller pieces to make a preform. <b>Applications:</b> shafts, axles, valves, drill bits, pistons, aerospace parts.</p>
+<h4>Friction stir welding (FSW) <span class="star">&#9733;</span></h4>
+<figure><svg viewBox="0 0 560 220" role="img" aria-label="Friction stir welding"><rect class="m" x="40" y="144" width="460" height="10"/><rect class="h" x="40" y="120" width="230" height="24"/><rect class="h2" x="270" y="120" width="230" height="24"/><rect class="m" x="255" y="40" width="30" height="40"/><rect class="m" x="238" y="80" width="64" height="40"/><rect class="tg" x="262" y="120" width="16" height="20"/><path class="a" d="M236 50 Q270 30 304 50"/><polygon class="ah" points="306,52 296,50 302,43"/><text x="312" y="46" class="sm">Rotation</text><text x="312" y="100" class="sm">Shoulder</text><text x="300" y="176" class="sm">Pin (probe)</text><line class="ld" x1="298" y1="172" x2="276" y2="136"/><text x="60" y="176" class="sm">Plate 1</text><text x="440" y="176" class="sm">Plate 2</text><text x="40" y="200" class="sm">Tool travels along the joint line (into the page).</text><text x="40" y="216" class="sm">Friction heat softens the metal; no melting (solid-state).</text></svg><figcaption>Friction stir welding (schematic).</figcaption></figure>
+<p><b>Principle:</b> developed at TWI Ltd (UK) in 1991. A <b>non-consumable rotating tool</b>, having a profiled pin and a shoulder, is plunged into the interface (butt line) of two workpieces. The tool is then moved along the joint; frictional heat softens the material (below its melting point) and the rotating pin <b>mechanically mixes (stirs)</b> the softened material to form a solid-state bond behind the tool. It is mainly used on aluminium alloys of all grades (cast, rolled or extruded); butt joints from 0.3 mm to 75 mm thick have been welded in a single pass. FSSW is the spot-weld variant (plunge and retract in a lap joint, no traverse).</p>
+<p><b>Advantages over conventional fusion welding:</b> no melting, so none of the defects associated with melting and solidification (pores, solidification cracks); lower peak temperature, so less distortion and shrinkage; joins many "non-weldable" aluminium alloys (2xxx and 7xxx series); superior mechanical properties; no filler metal, flux or shielding gas, and no fumes, porosity or spatter; fully automated and highly repeatable; energy efficient; no special edge preparation in most cases.</p>
+<h4>Ultrasonic welding (USW)</h4>
+<p>A solid-state process: two thin overlapping parts are held under a clamping force between an anvil and a vibrating tool (<b>sonotrode</b>) which vibrates at ultrasonic frequency (about 20 kHz) parallel to the interface. The vibration breaks up oxide films and produces friction and local plastic deformation, so a bond forms without melting and with very little heat. Used for thin sheets, foils, wires, dissimilar metals and plastics (battery tabs, electronics, packaging). No filler, no flux, fast and clean.</p>
+<p><b>Other pressure welding processes (classification list):</b> <b>diffusion welding</b> (parts pressed together at high temperature below melting so atoms diffuse across the interface); <b>cold pressure welding</b> (high pressure at room temperature deforms and bonds clean surfaces); <b>forge welding</b> (blacksmith method: heat to plastic state and hammer); <b>explosion welding</b> (explosive charge drives one plate against another, giving a wavy bonded interface, used for cladding dissimilar metals).</p>
+
+</section><section class="sec"><h2 id="u4l">12. Electron beam welding and robotic welding</h2>
+<div class="def"><b>Electron beam (EB) welding</b>A fusion welding process: electrons are generated by an <b>electron gun</b> and accelerated to high speed by an electric field (high voltage). The fast stream of electrons is tightly focused by <b>magnetic lenses</b> and applied to the materials to be joined. The kinetic energy of the electrons converts to heat as they strike the workpieces, melting them (a keyhole forms) so that they bond.</div>
+<p>EB welding is done in a <b>vacuum</b> because gas would scatter the beam; because of the vacuum and the high voltages used the process is heavily automated, with special fixtures and CNC tables moving the work inside the vacuum chamber.</p>
+<p><b>Advantages:</b> very precise and highly repeatable; strong, pure joints (no impurities as it is in vacuum); precise penetration control from a depth as small as 0.0001 inch; narrow weld with high depth-to-width ratio and a small HAZ, so little distortion and shrinkage; weld strength up to about 95 per cent of base material; can weld thick sections in one pass and dissimilar metals. <b>Limitations:</b> costly equipment, frequent maintenance, vacuum chamber limits the size of the work, X-ray hazard, support is demanding. <b>Defect:</b> necklace cracking (incomplete penetration from too high speed or unsuitable material). <b>Applications:</b> aerospace, automotive, nuclear, gears, turbine and high-end components.</p>
+<h4>Robotic welding</h4>
+<p>Robotic welding automates the welding process using mechanised, programmable tools that move the welding torch and handle the parts.</p>
+<p><b>Core advantages:</b> significantly higher production throughput; consistent, repeatable weld quality (not dependent on human skill); lower defect and rework rate; safer working conditions (the worker is kept away from arc, fumes and heat); continuous operation; less labour dependence in view of the shortage and ageing of skilled welders; efficient use of material and consumables.</p>
+<p><b>Technical challenges:</b> (1) <b>strict fit-up tolerances</b>: a human welder adapts dynamically to uneven gaps but a robot does not; (2) <b>complex programming and re-teaching</b>: changing the programme takes the robot offline and is time consuming; (3) <b>torch and cable management</b>: wear out; (4) <b>accurate tool centre point (TCP) calibration</b>: a slight collision or normal wear of the welding tip can shift the TCP; (5) high initial cost and skilled technicians. For high-mix, low-volume shops <b>cobots</b> (collaborative robots) with hand-guided teaching make set-up fast and intuitive without deep programming expertise.</p>
+
+</section><section class="sec"><h2 id="u4n">13. Soldering, brazing and braze welding <span class="star">&#9733;</span></h2>
+<div class="tw"><div class="tsc"><table><tr><th></th><th>Soldering</th><th>Brazing</th></tr>
+<tr><td>Filler melting temperature</td><td>Low, below about 450 &deg;C (process around 400 &deg;C)</td><td>Above 450 &deg;C but below the melting point of the base metals</td></tr>
+<tr><td>Filler</td><td>Tin-lead (60:40) alloy, lead-free solders</td><td>Brass (copper-zinc), silver alloys</td></tr>
+<tr><td>Joint gap</td><td>Can fill a gap that is not very fine</td><td>Covers a fine gap; the filler flows in by <b>capillary action</b></td></tr>
+<tr><td>Strength</td><td>Softer, lower strength joint, loosely held</td><td>Tight, strong joint</td></tr>
+<tr><td>Uses</td><td>Electronics, plumbing, sheet-metal</td><td>Tools, pipes, automotive, bicycle frames</td></tr></table></div></div>
+<p>In both, the base metals are <b>not</b> melted; a flux cleans the surfaces. <b>Braze welding:</b> the filler metal (brass or bronze) is deposited in the joint like a weld, in a V-groove, and is <b>not</b> drawn by capillary action; the base metals are not melted but the process is done above 450 &deg;C. <b>Five applications:</b> repair of broken cast-iron parts, joining of cast iron and steel, pipe fittings, bicycle and motor-cycle frames, tool tips, radiators and sheet-metal ducts.</p>
+
+</section><section class="sec"><h2 id="u4o">14. Welding defects <span class="star">&#9733;</span></h2>
+<p>A weld defect results from a poor weld that weakens the joint; it is a point beyond the acceptable tolerance of the welding process. Imperfections may be dimensional, a discontinuity, or a change in material properties. Common causes: incorrect welding pattern, material selection, skill, or machine settings (welding speed, current and voltage). Classified as <b>external</b> (visible to the naked eye) and <b>internal</b> defects.</p>
+<h4>External defects <span class="star">&#9733;</span></h4>
+<div class="tw"><div class="tsc"><table><tr><th>Defect</th><th>Description</th><th>Causes</th><th>Prevention</th></tr>
+<tr><td><b>Cracks</b> (longitudinal, transverse, crater; hot and cold)</td><td>The worst defect: can progress rapidly and cause failure. Longitudinal: parallel to the bead. Transverse: across the width. Crater: at the end of the bead where the arc stops. <b>Hot cracks</b> form as the weld solidifies (high temperature); <b>cold cracks</b> form after cooling, even hours or days later.</td><td>Hydrogen (from moisture/shielding) in ferrous welds; ductile base metal with residual stress; rigid joints that restrain contraction; high sulphur and carbon; wrong filler; high heating and cooling rates</td><td>Pre-heat the metal and cool slowly; acceptable joint gap; correct welding materials</td></tr>
+<tr><td><b>Porosity</b> (blowholes, pits)</td><td>Holes in the weld from gas bubbles that cannot escape; blowholes or pits are large bubbles</td><td>Unclean surface; wrong electrode; no or too much shielding gas; damaged/moist gas cylinder; wrong current; fast travel</td><td>Clean surface; correct electrode; pre-heating; proper gas flow; check moisture in gas; adjust current and travel speed</td></tr>
+<tr><td><b>Undercut</b></td><td>A groove or notch melted into the base metal at the toe of the weld and not filled; reduces the cross-section, raises stress concentration under fatigue; traps water and dirt</td><td>Excessive current (edges melt and drain), high arc voltage, wrong electrode angle, high travel speed, too little filler</td><td>Smaller arc length, voltage and speed; 30-45&deg; electrode angle; smaller electrode diameter</td></tr>
+<tr><td><b>Overlap</b></td><td>Excess weld metal spreads over the base metal without fusing, rounded over the joint</td><td>Incorrect procedure, wrong materials, improper preparation</td><td>Lower current, proper technique, shorter electrode</td></tr>
+<tr><td><b>Burn-through</b></td><td>An open hole through the base metal; common in thin metal</td><td>High welding current, excess root gap, too little root face</td><td>Proper root gap, control the current; repair by removing the hole and re-welding</td></tr>
+<tr><td><b>Under-fill</b></td><td>Too little weld metal; some parent material remains unfused; stress raisers</td><td>Low current, high travel speed, wrong bead placement, thin beads in multi-pass welds</td><td>Correct electrode size, right current, do not move too fast</td></tr>
+<tr><td><b>Excess reinforcement</b> (over-fill)</td><td>Too much build-up; stress concentration at the toes</td><td>Low travel speed, wrong procedure, excess flux</td><td>Optimum pace, correct voltage and current, proper alignment of gap</td></tr>
+<tr><td><b>Spatter</b></td><td>Metal droplets discharged and stuck to the surface; cleaning cost</td><td>Long arc, high current, poor shielding, wrong polarity</td><td>Correct polarity, better gas and technique, optimum current and arc length</td></tr>
+<tr><td><b>Distortion</b> (warping)</td><td>Change of shape of the surrounding metal; angular, longitudinal, fillet, neutral-axis types; thin metals</td><td>Excess heating, thin metal, incompatible base and weld metal, many passes</td><td>Suitable weld metal, optimise passes, better process</td></tr>
+<tr><td><b>Misalignment</b></td><td>Parts out of position, fatigue risk (pipes)</td><td>Rapid welding, poor clamping, low skill</td><td>Slower stable procedure, firm clamping, regular checks</td></tr>
+<tr><td><b>Mechanical damage</b></td><td>Indentations from handling or tools</td><td>Excess external force, careless handling, not engaging the arc first</td><td>Safe handling</td></tr></table></div></div>
+<h4>Internal defects</h4>
+<div class="tw"><div class="tsc"><table><tr><th>Defect</th><th>Description</th><th>Causes</th><th>Prevention</th></tr>
+<tr><td><b>Slag inclusion</b></td><td>Slag trapped in the weld; lowers toughness; processes with flux (stick, flux-cored, SAW)</td><td>Wrong angle and travel speed, poor cleaning of edge, low current density</td><td>Higher current density, optimum angle and speed, clean each layer</td></tr>
+<tr><td><b>Incomplete fusion</b></td><td>Weld metal does not melt and bond with the base metal or previous pass</td><td>Low heat input, wrong joint/torch angle, very large pool</td><td>Higher current, slower travel, right positions</td></tr>
+<tr><td><b>Incomplete penetration</b></td><td>The root of the joint is not filled through the thickness (butt welds)</td><td>Wrong technique or electrode size, low deposition rate</td><td>Correct technique and electrode size, higher deposition</td></tr></table></div></div>
+<p><b>Other defects:</b> whiskers (MIG: wire left at the root from fast wire feed or high travel speed), necklace cracking (electron beam welding). <b>Detection:</b> non-destructive testing (visual inspection, dye penetrant, magnetic particle, eddy current, ultrasonic, acoustic emission, radiography) which damages nothing and is used for batch sampling; and destructive tests (acid etch, guided bend, free bend, back bend, nick break, tensile test) which find the limits of the weld metal.</p>
+
+</section><section class="sec"><h2 id="u4p">15. Selection of a welding process, and the guest lecture</h2>
+<h4>Factors governing the selection of a welding process <span class="star">&#9733;</span></h4>
+<ol><li><b>Type of base metal and thickness</b>, its weldability, melting point and thermal properties (e.g. aluminium and stainless steel prefer TIG/MIG; thick steel SAW or ESW; dissimilar metals friction welding).</li>
+<li><b>Joint design and position</b> (butt, lap, tee; flat, vertical, overhead) and access.</li>
+<li><b>Required strength and quality</b> (code, inspection class, fatigue loading).</li>
+<li><b>Production volume and rate</b>: manual vs automated; one-off vs mass production.</li>
+<li><b>Cost</b>: equipment, consumables, labour, energy.</li>
+<li><b>Availability of skilled labour, power, shielding gas</b> and the site (shop or field work; remote sites favour thermit or stick welding).</li>
+<li><b>Heat input, HAZ, distortion and residual stress</b> allowed by the part; metallurgical effects.</li>
+<li><b>Environment and safety</b>: fumes, radiation, spatter, standards.</li></ol>
+<h4>Guest lecture (Raviprasanna BL, 2 Nov 2026) <span class="tag">Guest lecture</span></h4>
+<ul><li><b>Market:</b> about 120,000 mechanical engineers graduate each year in India; global manufacturing market projected at about USD 32.4 trillion in 2026 (CAGR about 4.5%); India's manufacturing market is about USD 1.0 trillion, among the top five.</li>
+<li><b>Product life cycle:</b> conceptualisation; prototyping; engineering (detailed CAD); sourcing; process planning (assembly lines, tooling, automation); quality control; packaging; supply chain logistics; channel management; marketing and sales; maintenance and updates; feedback loops; decommissioning; sustainability and recycling; knowledge retention.</li>
+<li><b>Spectrum of mechanical engineering services:</b> product engineering (sheet metal, plastic, casting design), optimisation and analysis (CAE, CFD, vibration, tolerance stack-up), manufacturing engineering (jigs and fixtures, tool and die, packaging, process planning), after-market (repair, warranty, technical publications).</li>
+<li><b>Four ways to make parts:</b> casting (pour molten metal), forging (press or hammer hot metal), machining (remove material), welding (fuse separate pieces). Most products combine several.</li>
+<li><b>Factors affecting process selection:</b> shape, tolerance, surface finish, size, material type, quantity, value of the product, urgency, manufacturing system, other external factors. Casting suits complex geometry and large or heavy components; forging suits maximum structural strength, superior fatigue resistance and reliability under heavy stress; machining suits strict tolerances tighter than &plusmn;0.1 mm.</li>
+<li><b>Lost foam casting:</b> EPS foam pattern, coated, packed in loose dry sand; poured metal vaporises the foam; the sand is reused.</li>
+<li><b>AI, AR and VR in manufacturing:</b> powder technology, metal removal, additive manufacturing, robotics, IIoT and digital twins, AI-powered inspection, predictive maintenance, AR/VR, intelligent automation.</li>
+<li><b>Challenges in welding:</b> technical and quality challenges; operational and workforce challenges (labour shortage and ageing workforce); automation and robotics complexity.</li></ul>
+
+
+</section><section class="sec"><h2 id="n-tips">What to prepare, and exam tips</h2><p>Counted from 21 past papers (2023-2026), most marks first. Past frequency does not guarantee what will be asked next.</p><div class="tsc"><table><tr><th>Topic</th><th>Papers</th><th>Marks printed</th></tr><tr><td>High-energy and other welding processes</td><td>19 of 21</td><td>230</td></tr><tr><td>Arc welding processes</td><td>19 of 21</td><td>157</td></tr><tr><td>Solid-state and resistance welding</td><td>14 of 21</td><td>125</td></tr><tr><td>Gas welding, soldering and brazing</td><td>13 of 21</td><td>111</td></tr><tr><td>Welding basics, classification and joints</td><td>7 of 21</td><td>64</td></tr><tr><td>Welding defects and testing</td><td>5 of 21</td><td>34</td></tr></table></div><ul><li>Draw the labelled sketch first for any process question.</li><li>Write definition, working, diagram, advantages, limitations and applications under headings.</li><li>Use a table for every difference question.</li></ul>
+</section><section class="sec"><h2 id="u4r">Quick revision</h2>
+<ul><li>Welding = permanent joining by heat and/or pressure. Fusion: arc, gas, EBW, laser, thermit, ESW. Pressure: resistance, friction, ultrasonic, diffusion, cold, forge, explosion.</li>
+<li>Weld zones: fusion zone, weld interface, HAZ, unaffected base metal.</li>
+<li>Oxy-acetylene: neutral (1:1, 3100 &deg;C), carburising (excess C<sub>2</sub>H<sub>2</sub>, 2900 &deg;C, high-carbon steel), oxidising (excess O<sub>2</sub>, 3300 &deg;C, brass and bronze). 2C<sub>2</sub>H<sub>2</sub> + 5O<sub>2</sub> &rarr; 4CO<sub>2</sub> + 2H<sub>2</sub>O.</li>
+<li>Arc: struck by touch and lift 3-4 mm; ionised gap; 60-75% heat at the positive pole; arc blow above 200 A; arc stability factors.</li>
+<li>Flux functions: shield, deoxidise, slag, slow cooling, arc stability, alloying. Coatings: cellulose, carbonates, rutile, ferro-alloys, fluoride, iron powder.</li>
+<li>TIG: tungsten + inert gas + filler rod. MIG: consumable wire + gas, constant-voltage. SAW: bare wire under granular flux, flat position, high deposition.</li>
+<li>PAW: constricted arc, plasma. ESW: slag resistance heating, thick vertical. EGW: arc with CO<sub>2</sub>, thinner.</li>
+<li>Thermit: Al + Fe<sub>2</sub>O<sub>3</sub> (1:3), ignite at 1300 &deg;C, 3000 &deg;C, no power, rails.</li>
+<li>Resistance: Q = I<sup>2</sup>Rt; spot (nugget), seam (wheels), projection, butt. Shunt effect, electrode wear.</li>
+<li>Friction welding: solid state, asperities; RFW burn-off, flash collar; FSW: rotating pin and shoulder, aluminium. USW: sonotrode 20 kHz.</li>
+<li>EBW: vacuum, deep narrow, 95% strength. Robotic: fit-up, programming, TCP; cobots.</li>
+<li>Soldering below 450 &deg;C; brazing above 450 &deg;C, capillary; braze welding no capillary.</li>
+<li>Defects: cracks, porosity, undercut, overlap, burn-through, under-fill, spatter, slag inclusion, incomplete fusion/penetration.</li></ul>
+</div>
+</section></main><a class="fab" href="#top">Top &uarr;</a></body></html>
